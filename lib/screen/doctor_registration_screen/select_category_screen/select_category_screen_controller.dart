@@ -44,7 +44,9 @@ class SelectCategoryScreenController extends GetxController {
     if (value.isEmpty) {
       filterList = categories;
     } else {
-      filterList = categories.where((element) => element.title!.isCaseInsensitiveContains(value)).toList();
+      filterList = categories
+          .where((element) => element.title!.isCaseInsensitiveContains(value))
+          .toList();
     }
     update();
   }
@@ -73,7 +75,9 @@ class SelectCategoryScreenController extends GetxController {
       return;
     }
     CustomUi.loader();
-    ApiService.instance.updateDoctorDetails(categoryId: selectedCategories?.id).then((value) {
+    ApiService.instance
+        .updateDoctorDetails(categoryId: selectedCategories?.id)
+        .then((value) {
       if (value.status == true) {
         Get.back();
         if (screenType == 1) {
@@ -105,9 +109,11 @@ class SelectCategoryScreenController extends GetxController {
         userData?.experienceYear == null ||
         userData?.consultationFee == null) {
       Get.off(() => const DoctorProfileScreenOne());
-    } else if (userData?.aboutYouself == null || userData?.educationalJourney == null) {
+    } else if (userData?.aboutYouself == null ||
+        userData?.educationalJourney == null) {
       Get.off(() => const DoctorProfileScreenTwo());
-    } else if (userData?.onlineConsultation == 0 && userData?.clinicConsultation == 0) {
+    } else if (userData?.onlineConsultation == 0 &&
+        userData?.clinicConsultation == 0) {
       Get.off(() => const DoctorProfileScreenThree());
     } else {
       Get.offAll(() => const RegistrationSuccessfulScreen());
@@ -125,15 +131,20 @@ class SelectCategoryScreenController extends GetxController {
       return;
     }
     CustomUi.loader();
-    ApiService.instance.suggestDoctorCategory(title: titleController.text, about: aboutController.text).then(
+    ApiService.instance
+        .suggestDoctorCategory(
+            title: titleController.text, about: aboutController.text)
+        .then(
       (value) {
         if (value.status == true) {
           Get.back();
           Get.back();
-          CustomUi.snackBar(iconData: Icons.category, positive: true, message: value.message);
+          CustomUi.snackBar(
+              iconData: Icons.category, positive: true, message: value.message);
         } else {
           Get.back();
-          CustomUi.snackBar(message: value.message, iconData: Icons.category_rounded);
+          CustomUi.snackBar(
+              message: value.message, iconData: Icons.category_rounded);
         }
       },
     );

@@ -36,7 +36,10 @@ class MessageCenterArea extends StatelessWidget {
         padding: EdgeInsets.zero,
         itemBuilder: (context, index) {
           ChatMessage? data = chatData[index];
-          return _yourMsg(data, data.senderUser?.userIdentity == CommonFun.setDoctorId(doctorId: doctorData?.id));
+          return _yourMsg(
+              data,
+              data.senderUser?.userIdentity ==
+                  CommonFun.setDoctorId(doctorId: doctorData?.id));
         },
       ),
     );
@@ -48,35 +51,45 @@ class MessageCenterArea extends StatelessWidget {
       onLongPress: () => onLongPress(data),
       onTap: () => timeStamp.isNotEmpty ? onLongPress(data) : () {},
       child: Container(
-        foregroundDecoration:
-            BoxDecoration(color: selected ? ColorRes.iceberg.withValues(alpha: 0.5) : ColorRes.transparent),
+        foregroundDecoration: BoxDecoration(
+            color: selected
+                ? ColorRes.iceberg.withValues(alpha: 0.5)
+                : ColorRes.transparent),
         padding: const EdgeInsets.only(left: 10, right: 10, bottom: 2),
         child: Column(
-          crossAxisAlignment: isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
+          crossAxisAlignment:
+              isMe ? CrossAxisAlignment.end : CrossAxisAlignment.start,
           children: [
             data.msgType == FirebaseRes.text
                 ? ChatMsgTextCard(
                     msg: data.msg ?? '',
-                    cardColor: isMe ? ColorRes.havelockBlue : ColorRes.whiteSmoke,
+                    cardColor:
+                        isMe ? ColorRes.havelockBlue : ColorRes.whiteSmoke,
                     textColor: isMe ? ColorRes.white : ColorRes.textPrimary)
                 : data.msgType == FirebaseRes.image
                     ? ChatImageCard(
                         imageUrl: data.image,
                         time: data.id,
                         msg: data.msg,
-                        imageCardColor: isMe ? ColorRes.havelockBlue : ColorRes.whiteSmoke,
-                        margin:
-                            EdgeInsets.only(left: isMe ? Get.width / 2.3 : 0, right: isMe ? 0 : Get.width / 2.3),
-                        imageTextColor: isMe ? ColorRes.white : ColorRes.textPrimary)
+                        imageCardColor:
+                            isMe ? ColorRes.havelockBlue : ColorRes.whiteSmoke,
+                        margin: EdgeInsets.only(
+                            left: isMe ? Get.width / 2.3 : 0,
+                            right: isMe ? 0 : Get.width / 2.3),
+                        imageTextColor:
+                            isMe ? ColorRes.white : ColorRes.textPrimary)
                     : ChatVideoCard(
                         imageUrl: data.image,
                         time: data.id,
                         msg: data.msg,
                         videoUrl: data.video,
-                        margin:
-                            EdgeInsets.only(left: isMe ? Get.width / 2.3 : 0, right: isMe ? 0 : Get.width / 2.3),
-                        imageCardColor: isMe ? ColorRes.havelockBlue : ColorRes.whiteSmoke,
-                        imageTextColor: isMe ? ColorRes.white : ColorRes.textPrimary),
+                        margin: EdgeInsets.only(
+                            left: isMe ? Get.width / 2.3 : 0,
+                            right: isMe ? 0 : Get.width / 2.3),
+                        imageCardColor:
+                            isMe ? ColorRes.havelockBlue : ColorRes.whiteSmoke,
+                        imageTextColor:
+                            isMe ? ColorRes.white : ColorRes.textPrimary),
             ChatDateFormat(time: data.id ?? '')
           ],
         ),

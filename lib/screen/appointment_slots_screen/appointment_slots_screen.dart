@@ -1,3 +1,4 @@
+import 'package:doctor_flutter/common/ink_surface.dart';
 import 'package:doctor_flutter/common/common_fun.dart';
 import 'package:doctor_flutter/common/custom_ui.dart';
 import 'package:doctor_flutter/common/settings_filed_top_bar.dart';
@@ -85,7 +86,8 @@ class AppointmentSlotsScreen extends StatelessWidget {
                                   visualDensity: VisualDensity.compact,
                                   backgroundColor: ColorRes.primarySoft,
                                   shape: const StadiumBorder(),
-                                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 12),
                                 ),
                                 icon: const Icon(Icons.add_rounded, size: 18),
                                 label: Text(
@@ -165,21 +167,20 @@ class AppointmentSlotsScreen extends StatelessWidget {
                                               ],
                                             ),
                                           ),
-                                          InkWell(
+                                          InkSurface(
                                             onTap: () => controller
                                                 .deleteSlot(time[index]),
-                                            child: Container(
-                                              width: 24,
-                                              height: 24,
-                                              decoration: BoxDecoration(
-                                                  color: ColorRes.white,
-                                                  border: Border.all(color: ColorRes.border),
-                                                  shape: BoxShape.circle),
-                                              child: const Icon(
-                                                Icons.close_rounded,
-                                                color: ColorRes.danger,
-                                                size: 15,
-                                              ),
+                                            width: 24,
+                                            height: 24,
+                                            decoration: BoxDecoration(
+                                                color: ColorRes.white,
+                                                border: Border.all(
+                                                    color: ColorRes.border),
+                                                shape: BoxShape.circle),
+                                            child: const Icon(
+                                              Icons.close_rounded,
+                                              color: ColorRes.danger,
+                                              size: 15,
                                             ),
                                           )
                                         ],

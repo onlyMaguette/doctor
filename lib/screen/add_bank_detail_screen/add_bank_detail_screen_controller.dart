@@ -105,10 +105,13 @@ class AddBankDetailScreenController extends GetxController {
     await prefService.init();
     userData = prefService.getRegistrationData()?.bankAccount;
     bankNameController = TextEditingController(text: userData?.bankName ?? '');
-    accountNumberController = TextEditingController(text: userData?.accountNumber ?? '');
-    reAccountNumberController = TextEditingController(text: userData?.accountNumber ?? '');
+    accountNumberController =
+        TextEditingController(text: userData?.accountNumber ?? '');
+    reAccountNumberController =
+        TextEditingController(text: userData?.accountNumber ?? '');
     holderNameController = TextEditingController(text: userData?.holder ?? '');
-    swiftCodeController = TextEditingController(text: userData?.swiftCode ?? '');
+    swiftCodeController =
+        TextEditingController(text: userData?.swiftCode ?? '');
     if (userData?.chequePhoto != null) {
       networkChequeImage = userData?.chequePhoto;
     }
@@ -118,7 +121,10 @@ class AddBankDetailScreenController extends GetxController {
   void onChequePhotoTap() async {
     final ImagePicker picker = ImagePicker();
     final XFile? image = await picker.pickImage(
-        source: ImageSource.gallery, imageQuality: imageQuality, maxHeight: maxHeight, maxWidth: maxWidth);
+        source: ImageSource.gallery,
+        imageQuality: imageQuality,
+        maxHeight: maxHeight,
+        maxWidth: maxWidth);
     if (image != null) {
       chequePhoto = File(image.path);
     }

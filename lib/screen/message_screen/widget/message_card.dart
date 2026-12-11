@@ -23,7 +23,8 @@ class MessageCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: userList.isEmpty
-          ? CustomUi.noDataImage(message: S.current.noUser, icon: Icons.forum_rounded)
+          ? CustomUi.noDataImage(
+              message: S.current.noUser, icon: Icons.forum_rounded)
           : ListView.separated(
               itemCount: userList.length,
               padding: const EdgeInsets.only(top: 4, bottom: 24),
@@ -40,7 +41,8 @@ class MessageCard extends StatelessWidget {
                     },
                     onLongPress: () => onLongPress(user),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 20, vertical: 12),
                       child: Row(
                         children: [
                           Container(
@@ -51,8 +53,14 @@ class MessageCard extends StatelessWidget {
                             ),
                             child: Container(
                               padding: const EdgeInsets.all(2),
-                              decoration: const BoxDecoration(color: ColorRes.white, shape: BoxShape.circle),
-                              child: AppAvatar(name: user?.user?.username, image: user?.user?.image, size: 52, radius: 26),
+                              decoration: const BoxDecoration(
+                                  color: ColorRes.white,
+                                  shape: BoxShape.circle),
+                              child: AppAvatar(
+                                  name: user?.user?.username,
+                                  image: user?.user?.image,
+                                  size: 52,
+                                  radius: 26),
                             ),
                           ),
                           const SizedBox(width: 12),
@@ -74,8 +82,12 @@ class MessageCard extends StatelessWidget {
                                   user?.lastMsg ?? '',
                                   maxLines: 1,
                                   style: TextStyle(
-                                      color: unread ? ColorRes.textPrimary : ColorRes.textSecondary,
-                                      fontFamily: unread ? FontRes.semiBold : FontRes.regular,
+                                      color: unread
+                                          ? ColorRes.textPrimary
+                                          : ColorRes.textSecondary,
+                                      fontFamily: unread
+                                          ? FontRes.semiBold
+                                          : FontRes.regular,
                                       fontSize: 13.5,
                                       overflow: TextOverflow.ellipsis),
                                 ),
@@ -93,24 +105,33 @@ class MessageCard extends StatelessWidget {
                                   ),
                                 ),
                                 style: TextStyle(
-                                    fontFamily: unread ? FontRes.bold : FontRes.medium,
+                                    fontFamily:
+                                        unread ? FontRes.bold : FontRes.medium,
                                     fontSize: 11.5,
-                                    color: unread ? ColorRes.primary : ColorRes.textMuted),
+                                    color: unread
+                                        ? ColorRes.primary
+                                        : ColorRes.textMuted),
                               ),
                               const SizedBox(height: 6),
                               !unread
                                   ? const SizedBox(height: 22, width: 22)
                                   : Container(
-                                      constraints: const BoxConstraints(minWidth: 22),
+                                      constraints:
+                                          const BoxConstraints(minWidth: 22),
                                       height: 22,
-                                      padding: const EdgeInsets.symmetric(horizontal: 6),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 6),
                                       decoration: BoxDecoration(
-                                          gradient: StyleRes.linearGradient, borderRadius: BorderRadius.circular(11)),
+                                          gradient: StyleRes.linearGradient,
+                                          borderRadius:
+                                              BorderRadius.circular(11)),
                                       alignment: Alignment.center,
                                       child: Text(
                                         user?.user?.msgCount.toString() ?? '',
                                         style: const TextStyle(
-                                            fontFamily: FontRes.bold, fontSize: 11.5, color: ColorRes.white),
+                                            fontFamily: FontRes.bold,
+                                            fontSize: 11.5,
+                                            color: ColorRes.white),
                                       ),
                                     )
                             ],

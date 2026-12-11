@@ -32,7 +32,8 @@ class AppointmentChatScreen extends StatelessWidget {
                 const SizedBox(
                   height: 5,
                 ),
-                AppointmentDetailList(appointmentData: controller.appointmentData),
+                AppointmentDetailList(
+                    appointmentData: controller.appointmentData),
                 GetBuilder(
                   init: controller,
                   builder: (context) {
@@ -63,8 +64,10 @@ class AppointmentChatScreen extends StatelessWidget {
                   builder: (context) {
                     return FancyButton(
                       key: controller.key,
-                      onCameraTap: () => controller.onImageTap(source: ImageSource.camera),
-                      onGalleryTap: () => controller.onImageTap(source: ImageSource.gallery),
+                      onCameraTap: () =>
+                          controller.onImageTap(source: ImageSource.camera),
+                      onGalleryTap: () =>
+                          controller.onImageTap(source: ImageSource.gallery),
                       onVideoTap: controller.onVideoTap,
                       msgFocusNode: controller.msgFocusNode,
                       isOpen: controller.isOpen,

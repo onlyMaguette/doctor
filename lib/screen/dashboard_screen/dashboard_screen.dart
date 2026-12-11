@@ -33,14 +33,14 @@ class DashboardScreen extends StatelessWidget {
             child: KeyedSubtree(
               key: ValueKey(controller.currentIndex),
               child: controller.currentIndex == 0
-              ? const AppointmentScreen()
-              : controller.currentIndex == 1
-                  ? const RequestScreen()
-                  : controller.currentIndex == 2
-                      ? const MessageScreen()
-                      : controller.currentIndex == 3
-                          ? const NotificationScreen()
-                          : const ProfileScreen(),
+                  ? const AppointmentScreen()
+                  : controller.currentIndex == 1
+                      ? const RequestScreen()
+                      : controller.currentIndex == 2
+                          ? const MessageScreen()
+                          : controller.currentIndex == 3
+                              ? const NotificationScreen()
+                              : const ProfileScreen(),
             ),
           ),
         );

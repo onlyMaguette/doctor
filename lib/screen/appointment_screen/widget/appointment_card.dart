@@ -58,7 +58,12 @@ class AppointmentCard extends StatelessWidget {
                                 padding: const EdgeInsets.all(12),
                                 child: Row(
                                   children: [
-                                    AppAvatar(name: appointmentData?.user?.fullname, image: appointmentData?.user?.profileImage, size: 60, radius: 19),
+                                    AppAvatar(
+                                        name: appointmentData?.user?.fullname,
+                                        image:
+                                            appointmentData?.user?.profileImage,
+                                        size: 60,
+                                        radius: 19),
                                     const SizedBox(width: 14),
                                     Expanded(
                                       child: Column(

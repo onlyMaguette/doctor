@@ -55,11 +55,15 @@ class DoctorProfileScreenOneController extends GetxController {
   void prefData() async {
     await _prefService.init();
     userData = _prefService.getRegistrationData();
-    designationController = TextEditingController(text: userData?.designation ?? '');
+    designationController =
+        TextEditingController(text: userData?.designation ?? '');
     degreeController = TextEditingController(text: userData?.degrees ?? '');
-    languageController = TextEditingController(text: userData?.languagesSpoken ?? '');
-    experienceController = TextEditingController(text: '${userData?.experienceYear ?? ''}');
-    feesController = TextEditingController(text: '${userData?.consultationFee ?? ''}');
+    languageController =
+        TextEditingController(text: userData?.languagesSpoken ?? '');
+    experienceController =
+        TextEditingController(text: '${userData?.experienceYear ?? ''}');
+    feesController =
+        TextEditingController(text: '${userData?.consultationFee ?? ''}');
     netWorkProfileImage = userData?.image;
     update();
   }
@@ -67,7 +71,10 @@ class DoctorProfileScreenOneController extends GetxController {
   void pickImage() async {
     final ImagePicker picker = ImagePicker();
     final XFile? image = await picker.pickImage(
-        source: ImageSource.gallery, imageQuality: imageQuality, maxHeight: maxHeight, maxWidth: maxWidth);
+        source: ImageSource.gallery,
+        imageQuality: imageQuality,
+        maxHeight: maxHeight,
+        maxWidth: maxWidth);
     if (image != null) {
       profileImage = File(image.path);
     }
@@ -120,9 +127,11 @@ class DoctorProfileScreenOneController extends GetxController {
   }
 
   void navigateRoot() {
-    if (userData?.aboutYouself == null || userData?.educationalJourney == null) {
+    if (userData?.aboutYouself == null ||
+        userData?.educationalJourney == null) {
       Get.off(() => const DoctorProfileScreenTwo());
-    } else if (userData?.onlineConsultation == 0 && userData?.clinicConsultation == 0) {
+    } else if (userData?.onlineConsultation == 0 &&
+        userData?.clinicConsultation == 0) {
       Get.off(() => const DoctorProfileScreenThree());
     } else {
       Get.offAll(() => const RegistrationSuccessfulScreen());

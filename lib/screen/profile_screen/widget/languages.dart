@@ -38,7 +38,8 @@ class Languages extends StatelessWidget {
                       0,
                   (index) {
                     return Container(
-                      margin: const EdgeInsetsDirectional.only(end: 8, bottom: 8),
+                      margin:
+                          const EdgeInsetsDirectional.only(end: 8, bottom: 8),
                       padding: const EdgeInsets.symmetric(
                           horizontal: 14, vertical: 7),
                       decoration: BoxDecoration(

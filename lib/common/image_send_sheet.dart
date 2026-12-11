@@ -27,7 +27,8 @@ class ImageSendSheet extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            AppSheetHeader(title: S.current.sendMedia, onClose: () => Get.back()),
+            AppSheetHeader(
+                title: S.current.sendMedia, onClose: () => Get.back()),
             Row(
               children: [
                 ClipRRect(
@@ -50,14 +51,19 @@ class ImageSendSheet extends StatelessWidget {
                   child: Container(
                     height: Get.width / 2,
                     clipBehavior: Clip.antiAlias,
-                    decoration: BoxDecoration(color: ColorRes.aquaHaze, borderRadius: BorderRadius.circular(18)),
+                    decoration: BoxDecoration(
+                        color: ColorRes.aquaHaze,
+                        borderRadius: BorderRadius.circular(18)),
                     child: TextField(
                       controller: sendMediaController,
                       expands: true,
                       maxLines: null,
                       minLines: null,
                       textAlignVertical: TextAlignVertical.top,
-                      style: const TextStyle(color: ColorRes.textPrimary, fontFamily: FontRes.medium, fontSize: 14.5),
+                      style: const TextStyle(
+                          color: ColorRes.textPrimary,
+                          fontFamily: FontRes.medium,
+                          fontSize: 14.5),
                       keyboardType: TextInputType.text,
                       textInputAction: TextInputAction.done,
                       decoration: const InputDecoration(

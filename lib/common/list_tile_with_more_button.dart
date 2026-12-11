@@ -27,7 +27,8 @@ class ListTileWithMoreButton extends StatelessWidget {
           ? CustomUi.noData(message: noData)
           : ListView.builder(
               itemCount: data?.length,
-              padding: EdgeInsets.only(top: 4, bottom: MediaQuery.paddingOf(context).bottom + 96),
+              padding: EdgeInsets.only(
+                  top: 4, bottom: MediaQuery.paddingOf(context).bottom + 96),
               primary: false,
               shrinkWrap: true,
               itemBuilder: (context, index) {
@@ -42,14 +43,18 @@ class ListTileWithMoreButton extends StatelessWidget {
                       Container(
                         height: 8,
                         width: 8,
-                        decoration: const BoxDecoration(color: ColorRes.primary, shape: BoxShape.circle),
+                        decoration: const BoxDecoration(
+                            color: ColorRes.primary, shape: BoxShape.circle),
                       ),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Text(
                           services?.title ?? '',
                           style: const TextStyle(
-                              fontSize: 14, height: 1.4, fontFamily: 'medium', color: ColorRes.textPrimary),
+                              fontSize: 14,
+                              height: 1.4,
+                              fontFamily: 'medium',
+                              color: ColorRes.textPrimary),
                         ),
                       ),
                       PopUpMenuCustom(
@@ -107,9 +112,11 @@ class PopUpMenuCustom extends StatelessWidget {
         PopupMenuItem(
           value: 1,
           child: Row(children: [
-            const Icon(Icons.delete_outline_rounded, size: 18, color: ColorRes.danger),
+            const Icon(Icons.delete_outline_rounded,
+                size: 18, color: ColorRes.danger),
             const SizedBox(width: 10),
-            Text(S.current.delete, style: const TextStyle(color: ColorRes.danger)),
+            Text(S.current.delete,
+                style: const TextStyle(color: ColorRes.danger)),
           ]),
         ),
       ],

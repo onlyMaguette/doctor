@@ -25,7 +25,8 @@ class ProfileDetailScreen extends StatelessWidget {
           TopBarArea(title: S.current.profileDetails),
           Expanded(
             child: SingleChildScrollView(
-              padding: EdgeInsets.only(top: 16, bottom: MediaQuery.paddingOf(context).bottom + 8),
+              padding: EdgeInsets.only(
+                  top: 16, bottom: MediaQuery.paddingOf(context).bottom + 8),
               child: ListTilesGroup(
                 children: [
                   ListTiles(
@@ -42,13 +43,15 @@ class ProfileDetailScreen extends StatelessWidget {
                       title: S.of(context).myCategory),
                   ListTiles(
                       onTap: () {
-                        Get.to(() => const DoctorProfileScreenTwo(), arguments: S.current.aboutYourselfEducation);
+                        Get.to(() => const DoctorProfileScreenTwo(),
+                            arguments: S.current.aboutYourselfEducation);
                       },
                       leading: Icons.school_rounded,
                       title: S.current.aboutYourselfEducation),
                   ListTiles(
                       onTap: () {
-                        Get.to(() => const DoctorProfileScreenThree(), arguments: S.current.consultationType);
+                        Get.to(() => const DoctorProfileScreenThree(),
+                            arguments: S.current.consultationType);
                       },
                       leading: Icons.video_chat_rounded,
                       title: S.current.consultationType),

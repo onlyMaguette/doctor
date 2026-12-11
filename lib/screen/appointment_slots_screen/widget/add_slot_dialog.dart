@@ -1,3 +1,4 @@
+import 'package:doctor_flutter/common/ink_surface.dart';
 import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:doctor_flutter/common/common_fun.dart';
 import 'package:doctor_flutter/common/custom_ui.dart';
@@ -61,7 +62,7 @@ class _AddSlotDialogState extends State<AddSlotDialog> {
               const SizedBox(
                 height: 10,
               ),
-              InkWell(
+              InkSurface(
                 onTap: () {
                   showTimePicker(
                     context: context,
@@ -85,30 +86,29 @@ class _AddSlotDialogState extends State<AddSlotDialog> {
                     }
                   });
                 },
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 15),
-                  height: 45,
-                  width: 150,
-                  decoration: BoxDecoration(
-                      color: ColorRes.silverChalice.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(8)),
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Row(
-                      children: [
-                        const Icon(Icons.schedule_rounded, color: ColorRes.primary, size: 22),
-                        const SizedBox(
-                          width: 15,
-                        ),
-                        Text(
-                          time,
-                          style: const TextStyle(
-                              fontFamily: FontRes.bold,
-                              fontSize: 16,
-                              color: ColorRes.ink),
-                        )
-                      ],
-                    ),
+                padding: const EdgeInsets.symmetric(horizontal: 15),
+                height: 45,
+                width: 150,
+                decoration: BoxDecoration(
+                    color: ColorRes.silverChalice.withValues(alpha: 0.2),
+                    borderRadius: BorderRadius.circular(8)),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Row(
+                    children: [
+                      const Icon(Icons.schedule_rounded,
+                          color: ColorRes.primary, size: 22),
+                      const SizedBox(
+                        width: 15,
+                      ),
+                      Text(
+                        time,
+                        style: const TextStyle(
+                            fontFamily: FontRes.bold,
+                            fontSize: 16,
+                            color: ColorRes.ink),
+                      )
+                    ],
                   ),
                 ),
               ),
@@ -136,7 +136,8 @@ class _AddSlotDialogState extends State<AddSlotDialog> {
                   isExpanded: true,
                   menuMaxHeight: 150,
                   value: slotLimit,
-                  icon: const Icon(Icons.keyboard_arrow_down_rounded, color: ColorRes.primary),
+                  icon: const Icon(Icons.keyboard_arrow_down_rounded,
+                      color: ColorRes.primary),
                   elevation: 16,
                   borderRadius: BorderRadius.circular(14),
                   alignment: Alignment.center,

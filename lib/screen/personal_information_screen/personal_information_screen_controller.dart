@@ -60,17 +60,24 @@ class PersonalInformationScreenController extends GetxController {
   void prefData() async {
     if (doctorData != null) {
       netWorkProfileImage = doctorData?.image;
-      nameController = TextEditingController(text: doctorData?.name ?? S.current.unKnown);
-      designationController = TextEditingController(text: doctorData?.designation ?? S.current.addYourDesignation);
-      degreeController = TextEditingController(text: doctorData?.degrees ?? S.current.addYourDegreesEtc);
-      languageController = TextEditingController(text: doctorData?.languagesSpoken ?? '');
-      yearController = TextEditingController(text: doctorData?.experienceYear.toString() ?? '');
-      feesController = TextEditingController(text: NumberFormat(numberFormat).format(doctorData?.consultationFee));
+      nameController =
+          TextEditingController(text: doctorData?.name ?? S.current.unKnown);
+      designationController = TextEditingController(
+          text: doctorData?.designation ?? S.current.addYourDesignation);
+      degreeController = TextEditingController(
+          text: doctorData?.degrees ?? S.current.addYourDegreesEtc);
+      languageController =
+          TextEditingController(text: doctorData?.languagesSpoken ?? '');
+      yearController = TextEditingController(
+          text: doctorData?.experienceYear.toString() ?? '');
+      feesController = TextEditingController(
+          text: NumberFormat(numberFormat).format(doctorData?.consultationFee));
 
       if (doctorData?.mobileNumber != null &&
           doctorData?.mobileNumber != 'null' &&
           (doctorData?.mobileNumber?.isNotEmpty ?? false)) {
-        phoneNumberEditController = TextEditingController(text: doctorData?.mobileNumber?.split(' ')[0]);
+        phoneNumberEditController = TextEditingController(
+            text: doctorData?.mobileNumber?.split(' ')[0]);
       }
       selectCategory = categoryData?.firstWhere((element) {
         return element.id == doctorData?.categoryId;
@@ -130,31 +137,44 @@ class PersonalInformationScreenController extends GetxController {
 
   void updateDoctor() {
     if (profileImage == null && netWorkProfileImage == null) {
-      CustomUi.snackBar(message: S.current.pleaseSelectProfileImage, iconData: Icons.image);
+      CustomUi.snackBar(
+          message: S.current.pleaseSelectProfileImage, iconData: Icons.image);
       return;
     }
     if (nameController.text.isEmpty) {
-      CustomUi.snackBar(message: S.current.pleaseEnterName, iconData: Icons.text_fields_rounded);
+      CustomUi.snackBar(
+          message: S.current.pleaseEnterName,
+          iconData: Icons.text_fields_rounded);
       return;
     }
     if (designationController.text.isEmpty) {
-      CustomUi.snackBar(message: S.current.pleaseEnterDesignation, iconData: Icons.text_fields_rounded);
+      CustomUi.snackBar(
+          message: S.current.pleaseEnterDesignation,
+          iconData: Icons.text_fields_rounded);
       return;
     }
     if (degreeController.text.isEmpty) {
-      CustomUi.snackBar(message: S.current.pleaseEnterDegree, iconData: Icons.text_fields_rounded);
+      CustomUi.snackBar(
+          message: S.current.pleaseEnterDegree,
+          iconData: Icons.text_fields_rounded);
       return;
     }
     if (languageController.text.isEmpty) {
-      CustomUi.snackBar(message: S.current.pleaseEnterLanguages, iconData: Icons.language_rounded);
+      CustomUi.snackBar(
+          message: S.current.pleaseEnterLanguages,
+          iconData: Icons.language_rounded);
       return;
     }
     if (yearController.text.isEmpty) {
-      CustomUi.snackBar(message: S.current.pleaseEnterYearOfExperience, iconData: Icons.text_fields_rounded);
+      CustomUi.snackBar(
+          message: S.current.pleaseEnterYearOfExperience,
+          iconData: Icons.text_fields_rounded);
       return;
     }
     if (feesController.text.isEmpty) {
-      CustomUi.snackBar(message: S.current.pleaseEnterConsultationFee, iconData: Icons.text_fields_rounded);
+      CustomUi.snackBar(
+          message: S.current.pleaseEnterConsultationFee,
+          iconData: Icons.text_fields_rounded);
       return;
     }
 
@@ -190,7 +210,10 @@ class PersonalInformationScreenController extends GetxController {
   void onImagePick() async {
     final ImagePicker picker = ImagePicker();
     final XFile? image = await picker.pickImage(
-        source: ImageSource.gallery, imageQuality: imageQuality, maxWidth: maxWidth, maxHeight: maxHeight);
+        source: ImageSource.gallery,
+        imageQuality: imageQuality,
+        maxWidth: maxWidth,
+        maxHeight: maxHeight);
     if (image != null) {
       profileImage = File(image.path);
     }

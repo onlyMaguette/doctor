@@ -46,7 +46,8 @@ class PrefService {
 
   GlobalSettingData? getSettingData() {
     if (getString(key: kGlobalSetting) == null) return null;
-    return GlobalSettingData.fromJson(jsonDecode(getString(key: kGlobalSetting)!));
+    return GlobalSettingData.fromJson(
+        jsonDecode(getString(key: kGlobalSetting)!));
   }
 
   Countries? getCountries() {

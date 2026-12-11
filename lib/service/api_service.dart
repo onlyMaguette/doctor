@@ -29,7 +29,8 @@ class ApiService {
     return ApiService();
   }
 
-  Future<Registration> doctorRegistration({String? identity, String? deviceToken, String? name}) async {
+  Future<Registration> doctorRegistration(
+      {String? identity, String? deviceToken, String? name}) async {
     http.Response response = await http.post(
       Uri.parse(Urls.doctorRegistration),
       headers: {
@@ -42,10 +43,12 @@ class ApiService {
       },
     );
     log(response.body);
-    Registration registration = Registration.fromJson(jsonDecode(response.body));
+    Registration registration =
+        Registration.fromJson(jsonDecode(response.body));
     PrefService prefService = PrefService();
     await prefService.init();
-    await prefService.saveString(key: kRegistrationUser, value: jsonEncode(registration.data?.toJson()));
+    await prefService.saveString(
+        key: kRegistrationUser, value: jsonEncode(registration.data?.toJson()));
     return registration;
   }
 
@@ -140,7 +143,8 @@ class ApiService {
       request.fields[pMobileNumber] = mobileNumber;
     }
     if (image != null) {
-      request.files.add(http.MultipartFile(pImage, image.readAsBytes().asStream(), image.lengthSync(),
+      request.files.add(http.MultipartFile(
+          pImage, image.readAsBytes().asStream(), image.lengthSync(),
           filename: image.path.split("/").last));
     }
     var response = await request.send();
@@ -150,7 +154,9 @@ class ApiService {
 
     PrefService prefService = PrefService();
     await prefService.init();
-    await prefService.saveString(key: kRegistrationUser, value: jsonEncode(updateProfile.data?.toJson()));
+    await prefService.saveString(
+        key: kRegistrationUser,
+        value: jsonEncode(updateProfile.data?.toJson()));
     prefService.updateFirebaseProfile();
     return updateProfile;
   }
@@ -160,11 +166,13 @@ class ApiService {
       Uri.parse(Urls.fetchDoctorCategories),
       headers: {pApiKeyName: ConstRes.apiKey},
     );
-    DoctorCategory doctorCategory = DoctorCategory.fromJson(jsonDecode(response.body));
+    DoctorCategory doctorCategory =
+        DoctorCategory.fromJson(jsonDecode(response.body));
     return doctorCategory;
   }
 
-  Future<ApiStatus> suggestDoctorCategory({String? title, String? about}) async {
+  Future<ApiStatus> suggestDoctorCategory(
+      {String? title, String? about}) async {
     http.Response response = await http.post(
       Uri.parse(Urls.suggestDoctorCategory),
       headers: {
@@ -201,11 +209,13 @@ class ApiService {
     Registration data = Registration.fromJson(jsonDecode(response.body));
     PrefService prefService = PrefService();
     await prefService.init();
-    await prefService.saveString(key: kRegistrationUser, value: jsonEncode(data.data?.toJson()));
+    await prefService.saveString(
+        key: kRegistrationUser, value: jsonEncode(data.data?.toJson()));
     return data;
   }
 
-  Future<Registration> addEditService({String? title, int? apiType, int? serviceId}) async {
+  Future<Registration> addEditService(
+      {String? title, int? apiType, int? serviceId}) async {
     Map<String, dynamic> map = {};
     map[pDoctorId] = PrefService.id.toString();
     map[pTitle] = title;
@@ -224,7 +234,8 @@ class ApiService {
     return Registration.fromJson(jsonDecode(response.body));
   }
 
-  Future<Registration> addEditExpertise({String? title, int? apiType, int? expertiseId}) async {
+  Future<Registration> addEditExpertise(
+      {String? title, int? apiType, int? expertiseId}) async {
     Map<String, dynamic> map = {};
     map[pDoctorId] = PrefService.id.toString();
     map[pTitle] = title;
@@ -243,7 +254,8 @@ class ApiService {
     return Registration.fromJson(jsonDecode(response.body));
   }
 
-  Future<Registration> addEditExperience({String? title, int? apiType, int? experienceId}) async {
+  Future<Registration> addEditExperience(
+      {String? title, int? apiType, int? experienceId}) async {
     Map<String, dynamic> map = {};
     map[pDoctorId] = PrefService.id.toString();
     map[pTitle] = title;
@@ -262,7 +274,8 @@ class ApiService {
     return Registration.fromJson(jsonDecode(response.body));
   }
 
-  Future<Registration> addEditAwards({String? title, int? apiType, int? awardId}) async {
+  Future<Registration> addEditAwards(
+      {String? title, int? apiType, int? awardId}) async {
     Map<String, dynamic> map = {};
     map[pDoctorId] = PrefService.id.toString();
     map[pTitle] = title;
@@ -342,7 +355,9 @@ class ApiService {
   }
 
   Future<AddSlot> addAppointmentSlots(
-      {required String time, required int weekday, required String bookingLimit}) async {
+      {required String time,
+      required int weekday,
+      required String bookingLimit}) async {
     Map<String, dynamic> map = {};
     map[pDoctorId] = PrefService.id.toString();
     map[pTime] = time;
@@ -400,7 +415,8 @@ class ApiService {
       request.fields[pSwiftCode] = swiftCode;
     }
     if (chequePhoto != null) {
-      request.files.add(http.MultipartFile(pChequePhoto, chequePhoto.readAsBytes().asStream(), chequePhoto.lengthSync(),
+      request.files.add(http.MultipartFile(pChequePhoto,
+          chequePhoto.readAsBytes().asStream(), chequePhoto.lengthSync(),
           filename: chequePhoto.path.split("/").last));
     }
     var response = await request.send();
@@ -409,7 +425,8 @@ class ApiService {
     Registration userData = Registration.fromJson(responseJson);
     PrefService prefService = PrefService();
     await prefService.init();
-    await prefService.saveString(key: kRegistrationUser, value: jsonEncode(userData.data?.toJson()));
+    await prefService.saveString(
+        key: kRegistrationUser, value: jsonEncode(userData.data?.toJson()));
 
     return userData;
   }
@@ -429,7 +446,8 @@ class ApiService {
     return AppointmentRequest.fromJson(jsonDecode(response.body));
   }
 
-  Future<AppointmentDetail> fetchAppointmentDetails({int? appointmentId}) async {
+  Future<AppointmentDetail> fetchAppointmentDetails(
+      {int? appointmentId}) async {
     Map<String, dynamic> map = {};
     map[pAppointmentId] = '$appointmentId';
     http.Response response = await http.post(
@@ -442,7 +460,8 @@ class ApiService {
     return AppointmentDetail.fromJson(jsonDecode(response.body));
   }
 
-  Future<ApiStatus> acceptAppointment({int? appointmentId, int? doctorId}) async {
+  Future<ApiStatus> acceptAppointment(
+      {int? appointmentId, int? doctorId}) async {
     Map<String, dynamic> map = {};
     map[pAppointmentId] = '$appointmentId';
     map[pDoctorId] = '$doctorId';
@@ -456,7 +475,8 @@ class ApiService {
     return ApiStatus.fromJson(jsonDecode(response.body));
   }
 
-  Future<ApiStatus> declineAppointment({int? appointmentId, int? doctorId}) async {
+  Future<ApiStatus> declineAppointment(
+      {int? appointmentId, int? doctorId}) async {
     Map<String, dynamic> map = {};
     map[pAppointmentId] = '$appointmentId';
     map[pDoctorId] = '$doctorId';
@@ -470,7 +490,8 @@ class ApiService {
     return ApiStatus.fromJson(jsonDecode(response.body));
   }
 
-  Future<AppointmentRequest> fetchAcceptedAppointsByDate({required String date}) async {
+  Future<AppointmentRequest> fetchAcceptedAppointsByDate(
+      {required String date}) async {
     http.Response response = await http.post(
       Uri.parse(Urls.fetchAcceptedAppointsByDate),
       headers: {pApiKeyName: ConstRes.apiKey},
@@ -479,9 +500,11 @@ class ApiService {
     return AppointmentRequest.fromJson(jsonDecode(response.body));
   }
 
-  Future<AppointmentRequest> fetchAppointmentHistory({required int? start}) async {
+  Future<AppointmentRequest> fetchAppointmentHistory(
+      {required int? start}) async {
     log(PrefService.id.toString());
-    http.Response response = await http.post(Uri.parse(Urls.fetchAppointmentHistory), headers: {
+    http.Response response =
+        await http.post(Uri.parse(Urls.fetchAppointmentHistory), headers: {
       pApiKeyName: ConstRes.apiKey,
     }, body: {
       pDoctorId: PrefService.id.toString(),
@@ -492,8 +515,11 @@ class ApiService {
   }
 
   Future<ApiStatus> addPrescription(
-      {required int? appointmentId, int? userId, required Map<String, dynamic>? medicine}) async {
-    http.Response response = await http.post(Uri.parse(Urls.addPrescription), headers: {
+      {required int? appointmentId,
+      int? userId,
+      required Map<String, dynamic>? medicine}) async {
+    http.Response response =
+        await http.post(Uri.parse(Urls.addPrescription), headers: {
       pApiKeyName: ConstRes.apiKey,
     }, body: {
       pAppointmentId: appointmentId.toString(),
@@ -503,8 +529,10 @@ class ApiService {
     return ApiStatus.fromJson(jsonDecode(response.body));
   }
 
-  Future<ApiStatus> editPrescription({int? prescriptionId, required Map<String, dynamic>? medicine}) async {
-    http.Response response = await http.post(Uri.parse(Urls.editPrescription), headers: {
+  Future<ApiStatus> editPrescription(
+      {int? prescriptionId, required Map<String, dynamic>? medicine}) async {
+    http.Response response =
+        await http.post(Uri.parse(Urls.editPrescription), headers: {
       pApiKeyName: ConstRes.apiKey,
     }, body: {
       pPrescriptionId: prescriptionId.toString(),
@@ -514,8 +542,12 @@ class ApiService {
   }
 
   Future<ApiStatus> completeAppointment(
-      {int? appointmentId, int? doctorId, required String otp, required String diagnoseWith}) async {
-    http.Response response = await http.post(Uri.parse(Urls.completeAppointment), headers: {
+      {int? appointmentId,
+      int? doctorId,
+      required String otp,
+      required String diagnoseWith}) async {
+    http.Response response =
+        await http.post(Uri.parse(Urls.completeAppointment), headers: {
       pApiKeyName: ConstRes.apiKey,
     }, body: {
       pAppointmentId: appointmentId.toString(),
@@ -532,7 +564,11 @@ class ApiService {
       headers: {
         pApiKeyName: ConstRes.apiKey,
       },
-      body: {pDoctorId: PrefService.id.toString(), pStart: start.toString(), pCount: pTen},
+      body: {
+        pDoctorId: PrefService.id.toString(),
+        pStart: start.toString(),
+        pCount: pTen
+      },
     );
     return WalletStatement.fromJson(jsonDecode(response.body));
   }
@@ -556,32 +592,46 @@ class ApiService {
       headers: {
         pApiKeyName: ConstRes.apiKey,
       },
-      body: {pDoctorId: PrefService.id.toString(), pStart: start.toString(), pCount: pTen},
+      body: {
+        pDoctorId: PrefService.id.toString(),
+        pStart: start.toString(),
+        pCount: pTen
+      },
     );
     return Review.fromJson(jsonDecode(response.body));
   }
 
-  Future<EarningHistory> fetchDoctorEarningHistory({String? month, String? year}) async {
+  Future<EarningHistory> fetchDoctorEarningHistory(
+      {String? month, String? year}) async {
     http.Response response = await http.post(
       Uri.parse(Urls.fetchDoctorEarningHistory),
       headers: {
         pApiKeyName: ConstRes.apiKey,
       },
-      body: {pDoctorId: PrefService.id.toString(), pMonth: month.toString(), pYear: year.toString()},
+      body: {
+        pDoctorId: PrefService.id.toString(),
+        pMonth: month.toString(),
+        pYear: year.toString()
+      },
     );
     return EarningHistory.fromJson(jsonDecode(response.body));
   }
 
   Future<PayoutHistory> fetchDoctorPayoutHistory() async {
-    http.Response response = await http.post(Uri.parse(Urls.fetchDoctorPayoutHistory),
-        headers: {pApiKeyName: ConstRes.apiKey}, body: {pDoctorId: PrefService.id.toString()});
+    http.Response response = await http.post(
+        Uri.parse(Urls.fetchDoctorPayoutHistory),
+        headers: {pApiKeyName: ConstRes.apiKey},
+        body: {pDoctorId: PrefService.id.toString()});
 
     return PayoutHistory.fromJson(jsonDecode(response.body));
   }
 
-  Future<ApiStatus> checkMobileNumberExists({required String mobileNumber}) async {
-    http.Response response = await http.post(Uri.parse(Urls.checkMobileNumberExists),
-        headers: {pApiKeyName: ConstRes.apiKey}, body: {pMobileNumber: mobileNumber});
+  Future<ApiStatus> checkMobileNumberExists(
+      {required String mobileNumber}) async {
+    http.Response response = await http.post(
+        Uri.parse(Urls.checkMobileNumberExists),
+        headers: {pApiKeyName: ConstRes.apiKey},
+        body: {pMobileNumber: mobileNumber});
 
     return ApiStatus.fromJson(jsonDecode(response.body));
   }
@@ -595,7 +645,8 @@ class ApiService {
   }
 
   Future<ApiStatus> logOutDoctor() async {
-    http.Response response = await http.post(Uri.parse(Urls.logOutDoctor), headers: {
+    http.Response response =
+        await http.post(Uri.parse(Urls.logOutDoctor), headers: {
       pApiKeyName: ConstRes.apiKey
     }, body: {
       pDoctorId: PrefService.id.toString(),
@@ -604,7 +655,8 @@ class ApiService {
   }
 
   Future<ApiStatus> deleteDoctorAccount() async {
-    http.Response response = await http.post(Uri.parse(Urls.deleteDoctorAccount), headers: {
+    http.Response response =
+        await http.post(Uri.parse(Urls.deleteDoctorAccount), headers: {
       pApiKeyName: ConstRes.apiKey
     }, body: {
       pDoctorId: PrefService.id.toString(),
@@ -613,12 +665,14 @@ class ApiService {
   }
 
   Future<GlobalSetting> fetchGlobalSettings() async {
-    http.Response response =
-        await http.post(Uri.parse(Urls.fetchGlobalSettings), headers: {pApiKeyName: ConstRes.apiKey});
+    http.Response response = await http.post(
+        Uri.parse(Urls.fetchGlobalSettings),
+        headers: {pApiKeyName: ConstRes.apiKey});
     GlobalSetting setting = GlobalSetting.fromJson(jsonDecode(response.body));
     PrefService prefService = PrefService();
     await prefService.init();
-    await prefService.saveString(key: kGlobalSetting, value: jsonEncode(setting.data));
+    await prefService.saveString(
+        key: kGlobalSetting, value: jsonEncode(setting.data));
     return setting;
   }
 
@@ -632,7 +686,8 @@ class ApiService {
     });
     if (image != null) {
       request.files.add(
-        http.MultipartFile(pFile, image.readAsBytes().asStream(), image.lengthSync(),
+        http.MultipartFile(
+            pFile, image.readAsBytes().asStream(), image.lengthSync(),
             filename: image.path.split("/").last),
       );
     }
@@ -644,20 +699,26 @@ class ApiService {
 
   Future<AgoraToken> getAgoraToken({required String channelName}) async {
     http.Response response = await http.post(Uri.parse(Urls.generateAgoraToken),
-        headers: {pApiKeyName: ConstRes.apiKey}, body: {pChannelName: channelName});
+        headers: {pApiKeyName: ConstRes.apiKey},
+        body: {pChannelName: channelName});
     return AgoraToken.fromJson(jsonDecode(response.body));
   }
 
   Future<FetchUserDetail> fetchUserDetails({required int userId}) async {
     http.Response response = await http.post(Uri.parse(Urls.fetchUserDetails),
-        headers: {pApiKeyName: ConstRes.apiKey}, body: {pUserId: userId.toString()});
+        headers: {pApiKeyName: ConstRes.apiKey},
+        body: {pUserId: userId.toString()});
     return FetchUserDetail.fromJson(jsonDecode(response.body));
   }
 
-  Future pushNotification({required Map<String, dynamic> data, required String token}) async {
+  Future pushNotification(
+      {required Map<String, dynamic> data, required String token}) async {
     await http.post(
       Uri.parse(Urls.pushNotificationToSingleUser),
-      headers: {pApiKeyName: ConstRes.apiKey, 'content-type': 'application/json'},
+      headers: {
+        pApiKeyName: ConstRes.apiKey,
+        'content-type': 'application/json'
+      },
       body: json.encode({
         'message': {'token': token, 'data': data}
       }),

@@ -36,12 +36,14 @@ class PersonalInformationScreen extends StatelessWidget {
                   return controller.isLoading
                       ? CustomUi.loaderWidget()
                       : SingleChildScrollView(
-                          keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                          keyboardDismissBehavior:
+                              ScrollViewKeyboardDismissBehavior.onDrag,
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Container(
-                                margin: const EdgeInsets.fromLTRB(20, 12, 20, 4),
+                                margin:
+                                    const EdgeInsets.fromLTRB(20, 12, 20, 4),
                                 padding: const EdgeInsets.all(14),
                                 decoration: BoxDecoration(
                                   color: ColorRes.primarySoft,
@@ -56,18 +58,24 @@ class PersonalInformationScreen extends StatelessWidget {
                                         alignment: Alignment.center,
                                         children: [
                                           ClipRRect(
-                                            borderRadius: BorderRadius.circular(24),
+                                            borderRadius:
+                                                BorderRadius.circular(24),
                                             child: GetBuilder(
                                               init: controller,
                                               builder: (context) {
-                                                return controller.profileImage != null
+                                                return controller
+                                                            .profileImage !=
+                                                        null
                                                     ? Image(
-                                                        image: FileImage(controller.profileImage!),
+                                                        image: FileImage(
+                                                            controller
+                                                                .profileImage!),
                                                         width: 100,
                                                         height: 100,
                                                         fit: BoxFit.cover,
                                                       )
-                                                    : controller.netWorkProfileImage != null
+                                                    : controller.netWorkProfileImage !=
+                                                            null
                                                         ? CachedNetworkImage(
                                                             imageUrl:
                                                                 '${ConstRes.itemBaseURL}${controller.netWorkProfileImage}',
@@ -76,14 +84,23 @@ class PersonalInformationScreen extends StatelessWidget {
                                                             height: 100,
                                                             width: 100,
                                                             fit: BoxFit.cover,
-                                                            errorWidget: (context, error, stackTrace) {
+                                                            errorWidget:
+                                                                (context, error,
+                                                                    stackTrace) {
                                                               return CustomUi.userPlaceHolder(
-                                                                  male: controller.doctorData?.gender ?? 0,
+                                                                  male: controller
+                                                                          .doctorData
+                                                                          ?.gender ??
+                                                                      0,
                                                                   height: 100);
                                                             },
                                                           )
                                                         : CustomUi.userPlaceHolder(
-                                                            male: controller.doctorData?.gender ?? 0, height: 100);
+                                                            male: controller
+                                                                    .doctorData
+                                                                    ?.gender ??
+                                                                0,
+                                                            height: 100);
                                               },
                                             ),
                                           ),
@@ -91,18 +108,27 @@ class PersonalInformationScreen extends StatelessWidget {
                                             bottom: 6,
                                             end: 6,
                                             child: ClipRRect(
-                                              borderRadius: BorderRadius.circular(30),
+                                              borderRadius:
+                                                  BorderRadius.circular(30),
                                               child: BackdropFilter(
-                                                filter: ImageFilter.blur(sigmaX: 7, sigmaY: 7),
+                                                filter: ImageFilter.blur(
+                                                    sigmaX: 7, sigmaY: 7),
                                                 child: Container(
                                                   height: 32,
                                                   width: 32,
                                                   decoration: BoxDecoration(
-                                                      color: ColorRes.ink.withValues(alpha: 0.45),
-                                                      border: Border.all(color: ColorRes.white, width: 1.5),
+                                                      color: ColorRes.ink
+                                                          .withValues(
+                                                              alpha: 0.45),
+                                                      border: Border.all(
+                                                          color: ColorRes.white,
+                                                          width: 1.5),
                                                       shape: BoxShape.circle),
-                                                  child: const Icon(Icons.photo_camera_rounded,
-                                                      size: 16, color: ColorRes.white),
+                                                  child: const Icon(
+                                                      Icons
+                                                          .photo_camera_rounded,
+                                                      size: 16,
+                                                      color: ColorRes.white),
                                                 ),
                                               ),
                                             ),
@@ -113,7 +139,8 @@ class PersonalInformationScreen extends StatelessWidget {
                                     const SizedBox(width: 14),
                                     Expanded(
                                       child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Text(
                                             controller.nameController.text,
@@ -135,12 +162,17 @@ class PersonalInformationScreen extends StatelessWidget {
                                               const SizedBox(width: 5),
                                               Expanded(
                                                 child: Text(
-                                                  controller.designationController.text,
+                                                  controller
+                                                      .designationController
+                                                      .text,
                                                   style: const TextStyle(
-                                                      color: ColorRes.primaryDark,
-                                                      fontFamily: FontRes.semiBold,
+                                                      color:
+                                                          ColorRes.primaryDark,
+                                                      fontFamily:
+                                                          FontRes.semiBold,
                                                       fontSize: 14,
-                                                      overflow: TextOverflow.ellipsis),
+                                                      overflow: TextOverflow
+                                                          .ellipsis),
                                                 ),
                                               ),
                                             ],
@@ -150,7 +182,9 @@ class PersonalInformationScreen extends StatelessWidget {
                                             controller.degreeController.text,
                                             maxLines: 2,
                                             overflow: TextOverflow.ellipsis,
-                                            style: const TextStyle(fontSize: 13, color: ColorRes.textSecondary),
+                                            style: const TextStyle(
+                                                fontSize: 13,
+                                                color: ColorRes.textSecondary),
                                           ),
                                         ],
                                       ),
@@ -160,7 +194,8 @@ class PersonalInformationScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 14),
                               Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 22),
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 22),
                                 child: Text(
                                   S.current.phoneNumber,
                                   style: const TextStyle(
@@ -175,7 +210,8 @@ class PersonalInformationScreen extends StatelessWidget {
                                 init: controller,
                                 builder: (controller) => Container(
                                   height: 54,
-                                  margin: const EdgeInsets.symmetric(horizontal: 20),
+                                  margin: const EdgeInsets.symmetric(
+                                      horizontal: 20),
                                   clipBehavior: Clip.antiAlias,
                                   decoration: BoxDecoration(
                                     color: ColorRes.aquaHaze,
@@ -183,27 +219,35 @@ class PersonalInformationScreen extends StatelessWidget {
                                     border: Border.all(color: ColorRes.border),
                                   ),
                                   child: TextField(
-                                    controller: controller.phoneNumberEditController,
+                                    controller:
+                                        controller.phoneNumberEditController,
                                     decoration: InputDecoration(
                                       border: InputBorder.none,
                                       enabledBorder: InputBorder.none,
                                       focusedBorder: InputBorder.none,
                                       filled: false,
-                                      contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(
+                                              horizontal: 10),
                                       prefixIcon: MobileNumberBox(
-                                        onSelectedCountry: controller.onSelectedCountry,
+                                        onSelectedCountry:
+                                            controller.onSelectedCountry,
                                         isRadius: false,
-                                        selectedCountry: controller.selectCountry,
+                                        selectedCountry:
+                                            controller.selectCountry,
                                       ),
                                     ),
                                     textAlignVertical: TextAlignVertical.center,
                                     cursorColor: ColorRes.darkJungleGreen,
                                     keyboardType: TextInputType.number,
                                     onTapOutside: (event) {
-                                      return FocusManager.instance.primaryFocus?.unfocus();
+                                      return FocusManager.instance.primaryFocus
+                                          ?.unfocus();
                                     },
                                     style: const TextStyle(
-                                        fontFamily: FontRes.bold, fontSize: 15, color: ColorRes.charcoalGrey),
+                                        fontFamily: FontRes.bold,
+                                        fontSize: 15,
+                                        color: ColorRes.charcoalGrey),
                                   ),
                                 ),
                               ),
@@ -233,8 +277,10 @@ class PersonalInformationScreen extends StatelessWidget {
                                       textFieldColor: ColorRes.mediumGrey,
                                       textFieldFontFamily: FontRes.medium,
                                       hintTitle: S.current.enterDesignation,
-                                      controller: controller.designationController,
-                                      focusNode: controller.designationFocusNode,
+                                      controller:
+                                          controller.designationController,
+                                      focusNode:
+                                          controller.designationFocusNode,
                                     );
                                   }),
                               GetBuilder(

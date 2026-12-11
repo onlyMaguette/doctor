@@ -36,7 +36,10 @@ class ProfileTopBarCard extends StatelessWidget {
                       "${doctorData?.experienceYear ?? 0} ${S.current.years}",
                       S.current.experience),
                   const VerticalDivider(
-                      width: 1, color: ColorRes.border, indent: 4, endIndent: 4),
+                      width: 1,
+                      color: ColorRes.border,
+                      indent: 4,
+                      endIndent: 4),
                   _stat(
                       Icons.favorite_rounded,
                       ColorRes.danger,

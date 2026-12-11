@@ -19,7 +19,11 @@ class MobileNumberBox extends StatefulWidget {
   final Country? selectedCountry;
   final bool isRadius;
 
-  const MobileNumberBox({Key? key, required this.onSelectedCountry, this.selectedCountry, this.isRadius = true})
+  const MobileNumberBox(
+      {Key? key,
+      required this.onSelectedCountry,
+      this.selectedCountry,
+      this.isRadius = true})
       : super(key: key);
 
   @override
@@ -88,7 +92,8 @@ class _MobileNumberBoxState extends State<MobileNumberBox> {
                   fontSize: 14,
                 ),
               ),
-              const Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: ColorRes.primary),
+              const Icon(Icons.keyboard_arrow_down_rounded,
+                  size: 18, color: ColorRes.primary),
             ],
           ),
         ),
@@ -143,7 +148,9 @@ class _CountrySheetState extends State<CountrySheet> {
   void _filterCountries() {
     setState(() {
       filterCountries = (countries?.country ?? [])
-          .where((country) => country.countryName!.toLowerCase().contains(controller.text.trim().toLowerCase()))
+          .where((country) => country.countryName!
+              .toLowerCase()
+              .contains(controller.text.trim().toLowerCase()))
           .toList();
     });
   }
@@ -163,7 +170,8 @@ class _CountrySheetState extends State<CountrySheet> {
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: AppSheetHeader(title: S.of(context).selectCountry, onClose: () => Get.back()),
+            child: AppSheetHeader(
+                title: S.of(context).selectCountry, onClose: () => Get.back()),
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
@@ -179,7 +187,8 @@ class _CountrySheetState extends State<CountrySheet> {
             child: ListView.separated(
               itemCount: filterCountries.length,
               padding: const EdgeInsets.symmetric(horizontal: 12),
-              separatorBuilder: (context, index) => const Divider(height: 1, indent: 52),
+              separatorBuilder: (context, index) =>
+                  const Divider(height: 1, indent: 52),
               itemBuilder: (context, index) {
                 return InkWell(
                   borderRadius: BorderRadius.circular(12),
@@ -188,7 +197,8 @@ class _CountrySheetState extends State<CountrySheet> {
                     Get.back();
                   },
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
                     child: Row(
                       children: [
                         CountryFlag.fromCountryCode(
@@ -202,7 +212,9 @@ class _CountrySheetState extends State<CountrySheet> {
                           child: Text(
                             filterCountries[index].countryName ?? countryName,
                             style: const TextStyle(
-                                color: ColorRes.textPrimary, fontFamily: FontRes.semiBold, fontSize: 14.5),
+                                color: ColorRes.textPrimary,
+                                fontFamily: FontRes.semiBold,
+                                fontSize: 14.5),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                           ),

@@ -33,7 +33,9 @@ class ListTiles extends StatelessWidget {
               Container(
                 height: 36,
                 width: 36,
-                decoration: BoxDecoration(color: accent.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(11)),
+                decoration: BoxDecoration(
+                    color: accent.withValues(alpha: 0.1),
+                    borderRadius: BorderRadius.circular(11)),
                 child: Icon(leading, size: 19, color: accent),
               ),
               const SizedBox(width: 14),
@@ -42,11 +44,15 @@ class ListTiles extends StatelessWidget {
               child: Text(
                 title,
                 style: TextStyle(
-                    fontFamily: FontRes.semiBold, color: danger ? textColor : ColorRes.textPrimary, fontSize: 14.5),
+                    fontFamily: FontRes.semiBold,
+                    color: danger ? textColor : ColorRes.textPrimary,
+                    fontSize: 14.5),
               ),
             ),
             Icon(
-              Directionality.of(context) == TextDirection.rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded,
+              Directionality.of(context) == TextDirection.rtl
+                  ? Icons.chevron_left_rounded
+                  : Icons.chevron_right_rounded,
               size: 22,
               color: danger ? iconColor : ColorRes.textMuted,
             )
@@ -82,7 +88,10 @@ class ListTilesGroup extends StatelessWidget {
               child: Text(
                 title!.toUpperCase(),
                 style: const TextStyle(
-                    fontFamily: FontRes.bold, fontSize: 11.5, letterSpacing: 0.8, color: ColorRes.textMuted),
+                    fontFamily: FontRes.bold,
+                    fontSize: 11.5,
+                    letterSpacing: 0.8,
+                    color: ColorRes.textMuted),
               ),
             ),
           Container(
@@ -92,7 +101,8 @@ class ListTilesGroup extends StatelessWidget {
               borderRadius: BorderRadius.circular(20),
               border: Border.all(color: ColorRes.border),
             ),
-            child: Material(color: Colors.transparent, child: Column(children: items)),
+            child: Material(
+                color: Colors.transparent, child: Column(children: items)),
           ),
         ],
       ),

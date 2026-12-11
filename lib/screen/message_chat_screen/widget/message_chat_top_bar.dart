@@ -42,14 +42,20 @@ class MessageChatTopBar extends StatelessWidget {
                 child: Row(
                   children: [
                     AppCircleButton(
-                      icon: rtl ? Icons.arrow_forward_ios_rounded : Icons.arrow_back_ios_new_rounded,
+                      icon: rtl
+                          ? Icons.arrow_forward_ios_rounded
+                          : Icons.arrow_back_ios_new_rounded,
                       iconSize: 18,
                       onTap: () {
                         Get.back();
                       },
                     ),
                     const SizedBox(width: 12),
-                    AppAvatar(name: user?.username, image: user?.image, size: 46, radius: 15),
+                    AppAvatar(
+                        name: user?.username,
+                        image: user?.image,
+                        size: 46,
+                        radius: 15),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(
@@ -158,9 +164,12 @@ class ConfirmationDialog extends StatelessWidget {
             Container(
               height: 60,
               width: 60,
-              decoration: BoxDecoration(color: accent.withValues(alpha: 0.1), shape: BoxShape.circle),
+              decoration: BoxDecoration(
+                  color: accent.withValues(alpha: 0.1), shape: BoxShape.circle),
               child: Icon(
-                destructive ? Icons.delete_outline_rounded : Icons.help_outline_rounded,
+                destructive
+                    ? Icons.delete_outline_rounded
+                    : Icons.help_outline_rounded,
                 color: accent,
                 size: 28,
               ),
@@ -169,14 +178,21 @@ class ConfirmationDialog extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style: const TextStyle(color: ColorRes.ink, fontSize: 17, height: 1.35, fontFamily: FontRes.bold),
+              style: const TextStyle(
+                  color: ColorRes.ink,
+                  fontSize: 17,
+                  height: 1.35,
+                  fontFamily: FontRes.bold),
             ),
             if ((title2 ?? '').isNotEmpty) ...[
               const SizedBox(height: 8),
               Text(
                 title2!,
                 textAlign: TextAlign.center,
-                style: const TextStyle(color: ColorRes.textSecondary, fontSize: 13.5, height: 1.45),
+                style: const TextStyle(
+                    color: ColorRes.textSecondary,
+                    fontSize: 13.5,
+                    height: 1.45),
               ),
             ],
             const SizedBox(height: 24),
@@ -197,7 +213,8 @@ class ConfirmationDialog extends StatelessWidget {
                         S.current.cancel,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 14.5, fontFamily: FontRes.semiBold),
+                        style: const TextStyle(
+                            fontSize: 14.5, fontFamily: FontRes.semiBold),
                       ),
                     ),
                   ),
@@ -210,13 +227,15 @@ class ConfirmationDialog extends StatelessWidget {
                       onPressed: onPositiveBtn,
                       style: FilledButton.styleFrom(
                         minimumSize: const Size(0, 50),
-                        backgroundColor: destructive ? ColorRes.danger : positiveTextColor,
+                        backgroundColor:
+                            destructive ? ColorRes.danger : positiveTextColor,
                       ),
                       child: Text(
                         positiveText,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(fontSize: 14.5, fontFamily: FontRes.semiBold),
+                        style: const TextStyle(
+                            fontSize: 14.5, fontFamily: FontRes.semiBold),
                       ),
                     ),
                   ),

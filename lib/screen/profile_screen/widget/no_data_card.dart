@@ -31,12 +31,17 @@ class NoDataCard extends StatelessWidget {
         children: [
           Text(
             '${S.current.thereIsNothingToShow}${S.current.pleaseAddSome}$title${S.current.toYourProfile}',
-            style: const TextStyle(color: ColorRes.textPrimary, fontSize: 14, height: 1.45, fontFamily: FontRes.medium),
+            style: const TextStyle(
+                color: ColorRes.textPrimary,
+                fontSize: 14,
+                height: 1.45,
+                fontFamily: FontRes.medium),
           ),
           const SizedBox(height: 6),
           Text(
             example,
-            style: const TextStyle(color: ColorRes.textMuted, fontSize: 13, height: 1.4),
+            style: const TextStyle(
+                color: ColorRes.textMuted, fontSize: 13, height: 1.4),
           ),
           const SizedBox(height: 14),
           Material(
@@ -46,18 +51,23 @@ class NoDataCard extends StatelessWidget {
               onTap: onTap,
               borderRadius: BorderRadius.circular(30),
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    const Icon(Icons.add_rounded, size: 18, color: ColorRes.primary),
+                    const Icon(Icons.add_rounded,
+                        size: 18, color: ColorRes.primary),
                     const SizedBox(width: 6),
                     Flexible(
                       child: Text(
                         '${S.current.add} $title',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(color: ColorRes.primary, fontSize: 14, fontFamily: FontRes.bold),
+                        style: const TextStyle(
+                            color: ColorRes.primary,
+                            fontSize: 14,
+                            fontFamily: FontRes.bold),
                       ),
                     ),
                   ],

@@ -1,3 +1,4 @@
+import 'package:doctor_flutter/common/ink_surface.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/screen/appointment_screen/widget/select_month_dialog.dart';
 import 'package:doctor_flutter/screen/earning_report_screen/earning_report_screen_controller.dart';
@@ -38,51 +39,59 @@ class ChartBox extends StatelessWidget {
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
-                                    color: ColorRes.textSecondary, fontFamily: FontRes.medium, fontSize: 12.5)),
+                                    color: ColorRes.textSecondary,
+                                    fontFamily: FontRes.medium,
+                                    fontSize: 12.5)),
                             const SizedBox(height: 2),
                             Text(
                               "$dollar${controller.thisMonthEarning}",
-                              style: const TextStyle(color: ColorRes.ink, fontFamily: FontRes.extraBold, fontSize: 22),
+                              style: const TextStyle(
+                                  color: ColorRes.ink,
+                                  fontFamily: FontRes.extraBold,
+                                  fontSize: 22),
                             ),
                           ],
                         ),
                       );
                     }),
                 const SizedBox(width: 8),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                InkSurface(
+                  onTap: () {
+                    showDialog(
+                      context: context,
+                      builder: (context) => SelectMonthDialog(
+                        onDoneClick: controller.onDoneClick,
+                        month: controller.month,
+                        year: controller.year,
+                      ),
+                    );
+                  },
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
                   decoration: BoxDecoration(
                     color: ColorRes.primarySoft,
                     borderRadius: BorderRadius.circular(30),
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.calendar_month_rounded, size: 17, color: ColorRes.primary),
+                      const Icon(Icons.calendar_month_rounded,
+                          size: 17, color: ColorRes.primary),
                       const SizedBox(
                         width: 4,
                       ),
-                      InkWell(
-                        onTap: () {
-                          showDialog(
-                            context: context,
-                            builder: (context) => SelectMonthDialog(
-                              onDoneClick: controller.onDoneClick,
-                              month: controller.month,
-                              year: controller.year,
-                            ),
-                          );
-                        },
-                        child: GetBuilder(
-                            init: controller,
-                            builder: (context) {
-                              return Text(
-                                " ${DateFormat(mmmm, 'en').format(DateTime(controller.year, controller.month))} ${controller.year}",
-                                style: const TextStyle(
-                                    fontSize: 13.5, fontFamily: FontRes.bold, color: ColorRes.primary),
-                              );
-                            }),
-                      ),
-                      const Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: ColorRes.primary),
+                      GetBuilder(
+                          init: controller,
+                          builder: (context) {
+                            return Text(
+                              " ${DateFormat(mmmm, 'en').format(DateTime(controller.year, controller.month))} ${controller.year}",
+                              style: const TextStyle(
+                                  fontSize: 13.5,
+                                  fontFamily: FontRes.bold,
+                                  color: ColorRes.primary),
+                            );
+                          }),
+                      const Icon(Icons.keyboard_arrow_down_rounded,
+                          size: 18, color: ColorRes.primary),
                     ],
                   ),
                 )
@@ -99,8 +108,14 @@ class ChartBox extends StatelessWidget {
                       name: S.current.purchase,
                       axisLine: const AxisLine(width: 0),
                       majorTickLines: const MajorTickLines(size: 0),
-                      majorGridLines: MajorGridLines(width: 1, color: ColorRes.border.withValues(alpha: 0.8), dashArray: const <double>[4, 4]),
-                      labelStyle: const TextStyle(color: ColorRes.textMuted, fontSize: 10.5, fontFamily: FontRes.medium),
+                      majorGridLines: MajorGridLines(
+                          width: 1,
+                          color: ColorRes.border.withValues(alpha: 0.8),
+                          dashArray: const <double>[4, 4]),
+                      labelStyle: const TextStyle(
+                          color: ColorRes.textMuted,
+                          fontSize: 10.5,
+                          fontFamily: FontRes.medium),
                     ),
                     series: <CartesianSeries>[
                       SplineAreaSeries<SalesData, int>(
@@ -112,7 +127,10 @@ class ChartBox extends StatelessWidget {
                         gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          colors: [ColorRes.primary.withValues(alpha: 0.28), ColorRes.primary.withValues(alpha: 0.0)],
+                          colors: [
+                            ColorRes.primary.withValues(alpha: 0.28),
+                            ColorRes.primary.withValues(alpha: 0.0)
+                          ],
                         ),
                         borderColor: ColorRes.primary,
                         borderWidth: 2.5,

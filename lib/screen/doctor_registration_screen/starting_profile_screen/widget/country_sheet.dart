@@ -37,7 +37,8 @@ class CountrySheet extends StatelessWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20),
-                child: AppSheetHeader(title: S.current.selectCountry, onClose: () => Get.back()),
+                child: AppSheetHeader(
+                    title: S.current.selectCountry, onClose: () => Get.back()),
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
@@ -48,7 +49,10 @@ class CountrySheet extends StatelessWidget {
                     hintText: S.of(context).searchCountryName,
                     prefixIcon: const Icon(Icons.search_rounded, size: 22),
                   ),
-                  style: const TextStyle(fontSize: 14.5, color: ColorRes.textPrimary, fontFamily: FontRes.medium),
+                  style: const TextStyle(
+                      fontSize: 14.5,
+                      color: ColorRes.textPrimary,
+                      fontFamily: FontRes.medium),
                   onChanged: onCountryChange,
                 ),
               ),
@@ -56,14 +60,16 @@ class CountrySheet extends StatelessWidget {
                 child: ListView.separated(
                   itemCount: country.length,
                   padding: const EdgeInsets.symmetric(horizontal: 12),
-                  separatorBuilder: (context, index) => const Divider(height: 1, indent: 8, endIndent: 8),
+                  separatorBuilder: (context, index) =>
+                      const Divider(height: 1, indent: 8, endIndent: 8),
                   itemBuilder: (context, index) {
                     Country c = country[index];
                     return InkWell(
                       borderRadius: BorderRadius.circular(12),
                       onTap: () => onCountryTap(c),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 14),
                         child: Text(
                           c.countryName ?? '',
                           style: const TextStyle(

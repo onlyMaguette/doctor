@@ -52,7 +52,8 @@ class _RegistrationSuccessfulScreenState
               padding: const EdgeInsets.only(top: 2),
               child: Text(
                 text,
-                style: const TextStyle(color: ColorRes.textSecondary, fontSize: 14.5, height: 1.5),
+                style: const TextStyle(
+                    color: ColorRes.textSecondary, fontSize: 14.5, height: 1.5),
               ),
             ),
           ),
@@ -72,11 +73,14 @@ class _RegistrationSuccessfulScreenState
           highlightColor: Colors.transparent,
           onTap: () async {
             if (data?.status == 0) {
-              CustomUi.snackBar(message: S.current.yourProfileIsPending, iconData: Icons.person);
+              CustomUi.snackBar(
+                  message: S.current.yourProfileIsPending,
+                  iconData: Icons.person);
             }
           },
           child: SingleChildScrollView(
-            padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 24),
+            padding: EdgeInsets.only(
+                bottom: MediaQuery.paddingOf(context).bottom + 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -84,9 +88,11 @@ class _RegistrationSuccessfulScreenState
                   width: double.infinity,
                   decoration: const BoxDecoration(
                     gradient: StyleRes.headerGradient,
-                    borderRadius: BorderRadius.vertical(bottom: Radius.circular(36)),
+                    borderRadius:
+                        BorderRadius.vertical(bottom: Radius.circular(36)),
                   ),
-                  padding: EdgeInsets.fromLTRB(24, MediaQuery.paddingOf(context).top + 36, 24, 32),
+                  padding: EdgeInsets.fromLTRB(
+                      24, MediaQuery.paddingOf(context).top + 36, 24, 32),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -100,10 +106,13 @@ class _RegistrationSuccessfulScreenState
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                  color: ColorRes.ink.withValues(alpha: 0.18), blurRadius: 24, offset: const Offset(0, 10))
+                                  color: ColorRes.ink.withValues(alpha: 0.18),
+                                  blurRadius: 24,
+                                  offset: const Offset(0, 10))
                             ],
                           ),
-                          child: Image.asset(AssetRes.iconParkSolidCorrect, color: ColorRes.success),
+                          child: Image.asset(AssetRes.iconParkSolidCorrect,
+                              color: ColorRes.success),
                         ),
                       ),
                       const SizedBox(height: 22),
@@ -112,11 +121,16 @@ class _RegistrationSuccessfulScreenState
                         child: RichText(
                           text: TextSpan(
                             text: S.current.doctor,
-                            style: const TextStyle(color: ColorRes.white, fontSize: 26, fontFamily: FontRes.extraBold),
+                            style: const TextStyle(
+                                color: ColorRes.white,
+                                fontSize: 26,
+                                fontFamily: FontRes.extraBold),
                             children: [
                               TextSpan(
                                 text: " ${S.current.registration}",
-                                style: const TextStyle(color: ColorRes.white, fontFamily: FontRes.medium),
+                                style: const TextStyle(
+                                    color: ColorRes.white,
+                                    fontFamily: FontRes.medium),
                               )
                             ],
                           ),
@@ -128,22 +142,29 @@ class _RegistrationSuccessfulScreenState
                         child: Text(
                           S.current.submissionSuccessful,
                           style: TextStyle(
-                              color: ColorRes.white.withValues(alpha: 0.92), fontFamily: FontRes.semiBold, fontSize: 17),
+                              color: ColorRes.white.withValues(alpha: 0.92),
+                              fontFamily: FontRes.semiBold,
+                              fontSize: 17),
                         ),
                       ),
                       const SizedBox(height: 16),
                       FadeSlideIn(
                         delayMs: 200,
                         child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 14, vertical: 8),
                           decoration: BoxDecoration(
                             color: ColorRes.white.withValues(alpha: 0.18),
                             borderRadius: BorderRadius.circular(30),
-                            border: Border.all(color: ColorRes.white.withValues(alpha: 0.3)),
+                            border: Border.all(
+                                color: ColorRes.white.withValues(alpha: 0.3)),
                           ),
                           child: Text(
                             '${S.current.requestId}${data?.doctorNumber ?? ''}',
-                            style: const TextStyle(color: ColorRes.white, fontFamily: FontRes.bold, fontSize: 13.5),
+                            style: const TextStyle(
+                                color: ColorRes.white,
+                                fontFamily: FontRes.bold,
+                                fontSize: 13.5),
                           ),
                         ),
                       ),
@@ -160,9 +181,12 @@ class _RegistrationSuccessfulScreenState
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        _infoRow(Icons.fact_check_rounded, S.current.allOfTheDetailsEtc),
-                        _infoRow(Icons.schedule_rounded, S.current.itWillTakeAroundEtc),
-                        _infoRow(Icons.support_agent_rounded, S.current.writeUsOnBelowEtc),
+                        _infoRow(Icons.fact_check_rounded,
+                            S.current.allOfTheDetailsEtc),
+                        _infoRow(Icons.schedule_rounded,
+                            S.current.itWillTakeAroundEtc),
+                        _infoRow(Icons.support_agent_rounded,
+                            S.current.writeUsOnBelowEtc),
                       ],
                     ),
                   ),
@@ -173,20 +197,24 @@ class _RegistrationSuccessfulScreenState
                     delayMs: 320,
                     child: Container(
                       margin: const EdgeInsets.symmetric(horizontal: 20),
-                      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 14),
                       decoration: BoxDecoration(
                         color: ColorRes.primarySoft,
                         borderRadius: BorderRadius.circular(16),
                       ),
                       child: Row(
                         children: [
-                          const Icon(Icons.mail_outline_rounded, color: ColorRes.primary),
+                          const Icon(Icons.mail_outline_rounded,
+                              color: ColorRes.primary),
                           const SizedBox(width: 10),
                           Expanded(
                             child: SelectableText(
                               settings?.supportEmail ?? '',
                               style: const TextStyle(
-                                  color: ColorRes.primaryDark, fontSize: 15, fontFamily: FontRes.bold),
+                                  color: ColorRes.primaryDark,
+                                  fontSize: 15,
+                                  fontFamily: FontRes.bold),
                             ),
                           ),
                         ],

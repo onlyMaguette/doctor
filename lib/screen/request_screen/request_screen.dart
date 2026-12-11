@@ -16,45 +16,47 @@ class RequestScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = RequestScreenController();
     return ColoredBox(
-     color: ColorRes.white,
-     child: Column(
-      children: [
-        TopBarTab(title: S.current.requests),
-        Expanded(
-          child: GetBuilder(
-            init: controller,
-            builder: (context) {
-              return controller.isLoading
-                  ? CustomUi.loaderWidget()
-                  : controller.appointment.isEmpty
-                      ? CustomUi.noDataImage(message: S.current.noRequestData, icon: Icons.mark_email_unread_rounded)
-                      : ListView.builder(
-                          controller: controller.requestController,
-                          itemCount: controller.appointment.length,
-                          padding: const EdgeInsets.only(top: 4, bottom: 24),
-                          itemBuilder: (context, index) {
-                            AppointmentData? data =
-                                controller.appointment[index];
-                            return GestureDetector(
-                              onTap: () {
-                                controller.onViewTap(data);
-                              },
-                              child: FadeSlideIn(
-                               delayMs: index.clamp(0, 6) * 50,
-                               child: UserCard(
-                                isViewVisible: true,
-                                appointmentData: data,
-                                onViewTap: () => controller.onViewTap(data),
-                              ),
-                              ),
-                            );
-                          },
-                        );
-            },
+      color: ColorRes.white,
+      child: Column(
+        children: [
+          TopBarTab(title: S.current.requests),
+          Expanded(
+            child: GetBuilder(
+              init: controller,
+              builder: (context) {
+                return controller.isLoading
+                    ? CustomUi.loaderWidget()
+                    : controller.appointment.isEmpty
+                        ? CustomUi.noDataImage(
+                            message: S.current.noRequestData,
+                            icon: Icons.mark_email_unread_rounded)
+                        : ListView.builder(
+                            controller: controller.requestController,
+                            itemCount: controller.appointment.length,
+                            padding: const EdgeInsets.only(top: 4, bottom: 24),
+                            itemBuilder: (context, index) {
+                              AppointmentData? data =
+                                  controller.appointment[index];
+                              return GestureDetector(
+                                onTap: () {
+                                  controller.onViewTap(data);
+                                },
+                                child: FadeSlideIn(
+                                  delayMs: index.clamp(0, 6) * 50,
+                                  child: UserCard(
+                                    isViewVisible: true,
+                                    appointmentData: data,
+                                    onViewTap: () => controller.onViewTap(data),
+                                  ),
+                                ),
+                              );
+                            },
+                          );
+              },
+            ),
           ),
-        ),
-      ],
-    ),
+        ],
+      ),
     );
   }
 }

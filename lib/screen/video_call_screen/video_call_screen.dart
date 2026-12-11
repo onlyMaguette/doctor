@@ -13,7 +13,8 @@ import 'package:get/get.dart';
 class VideoCallScreen extends StatelessWidget {
   final AppointmentChat appointmentChat;
 
-  const VideoCallScreen({Key? key, required this.appointmentChat}) : super(key: key);
+  const VideoCallScreen({Key? key, required this.appointmentChat})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -33,14 +34,19 @@ class VideoCallScreen extends StatelessWidget {
                   child: controller.remoteUserId != null
                       ? Stack(
                           children: [
-                            controller.isRemoteMutedVideo || controller.type == 1
+                            controller.isRemoteMutedVideo ||
+                                    controller.type == 1
 
                                 /// If remote user mute video and left the meeting ///
                                 ? Align(
                                     alignment: Alignment.center,
                                     child: RemotePlaceHolder(
-                                        image: appointmentChat.videoCall?.patientImage ?? '',
-                                        name: appointmentChat.videoCall?.patientName?[0] ?? '',
+                                        image: appointmentChat
+                                                .videoCall?.patientImage ??
+                                            '',
+                                        name: appointmentChat
+                                                .videoCall?.patientName?[0] ??
+                                            '',
                                         widget: const SizedBox()),
                                   )
 
@@ -48,8 +54,11 @@ class VideoCallScreen extends StatelessWidget {
                                 : AgoraVideoView(
                                     controller: VideoViewController.remote(
                                       rtcEngine: controller.agoraEngine,
-                                      canvas: VideoCanvas(uid: controller.remoteUserId),
-                                      connection: RtcConnection(channelId: appointmentChat.videoCall?.channelId),
+                                      canvas: VideoCanvas(
+                                          uid: controller.remoteUserId),
+                                      connection: RtcConnection(
+                                          channelId: appointmentChat
+                                              .videoCall?.channelId),
                                     ),
                                   ),
 
@@ -64,9 +73,12 @@ class VideoCallScreen extends StatelessWidget {
                                           '${ConstRes.itemBaseURL}${appointmentChat.videoCall?.patientImage}',
                                           width: 100,
                                           height: 100,
-                                          errorBuilder: (context, error, stackTrace) {
+                                          errorBuilder:
+                                              (context, error, stackTrace) {
                                             return BlurImageTextCard(
-                                              name: appointmentChat.videoCall?.patientName?[0] ?? '',
+                                              name: appointmentChat.videoCall
+                                                      ?.patientName?[0] ??
+                                                  '',
                                               size: 100,
                                             );
                                           },
@@ -79,11 +91,13 @@ class VideoCallScreen extends StatelessWidget {
                                 ),
                                 controller.type == 1
                                     ? BlurTextCard(
-                                        name: '${appointmentChat.videoCall?.patientName ?? ''} Left the meeting')
+                                        name:
+                                            '${appointmentChat.videoCall?.patientName ?? ''} Left the meeting')
                                     : !controller.isRemoteMutedAudio
                                         ? const SizedBox()
                                         : BlurTextCard(
-                                            name: '${appointmentChat.videoCall?.patientName ?? ''} Mute the Audio'),
+                                            name:
+                                                '${appointmentChat.videoCall?.patientName ?? ''} Mute the Audio'),
                               ],
                             )
                           ],
@@ -92,8 +106,11 @@ class VideoCallScreen extends StatelessWidget {
                       /// If remote user not enter the meeting ///
                       : RemotePlaceHolder(
                           image: appointmentChat.videoCall?.patientImage ?? '',
-                          name: appointmentChat.videoCall?.patientName?[0] ?? '',
-                          widget: BlurTextCard(name: 'Waiting for ${appointmentChat.videoCall?.patientName ?? ''}')),
+                          name:
+                              appointmentChat.videoCall?.patientName?[0] ?? '',
+                          widget: BlurTextCard(
+                              name:
+                                  'Waiting for ${appointmentChat.videoCall?.patientName ?? ''}')),
                 ),
                 SafeArea(
                   bottom: false,
@@ -110,9 +127,13 @@ class VideoCallScreen extends StatelessWidget {
                           ),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(18),
-                            border: Border.all(color: ColorRes.white.withValues(alpha: 0.7), width: 1.5),
+                            border: Border.all(
+                                color: ColorRes.white.withValues(alpha: 0.7),
+                                width: 1.5),
                             boxShadow: [
-                              BoxShadow(color: ColorRes.black.withValues(alpha: 0.3), blurRadius: 16),
+                              BoxShadow(
+                                  color: ColorRes.black.withValues(alpha: 0.3),
+                                  blurRadius: 16),
                             ],
                           ),
                           child: controller.isJoined
@@ -128,15 +149,21 @@ class VideoCallScreen extends StatelessWidget {
                                           ),
                                         )
                                       : LocalPlaceHolder(
-                                          image: '${appointmentChat.senderUser?.image}',
-                                          name:
-                                              appointmentChat.senderUser?.name?.replaceAll('Dr.', '').trim()[0] ?? ''),
+                                          image:
+                                              '${appointmentChat.senderUser?.image}',
+                                          name: appointmentChat.senderUser?.name
+                                                  ?.replaceAll('Dr.', '')
+                                                  .trim()[0] ??
+                                              ''),
                                 )
 
                               /// I am not enter the meeting ///
                               : LocalPlaceHolder(
                                   image: '${appointmentChat.senderUser?.image}',
-                                  name: appointmentChat.senderUser?.name?.replaceAll('Dr.', '').trim()[0] ?? '',
+                                  name: appointmentChat.senderUser?.name
+                                          ?.replaceAll('Dr.', '')
+                                          .trim()[0] ??
+                                      '',
                                   size: double.infinity,
                                 ),
                         ),
@@ -167,11 +194,16 @@ class BlurImageTextCard extends StatelessWidget {
     return Container(
       height: 100,
       width: 100,
-      decoration: BoxDecoration(shape: BoxShape.circle, color: bg ?? ColorRes.grey.withValues(alpha: 0.5)),
+      decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: bg ?? ColorRes.grey.withValues(alpha: 0.5)),
       alignment: Alignment.center,
       child: Text(
         name,
-        style: TextStyle(color: ColorRes.white, fontSize: ((size ?? 35) / 2), fontFamily: FontRes.black),
+        style: TextStyle(
+            color: ColorRes.white,
+            fontSize: ((size ?? 35) / 2),
+            fontFamily: FontRes.black),
       ),
     );
   }
@@ -189,7 +221,11 @@ class BlurTextCard extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
         decoration: BoxDecoration(color: ColorRes.ink.withValues(alpha: 0.6)),
-        child: Text(name, style: const TextStyle(fontFamily: FontRes.medium, color: ColorRes.white, fontSize: 13)),
+        child: Text(name,
+            style: const TextStyle(
+                fontFamily: FontRes.medium,
+                color: ColorRes.white,
+                fontSize: 13)),
       ),
     );
   }

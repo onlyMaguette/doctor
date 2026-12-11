@@ -22,11 +22,15 @@ class ServiceLocationScreen extends StatelessWidget {
       body: Column(
         children: [
           TopBarArea(title: S.current.serviceLocations),
-          SettingsFiledTopBar(title1: S.current.addHospitalsWhereYouEtc, title2: S.current.thisHelpsPatientsToEtc),
+          SettingsFiledTopBar(
+              title1: S.current.addHospitalsWhereYouEtc,
+              title2: S.current.thisHelpsPatientsToEtc),
           GetBuilder(
             init: controller,
             builder: (context) {
-              return controller.isLoading ? CustomUi.loaderWidget() : _serviceLocationList(controller: controller);
+              return controller.isLoading
+                  ? CustomUi.loaderWidget()
+                  : _serviceLocationList(controller: controller);
             },
           ),
         ],
@@ -45,16 +49,22 @@ class ServiceLocationScreen extends StatelessWidget {
     );
   }
 
-  Widget _serviceLocationList({required ServiceLocationScreenController controller}) {
+  Widget _serviceLocationList(
+      {required ServiceLocationScreenController controller}) {
     return GetBuilder(
       init: controller,
       builder: (_) {
         return Expanded(
-          child: controller.serviceLocation == null || controller.serviceLocation!.isEmpty
-              ? CustomUi.noData(message: '${S.current.no} ${S.current.servicesLocation}', icon: Icons.location_on_rounded)
+          child: controller.serviceLocation == null ||
+                  controller.serviceLocation!.isEmpty
+              ? CustomUi.noData(
+                  message: '${S.current.no} ${S.current.servicesLocation}',
+                  icon: Icons.location_on_rounded)
               : ListView.builder(
                   itemCount: controller.serviceLocation?.length ?? 0,
-                  padding: EdgeInsets.only(top: 4, bottom: MediaQuery.paddingOf(Get.context!).bottom + 96),
+                  padding: EdgeInsets.only(
+                      top: 4,
+                      bottom: MediaQuery.paddingOf(Get.context!).bottom + 96),
                   itemBuilder: (context, index) {
                     ServiceLocations? data = controller.serviceLocation?[index];
                     return Container(
@@ -63,7 +73,8 @@ class ServiceLocationScreen extends StatelessWidget {
                       padding: const EdgeInsets.fromLTRB(14, 12, 4, 12),
                       child: Row(
                         children: [
-                          const AppIconBadge(icon: Icons.local_hospital_rounded),
+                          const AppIconBadge(
+                              icon: Icons.local_hospital_rounded),
                           const SizedBox(width: 12),
                           Expanded(
                             child: Column(
@@ -82,7 +93,8 @@ class ServiceLocationScreen extends StatelessWidget {
                                 const SizedBox(height: 4),
                                 Row(
                                   children: [
-                                    const Icon(Icons.place_outlined, size: 14, color: ColorRes.textMuted),
+                                    const Icon(Icons.place_outlined,
+                                        size: 14, color: ColorRes.textMuted),
                                     const SizedBox(width: 4),
                                     Expanded(
                                       child: Text(
@@ -132,11 +144,14 @@ class _PopUpMenuCustomState extends State<PopUpMenuCustom> {
     return PopupMenuButton(
       icon: const Icon(Icons.more_vert_rounded, color: ColorRes.textMuted),
       onSelected: (value) {
-        widget.controller.hospitalNameController = TextEditingController(text: widget.data?.hospitalTitle ?? '');
-        widget.controller.hospitalAddressController = TextEditingController(text: widget.data?.hospitalAddress ?? '');
+        widget.controller.hospitalNameController =
+            TextEditingController(text: widget.data?.hospitalTitle ?? '');
+        widget.controller.hospitalAddressController =
+            TextEditingController(text: widget.data?.hospitalAddress ?? '');
 
         if (value == 0) {
-          widget.controller.navigatePage(apiType: 2, serviceLocations: widget.data);
+          widget.controller
+              .navigatePage(apiType: 2, serviceLocations: widget.data);
         } else {
           widget.controller.addServiceLocationApiCall(
             type: 3,
@@ -156,9 +171,11 @@ class _PopUpMenuCustomState extends State<PopUpMenuCustom> {
         PopupMenuItem(
           value: 1,
           child: Row(children: [
-            const Icon(Icons.delete_outline_rounded, size: 18, color: ColorRes.danger),
+            const Icon(Icons.delete_outline_rounded,
+                size: 18, color: ColorRes.danger),
             const SizedBox(width: 10),
-            Text(S.current.delete, style: const TextStyle(color: ColorRes.danger)),
+            Text(S.current.delete,
+                style: const TextStyle(color: ColorRes.danger)),
           ]),
         ),
       ],

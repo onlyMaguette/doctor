@@ -55,13 +55,18 @@ class AppointmentChatScreenController extends GetxController {
 
   void sendTextMsg() {
     if (msgController.text.isNotEmpty) {
-      sendChatMessage(msgType: FirebaseRes.text, msg: msgController.text.trim());
+      sendChatMessage(
+          msgType: FirebaseRes.text, msg: msgController.text.trim());
       msgController.clear();
     }
   }
 
   Future<void> sendChatMessage(
-      {String? msg, required String msgType, String? image, String? videoCallTime, String? video}) async {
+      {String? msg,
+      required String msgType,
+      String? image,
+      String? videoCallTime,
+      String? video}) async {
     String time = DateTime.now().millisecondsSinceEpoch.toString();
     await collection?.doc(time).set(
           AppointmentChat(
@@ -101,13 +106,15 @@ class AppointmentChatScreenController extends GetxController {
       map[nAppointmentId] = appointmentData?.appointmentNumber;
       map[nNotificationType] = '1';
 
-      ApiService().pushNotification(data: map, token: appointmentData?.user?.deviceToken ?? '');
+      ApiService().pushNotification(
+          data: map, token: appointmentData?.user?.deviceToken ?? '');
     }
   }
 
   void scrollToFetchData() {
     scrollController.addListener(() {
-      if (scrollController.offset == scrollController.position.maxScrollExtent) {
+      if (scrollController.offset ==
+          scrollController.position.maxScrollExtent) {
         getChat();
       }
     });
@@ -136,16 +143,22 @@ class AppointmentChatScreenController extends GetxController {
 
   void onImageTap({required ImageSource source}) async {
     key.currentState?.animate();
-    final XFile? galleryImage =
-        await _picker.pickImage(source: source, imageQuality: imageQuality, maxHeight: maxHeight, maxWidth: maxWidth);
+    final XFile? galleryImage = await _picker.pickImage(
+        source: source,
+        imageQuality: imageQuality,
+        maxHeight: maxHeight,
+        maxWidth: maxWidth);
     if (galleryImage != null) {
-      ApiService.instance.uploadFileGivePath(File(galleryImage.path)).then((value) {
+      ApiService.instance
+          .uploadFileGivePath(File(galleryImage.path))
+          .then((value) {
         imageUrl = value.path;
       });
       Get.bottomSheet(
               ImageSendSheet(
                 image: galleryImage.path,
-                onSendMediaTap: (image) => onSendMediaTap(image: galleryImage.path, type: 0),
+                onSendMediaTap: (image) =>
+                    onSendMediaTap(image: galleryImage.path, type: 0),
                 sendMediaController: sendMediaController,
               ),
               isScrollControlled: true)
@@ -168,15 +181,17 @@ class AppointmentChatScreenController extends GetxController {
           videoUrl = value.path;
         });
         generateVideoThumbnail(video.path).then((value) {
-          ApiService.instance.uploadFileGivePath(File(value ?? '')).then((value) {
+          ApiService.instance
+              .uploadFileGivePath(File(value ?? ''))
+              .then((value) {
             imageUrl = value.path;
           });
           Get.back();
           Get.bottomSheet(
                   ImageSendSheet(
                     image: value ?? '',
-                    onSendMediaTap: (String image) =>
-                        onSendMediaTap(image: value ?? '', type: 1, video: videoFile.path),
+                    onSendMediaTap: (String image) => onSendMediaTap(
+                        image: value ?? '', type: 1, video: videoFile.path),
                     sendMediaController: sendMediaController,
                   ),
                   isScrollControlled: true)
@@ -209,7 +224,8 @@ class AppointmentChatScreenController extends GetxController {
     }
   }
 
-  void onSendMediaTap({required String image, required int type, String? video}) async {
+  void onSendMediaTap(
+      {required String image, required int type, String? video}) async {
     if (type == 0) {
       if (imageUrl == null) {
         await ApiService.instance.uploadFileGivePath(File(image)).then((value) {
@@ -217,10 +233,15 @@ class AppointmentChatScreenController extends GetxController {
         });
       }
       Get.back();
-      sendChatMessage(msgType: FirebaseRes.image, msg: sendMediaController.text.trim(), image: imageUrl);
+      sendChatMessage(
+          msgType: FirebaseRes.image,
+          msg: sendMediaController.text.trim(),
+          image: imageUrl);
     } else {
       if (videoUrl == null) {
-        await ApiService.instance.uploadFileGivePath(File(video ?? '')).then((value) {
+        await ApiService.instance
+            .uploadFileGivePath(File(video ?? ''))
+            .then((value) {
           videoUrl = value.path;
         });
       } else if (imageUrl == null) {
@@ -243,15 +264,20 @@ class AppointmentChatScreenController extends GetxController {
       context: Get.context!,
       initialDate: DateTime.now(),
       firstDate: DateTime.now(),
-      lastDate: DateTime.utc(DateTime.now().year + 1, DateTime.now().month).subtract(
+      lastDate:
+          DateTime.utc(DateTime.now().year + 1, DateTime.now().month).subtract(
         const Duration(days: 1),
       ),
     ).then((date) {
       if (date != null) {
-        showTimePicker(context: Get.context!, initialTime: TimeOfDay.now()).then((value) {
+        showTimePicker(context: Get.context!, initialTime: TimeOfDay.now())
+            .then((value) {
           if (value != null) {
-            DateTime time = DateTime(date.year, date.month, date.day, value.hour, value.minute);
-            sendChatMessage(msgType: FirebaseRes.videoCall, videoCallTime: time.millisecondsSinceEpoch.toString());
+            DateTime time = DateTime(
+                date.year, date.month, date.day, value.hour, value.minute);
+            sendChatMessage(
+                msgType: FirebaseRes.videoCall,
+                videoCallTime: time.millisecondsSinceEpoch.toString());
           }
         });
       }
@@ -260,7 +286,8 @@ class AppointmentChatScreenController extends GetxController {
 
   void onJoinMeeting(AppointmentChat data) {
     if (data.videoCall?.isStarted == true) {
-      DateTime meetingTime = DateTime.fromMillisecondsSinceEpoch(int.parse(data.videoCall?.time ?? ''));
+      DateTime meetingTime = DateTime.fromMillisecondsSinceEpoch(
+          int.parse(data.videoCall?.time ?? ''));
       DateTime now = DateTime.now();
 
       if (meetingTime.isBefore(now)) {
@@ -268,12 +295,16 @@ class AppointmentChatScreenController extends GetxController {
 
         if (call?.token == null || call!.token!.isEmpty) {
           CustomUi.getLoader();
-          ApiService.instance.getAgoraToken(channelName: call?.channelId ?? '').then((t) {
+          ApiService.instance
+              .getAgoraToken(channelName: call?.channelId ?? '')
+              .then((t) {
             Get.back();
             if (t.status == true) {
               call?.token = t.token;
-              collection?.doc(data.id).update({FirebaseRes.videoCall: call?.toJson()}).then((value) {
-                Get.to(() => VideoCallScreen(appointmentChat: data))?.then((value) {
+              collection?.doc(data.id).update(
+                  {FirebaseRes.videoCall: call?.toJson()}).then((value) {
+                Get.to(() => VideoCallScreen(appointmentChat: data))
+                    ?.then((value) {
                   endVideoStatusUpdate(value: value, data: data, call: call);
                 });
               });
@@ -300,7 +331,8 @@ class AppointmentChatScreenController extends GetxController {
     }
   }
 
-  void endVideoStatusUpdate({VideoCall? call, required bool value, required AppointmentChat data}) {
+  void endVideoStatusUpdate(
+      {VideoCall? call, required bool value, required AppointmentChat data}) {
     if (value == true) {
       call?.isStarted = false;
     } else {

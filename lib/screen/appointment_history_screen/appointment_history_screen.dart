@@ -30,14 +30,22 @@ class AppointmentHistoryScreen extends StatelessWidget {
               builder: (_) {
                 return controller.isLoading
                     ? CustomUi.loaderWidget()
-                    : controller.appointmentData == null || controller.appointmentData!.isEmpty
-                        ? CustomUi.noData(message: '${S.current.no} ${S.current.appointmentHistory}', icon: Icons.history_rounded)
+                    : controller.appointmentData == null ||
+                            controller.appointmentData!.isEmpty
+                        ? CustomUi.noData(
+                            message:
+                                '${S.current.no} ${S.current.appointmentHistory}',
+                            icon: Icons.history_rounded)
                         : ListView.builder(
                             controller: controller.scrollController,
                             itemCount: controller.appointmentData?.length ?? 0,
-                            padding: EdgeInsets.only(top: 16, bottom: MediaQuery.paddingOf(context).bottom + 16),
+                            padding: EdgeInsets.only(
+                                top: 16,
+                                bottom:
+                                    MediaQuery.paddingOf(context).bottom + 16),
                             itemBuilder: (context, index) {
-                              AppointmentData? appointmentData = controller.appointmentData?[index];
+                              AppointmentData? appointmentData =
+                                  controller.appointmentData?[index];
                               final int? status = appointmentData?.status;
                               final Color statusColor = status == 0
                                   ? ColorRes.primary
@@ -60,60 +68,84 @@ class AppointmentHistoryScreen extends StatelessWidget {
                               return FadeSlideIn(
                                 delayMs: index.clamp(0, 8) * 40,
                                 child: Container(
-                                  margin: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                                  margin:
+                                      const EdgeInsets.fromLTRB(20, 0, 20, 12),
                                   decoration: StyleRes.card(radius: 20),
                                   clipBehavior: Clip.antiAlias,
                                   child: Material(
                                     color: Colors.transparent,
                                     child: InkWell(
-                                      onTap: () => controller.onAppointmentCardTap(appointmentData),
+                                      onTap: () =>
+                                          controller.onAppointmentCardTap(
+                                              appointmentData),
                                       child: Padding(
                                         padding: const EdgeInsets.all(12),
                                         child: Row(
                                           children: [
-                                            AppAvatar(name: appointmentData?.user?.fullname, image: appointmentData?.user?.profileImage, size: 60, radius: 19),
+                                            AppAvatar(
+                                                name: appointmentData
+                                                    ?.user?.fullname,
+                                                image: appointmentData
+                                                    ?.user?.profileImage,
+                                                size: 60,
+                                                radius: 19),
                                             const SizedBox(width: 14),
                                             Expanded(
                                               child: Column(
-                                                crossAxisAlignment: CrossAxisAlignment.start,
-                                                mainAxisAlignment: MainAxisAlignment.center,
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.center,
                                                 children: [
                                                   Text(
-                                                    appointmentData?.user?.fullname ?? S.current.unKnown,
+                                                    appointmentData
+                                                            ?.user?.fullname ??
+                                                        S.current.unKnown,
                                                     maxLines: 1,
                                                     style: const TextStyle(
                                                         color: ColorRes.ink,
-                                                        fontFamily: FontRes.bold,
+                                                        fontFamily:
+                                                            FontRes.bold,
                                                         fontSize: 15.5,
-                                                        overflow: TextOverflow.ellipsis),
+                                                        overflow: TextOverflow
+                                                            .ellipsis),
                                                   ),
                                                   const SizedBox(height: 3),
                                                   Text(
                                                     "${appointmentData?.user?.dob == null ? '0' : CommonFun.calculateAge(appointmentData?.user?.dob ?? '')} ${S.current.years} · ${appointmentData?.user?.gender == 1 ? S.current.male : S.current.feMale}",
                                                     maxLines: 1,
                                                     style: const TextStyle(
-                                                        fontFamily: FontRes.medium,
-                                                        color: ColorRes.textSecondary,
+                                                        fontFamily:
+                                                            FontRes.medium,
+                                                        color: ColorRes
+                                                            .textSecondary,
                                                         fontSize: 12.5,
-                                                        overflow: TextOverflow.ellipsis),
+                                                        overflow: TextOverflow
+                                                            .ellipsis),
                                                   ),
                                                   const SizedBox(height: 2),
                                                   Text(
                                                     '${(appointmentData?.date ?? '').appointmentDate} ${(appointmentData?.time ?? '').appointmentTime}',
                                                     maxLines: 1,
                                                     style: const TextStyle(
-                                                        fontFamily: FontRes.medium,
-                                                        color: ColorRes.textSecondary,
+                                                        fontFamily:
+                                                            FontRes.medium,
+                                                        color: ColorRes
+                                                            .textSecondary,
                                                         fontSize: 12.5,
-                                                        overflow: TextOverflow.ellipsis),
+                                                        overflow: TextOverflow
+                                                            .ellipsis),
                                                   ),
                                                   const SizedBox(height: 8),
-                                                  AppStatusChip(label: statusLabel, color: statusColor),
+                                                  AppStatusChip(
+                                                      label: statusLabel,
+                                                      color: statusColor),
                                                 ],
                                               ),
                                             ),
                                             Icon(
-                                              Directionality.of(context) == TextDirection.rtl
+                                              Directionality.of(context) ==
+                                                      TextDirection.rtl
                                                   ? Icons.chevron_left_rounded
                                                   : Icons.chevron_right_rounded,
                                               color: ColorRes.textMuted,

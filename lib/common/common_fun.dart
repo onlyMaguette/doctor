@@ -27,7 +27,8 @@ class CommonFun {
 
   static int getHourFromTime(String? time) {
     if (time == null) return 0;
-    return int.parse(time.split(":")[0]) + (time.split(":")[1].split(" ")[1].contains(pm) ? 12 : 0);
+    return int.parse(time.split(":")[0]) +
+        (time.split(":")[1].split(" ")[1].contains(pm) ? 12 : 0);
   }
 
   static String getMinFromTime(String? time) {
@@ -97,7 +98,9 @@ class CommonFun {
       DoctorData? doctorData = prefService.getRegistrationData();
       if (doctorData?.status == 2) {
         HapticFeedback.heavyImpact();
-        CustomUi.snackBar(message: S.current.doctorBlockByAdmin, iconData: Icons.dangerous_rounded);
+        CustomUi.snackBar(
+            message: S.current.doctorBlockByAdmin,
+            iconData: Icons.dangerous_rounded);
       } else {
         completion();
       }

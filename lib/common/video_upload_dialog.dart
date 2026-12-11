@@ -24,21 +24,29 @@ class VideoUploadDialog extends StatelessWidget {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const AppIconBadge(icon: Icons.video_file_rounded, color: ColorRes.warning, size: 60),
+              const AppIconBadge(
+                  icon: Icons.video_file_rounded,
+                  color: ColorRes.warning,
+                  size: 60),
               const SizedBox(height: 16),
               Text(
                 '${S.current.tooLarge} ${S.current.video}?',
                 textAlign: TextAlign.center,
-                style: const TextStyle(fontFamily: FontRes.bold, fontSize: 18, color: ColorRes.ink),
+                style: const TextStyle(
+                    fontFamily: FontRes.bold,
+                    fontSize: 18,
+                    color: ColorRes.ink),
               ),
               const SizedBox(height: 8),
               Text(
                 S.current.thisVideoIsGreaterThan15MbEtc,
-                style: const TextStyle(fontSize: 14, height: 1.45, color: ColorRes.textSecondary),
+                style: const TextStyle(
+                    fontSize: 14, height: 1.45, color: ColorRes.textSecondary),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 22),
-              AppPrimaryButton(title: S.current.selectAnother, onTap: selectAnother),
+              AppPrimaryButton(
+                  title: S.current.selectAnother, onTap: selectAnother),
               const SizedBox(height: 6),
               TextButton(
                 onPressed: () {
@@ -46,7 +54,9 @@ class VideoUploadDialog extends StatelessWidget {
                 },
                 child: Text(
                   S.current.cancel,
-                  style: const TextStyle(color: ColorRes.textSecondary, fontFamily: FontRes.semiBold),
+                  style: const TextStyle(
+                      color: ColorRes.textSecondary,
+                      fontFamily: FontRes.semiBold),
                 ),
               ),
             ],

@@ -18,7 +18,8 @@ class CenterArea extends StatelessWidget {
       builder: (controller) {
         return Expanded(
           child: ListView.builder(
-            padding: EdgeInsets.fromLTRB(20, 4, 20, MediaQuery.paddingOf(context).bottom + 20),
+            padding: EdgeInsets.fromLTRB(
+                20, 4, 20, MediaQuery.paddingOf(context).bottom + 20),
             itemCount:
                 controller.faqData?[controller.selectedCategory].faqs?.length,
             itemBuilder: (context, index) {
@@ -35,8 +36,11 @@ class CenterArea extends StatelessWidget {
                       height: 30,
                       width: 30,
                       alignment: Alignment.center,
-                      decoration: BoxDecoration(color: ColorRes.primarySoft, borderRadius: BorderRadius.circular(10)),
-                      child: const Icon(Icons.help_outline_rounded, size: 18, color: ColorRes.primary),
+                      decoration: BoxDecoration(
+                          color: ColorRes.primarySoft,
+                          borderRadius: BorderRadius.circular(10)),
+                      child: const Icon(Icons.help_outline_rounded,
+                          size: 18, color: ColorRes.primary),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -46,13 +50,19 @@ class CenterArea extends StatelessWidget {
                           Text(
                             data?.question ?? '',
                             style: const TextStyle(
-                                fontSize: 15, height: 1.35, color: ColorRes.ink, fontFamily: FontRes.bold),
+                                fontSize: 15,
+                                height: 1.35,
+                                color: ColorRes.ink,
+                                fontFamily: FontRes.bold),
                           ),
                           const SizedBox(height: 8),
                           Text(
                             data?.answer ?? '',
                             style: const TextStyle(
-                                fontSize: 14, height: 1.5, color: ColorRes.textSecondary, fontFamily: FontRes.regular),
+                                fontSize: 14,
+                                height: 1.5,
+                                color: ColorRes.textSecondary,
+                                fontFamily: FontRes.regular),
                           ),
                         ],
                       ),

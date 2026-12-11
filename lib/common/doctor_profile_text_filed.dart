@@ -84,9 +84,14 @@ class DoctorProfileTextField extends StatelessWidget {
             height: textFieldHeight < 52 && !isExpand ? 52 : textFieldHeight,
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(
-              color: hasError ? ColorRes.dangerSoft.withValues(alpha: 0.6) : ColorRes.aquaHaze,
+              color: hasError
+                  ? ColorRes.dangerSoft.withValues(alpha: 0.6)
+                  : ColorRes.aquaHaze,
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: hasError ? ColorRes.danger.withValues(alpha: 0.6) : Colors.transparent),
+              border: Border.all(
+                  color: hasError
+                      ? ColorRes.danger.withValues(alpha: 0.6)
+                      : Colors.transparent),
             ),
             alignment: Alignment.center,
             child: Row(
@@ -100,7 +105,10 @@ class DoctorProfileTextField extends StatelessWidget {
                     alignment: Alignment.center,
                     child: Text(
                       dollar,
-                      style: const TextStyle(color: ColorRes.primary, fontFamily: FontRes.bold, fontSize: 16),
+                      style: const TextStyle(
+                          color: ColorRes.primary,
+                          fontFamily: FontRes.bold,
+                          fontSize: 16),
                     ),
                   ),
                 ),
@@ -112,8 +120,12 @@ class DoctorProfileTextField extends StatelessWidget {
                     expands: isExpand,
                     minLines: isExpand ? null : 1,
                     maxLines: isExpand ? null : 1,
-                    inputFormatters: [if (isDollar) ThousandsSeparatorInputFormatter()],
-                    textAlignVertical: isExpand ? TextAlignVertical.top : TextAlignVertical.center,
+                    inputFormatters: [
+                      if (isDollar) ThousandsSeparatorInputFormatter()
+                    ],
+                    textAlignVertical: isExpand
+                        ? TextAlignVertical.top
+                        : TextAlignVertical.center,
                     onChanged: onChange,
                     keyboardType: textInputType,
                     maxLength: maxLength,
@@ -132,12 +144,16 @@ class DoctorProfileTextField extends StatelessWidget {
                       hintStyle: TextStyle(
                         fontFamily: FontRes.regular,
                         fontSize: 14.5,
-                        color: hintTextColor == ColorRes.silverChalice ? ColorRes.textMuted : hintTextColor,
+                        color: hintTextColor == ColorRes.silverChalice
+                            ? ColorRes.textMuted
+                            : hintTextColor,
                       ),
                     ),
                     style: TextStyle(
                       fontFamily: textFieldFontFamily,
-                      color: textFieldColor == ColorRes.battleshipGrey ? ColorRes.textPrimary : textFieldColor,
+                      color: textFieldColor == ColorRes.battleshipGrey
+                          ? ColorRes.textPrimary
+                          : textFieldColor,
                       fontSize: 15,
                       height: isExpand ? 1.45 : null,
                     ),

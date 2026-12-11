@@ -27,14 +27,25 @@ class AuthScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      S.of(context).appointmentOnlineDiagnosticBookingManagementMultivendorApp,
+                      S
+                          .of(context)
+                          .appointmentOnlineDiagnosticBookingManagementMultivendorApp,
                       style: const TextStyle(
-                          color: ColorRes.ink, fontSize: 21, height: 1.3, fontFamily: FontRes.extraBold, letterSpacing: -0.3),
+                          color: ColorRes.ink,
+                          fontSize: 21,
+                          height: 1.3,
+                          fontFamily: FontRes.extraBold,
+                          letterSpacing: -0.3),
                     ),
                     const SizedBox(height: 12),
                     Text(
-                      S.of(context).craftYourProfileGetAppointmentsAcceptThemProvideConsultationMake,
-                      style: const TextStyle(color: ColorRes.textSecondary, fontSize: 14.5, height: 1.5),
+                      S
+                          .of(context)
+                          .craftYourProfileGetAppointmentsAcceptThemProvideConsultationMake,
+                      style: const TextStyle(
+                          color: ColorRes.textSecondary,
+                          fontSize: 14.5,
+                          height: 1.5),
                     ),
                   ],
                 ),
@@ -62,20 +73,26 @@ class AuthScreen extends StatelessWidget {
                       Get.to(() => const LoginScreen());
                     },
                     child: FittedBox(
-                     fit: BoxFit.scaleDown,
-                     child: Text.rich(
-                      TextSpan(
-                        text: '${S.of(context).alreadyHaveAnAccount.trim()} ',
-                        style: const TextStyle(color: ColorRes.textSecondary, fontFamily: FontRes.medium, fontSize: 14),
-                        children: [
-                          TextSpan(
-                            text: S.of(context).logIn,
-                            style: const TextStyle(color: ColorRes.primary, fontFamily: FontRes.bold, fontSize: 14.5),
-                          ),
-                        ],
+                      fit: BoxFit.scaleDown,
+                      child: Text.rich(
+                        TextSpan(
+                          text: '${S.of(context).alreadyHaveAnAccount.trim()} ',
+                          style: const TextStyle(
+                              color: ColorRes.textSecondary,
+                              fontFamily: FontRes.medium,
+                              fontSize: 14),
+                          children: [
+                            TextSpan(
+                              text: S.of(context).logIn,
+                              style: const TextStyle(
+                                  color: ColorRes.primary,
+                                  fontFamily: FontRes.bold,
+                                  fontSize: 14.5),
+                            ),
+                          ],
+                        ),
+                        maxLines: 1,
                       ),
-                      maxLines: 1,
-                    ),
                     ),
                   ),
                 ),

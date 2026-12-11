@@ -130,7 +130,9 @@ class _ItemWidget extends StatelessWidget {
                         constraints: const BoxConstraints(maxWidth: 96),
                         child: DefaultTextStyle.merge(
                           style: const TextStyle(
-                              color: ColorRes.primary, fontFamily: FontRes.bold, fontSize: 13),
+                              color: ColorRes.primary,
+                              fontFamily: FontRes.bold,
+                              fontSize: 13),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           textAlign: item.textAlign,

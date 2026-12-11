@@ -17,30 +17,33 @@ class NotificationScreen extends StatelessWidget {
     return ColoredBox(
       color: ColorRes.white,
       child: Column(
-      children: [
-        TopBarTab(title: S.current.notifications),
-        Expanded(
-          child: GetBuilder(
-            init: controller,
-            builder: (context) {
-              return controller.isLoading
-                  ? CustomUi.loaderWidget()
-                  : controller.notifications == null ||
-                          controller.notifications!.isEmpty
-                      ? CustomUi.noDataImage(message: S.current.noData, icon: Icons.notifications_rounded)
-                      : ListView.builder(
-                          controller: controller.notificationController,
-                          itemCount: controller.notifications?.length,
-                          padding: const EdgeInsets.only(top: 4, bottom: 24),
-                          itemBuilder: (context, index) => FadeSlideIn(
-                              delayMs: index.clamp(0, 8) * 40,
-                              child: NotificationCard(data: controller.notifications?[index])),
-                        );
-            },
-          ),
-        )
-      ],
-    ),
+        children: [
+          TopBarTab(title: S.current.notifications),
+          Expanded(
+            child: GetBuilder(
+              init: controller,
+              builder: (context) {
+                return controller.isLoading
+                    ? CustomUi.loaderWidget()
+                    : controller.notifications == null ||
+                            controller.notifications!.isEmpty
+                        ? CustomUi.noDataImage(
+                            message: S.current.noData,
+                            icon: Icons.notifications_rounded)
+                        : ListView.builder(
+                            controller: controller.notificationController,
+                            itemCount: controller.notifications?.length,
+                            padding: const EdgeInsets.only(top: 4, bottom: 24),
+                            itemBuilder: (context, index) => FadeSlideIn(
+                                delayMs: index.clamp(0, 8) * 40,
+                                child: NotificationCard(
+                                    data: controller.notifications?[index])),
+                          );
+              },
+            ),
+          )
+        ],
+      ),
     );
   }
 }

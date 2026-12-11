@@ -49,7 +49,8 @@ class SplashScreenController extends GetxController {
             navigatePage(value.data);
           }
         } else {
-          CustomUi.snackBar(iconData: Icons.not_interested, message: value.message);
+          CustomUi.snackBar(
+              iconData: Icons.not_interested, message: value.message);
         }
       });
     }
@@ -75,7 +76,8 @@ class SplashScreenController extends GetxController {
         if (data?.status == 1) {
           Get.offAll(() => const DashboardScreen());
         } else if (data?.status == 2) {
-          CustomUi.snackBar(iconData: Icons.warning, message: S.current.doctorBanned);
+          CustomUi.snackBar(
+              iconData: Icons.warning, message: S.current.doctorBanned);
         } else {
           Get.offAll(() => const RegistrationSuccessfulScreen());
         }

@@ -1,3 +1,4 @@
+import 'package:doctor_flutter/common/ink_surface.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
@@ -141,33 +142,30 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
                     physics: const NeverScrollableScrollPhysics(),
                     children: List.generate(
                       months.length,
-                      (index) => InkWell(
+                      (index) => InkSurface(
                         onTap: () {
                           selectedIndex = index;
                           setState(() {});
                         },
-                        borderRadius: BorderRadius.circular(14),
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 200),
-                          decoration: BoxDecoration(
-                            gradient: selectedIndex == index
-                                ? StyleRes.linearGradient
-                                : null,
-                            color: selectedIndex == index
-                                ? null
-                                : ColorRes.whiteSmoke,
-                            borderRadius: BorderRadius.circular(14),
-                          ),
-                          child: Center(
-                            child: Text(
-                              months[index],
-                              style: TextStyle(
-                                color: selectedIndex == index
-                                    ? ColorRes.white
-                                    : ColorRes.textSecondary,
-                                fontFamily: FontRes.semiBold,
-                                fontSize: 14,
-                              ),
+                        duration: const Duration(milliseconds: 200),
+                        decoration: BoxDecoration(
+                          gradient: selectedIndex == index
+                              ? StyleRes.linearGradient
+                              : null,
+                          color: selectedIndex == index
+                              ? null
+                              : ColorRes.whiteSmoke,
+                          borderRadius: BorderRadius.circular(14),
+                        ),
+                        child: Center(
+                          child: Text(
+                            months[index],
+                            style: TextStyle(
+                              color: selectedIndex == index
+                                  ? ColorRes.white
+                                  : ColorRes.textSecondary,
+                              fontFamily: FontRes.semiBold,
+                              fontSize: 14,
                             ),
                           ),
                         ),

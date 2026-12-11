@@ -52,7 +52,9 @@ class AttachmentCard extends StatelessWidget {
                                 height: 100,
                                 width: 100,
                                 color: ColorRes.whiteSmoke,
-                                child: const Icon(Icons.image_not_supported_rounded, color: ColorRes.textMuted),
+                                child: const Icon(
+                                    Icons.image_not_supported_rounded,
+                                    color: ColorRes.textMuted),
                               );
                             },
                           ),

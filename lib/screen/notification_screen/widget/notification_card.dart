@@ -19,7 +19,8 @@ class NotificationCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const AppIconBadge(icon: Icons.notifications_active_rounded, size: 42),
+          const AppIconBadge(
+              icon: Icons.notifications_active_rounded, size: 42),
           const SizedBox(width: 12),
           Expanded(
             child: Column(
@@ -27,13 +28,20 @@ class NotificationCard extends StatelessWidget {
               children: [
                 Text(
                   data?.title ?? '',
-                  style: const TextStyle(fontFamily: FontRes.bold, fontSize: 14.5, color: ColorRes.ink, height: 1.3),
+                  style: const TextStyle(
+                      fontFamily: FontRes.bold,
+                      fontSize: 14.5,
+                      color: ColorRes.ink,
+                      height: 1.3),
                 ),
                 const SizedBox(height: 5),
                 Text(
                   data?.description ?? '',
                   style: const TextStyle(
-                      fontFamily: FontRes.regular, fontSize: 13, color: ColorRes.textSecondary, height: 1.45),
+                      fontFamily: FontRes.regular,
+                      fontSize: 13,
+                      color: ColorRes.textSecondary,
+                      height: 1.45),
                 ),
               ],
             ),

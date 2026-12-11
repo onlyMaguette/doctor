@@ -17,7 +17,8 @@ import 'package:flutter/material.dart';
 ///    présente : les SafeArea internes n'ajoutent donc jamais de double marge.
 extension SafeInsets on BuildContext {
   /// Marges système réelles de la fenêtre, même dans une route qui les a retirées.
-  EdgeInsets get windowPadding => MediaQueryData.fromView(View.of(this)).viewPadding;
+  EdgeInsets get windowPadding =>
+      MediaQueryData.fromView(View.of(this)).viewPadding;
 
   double get safeTop => MediaQuery.paddingOf(this).top;
 
@@ -51,7 +52,12 @@ class SafeBottomArea extends StatelessWidget {
       decoration: BoxDecoration(
         color: color,
         boxShadow: showShadow
-            ? [BoxShadow(color: const Color(0xff1E3A66).withValues(alpha: 0.07), blurRadius: 20, offset: const Offset(0, -4))]
+            ? [
+                BoxShadow(
+                    color: const Color(0xff1E3A66).withValues(alpha: 0.07),
+                    blurRadius: 20,
+                    offset: const Offset(0, -4))
+              ]
             : null,
       ),
       child: SafeArea(
@@ -101,7 +107,9 @@ class SheetSafeArea extends StatelessWidget {
                 margin: const EdgeInsets.only(top: 10, bottom: 6),
                 width: 40,
                 height: 4.5,
-                decoration: BoxDecoration(color: const Color(0xffD8E0EB), borderRadius: BorderRadius.circular(4)),
+                decoration: BoxDecoration(
+                    color: const Color(0xffD8E0EB),
+                    borderRadius: BorderRadius.circular(4)),
               ),
             Flexible(child: Padding(padding: padding, child: child)),
           ],

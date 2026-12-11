@@ -35,11 +35,16 @@ class AcceptRejectScreenController extends GetxController {
 
   void onAcceptBtnTap(AppointmentData? data) {
     CustomUi.loader();
-    ApiService.instance.acceptAppointment(appointmentId: data?.id, doctorId: data?.doctorId).then((value) {
+    ApiService.instance
+        .acceptAppointment(appointmentId: data?.id, doctorId: data?.doctorId)
+        .then((value) {
       Get.back();
       if (value.status == true) {
         fetchAppointmentDetailsApiCall();
-        CustomUi.snackBar(iconData: Icons.done_outline, message: value.message, positive: true);
+        CustomUi.snackBar(
+            iconData: Icons.done_outline,
+            message: value.message,
+            positive: true);
       } else {
         CustomUi.snackBar(iconData: Icons.done_outline, message: value.message);
       }
@@ -52,7 +57,9 @@ class AcceptRejectScreenController extends GetxController {
     }
 
     isLoading = true;
-    ApiService.instance.fetchAppointmentDetails(appointmentId: appointmentData?.id).then((value) {
+    ApiService.instance
+        .fetchAppointmentDetails(appointmentId: appointmentData?.id)
+        .then((value) {
       appointmentData = value.data;
       isLoading = false;
       update();
@@ -65,13 +72,20 @@ class AcceptRejectScreenController extends GetxController {
         onPositiveBtn: () {
           Get.back();
           CustomUi.loader();
-          ApiService.instance.declineAppointment(appointmentId: data?.id, doctorId: data?.doctorId).then((value) {
+          ApiService.instance
+              .declineAppointment(
+                  appointmentId: data?.id, doctorId: data?.doctorId)
+              .then((value) {
             Get.back();
             Get.back();
             if (value.status == true) {
-              CustomUi.snackBar(iconData: Icons.done_outline, positive: true, message: value.message);
+              CustomUi.snackBar(
+                  iconData: Icons.done_outline,
+                  positive: true,
+                  message: value.message);
             } else {
-              CustomUi.snackBar(iconData: Icons.done_outline, message: value.message);
+              CustomUi.snackBar(
+                  iconData: Icons.done_outline, message: value.message);
             }
           });
         },
@@ -84,13 +98,16 @@ class AcceptRejectScreenController extends GetxController {
   }
 
   void onMedicalPrescriptionTap() {
-    Get.to(() => const MedicalPrescriptionScreen(), arguments: appointmentData)?.then((value) {
+    Get.to(() => const MedicalPrescriptionScreen(), arguments: appointmentData)
+        ?.then((value) {
       fetchAppointmentDetailsApiCall();
     });
   }
 
   void onMarkCompleteTap(AcceptRejectScreenController controller) {
-    Get.bottomSheet(MarkCompleteSheet(onTap: completeAppointmentApiCall, controller: controller),
+    Get.bottomSheet(
+            MarkCompleteSheet(
+                onTap: completeAppointmentApiCall, controller: controller),
             isScrollControlled: true)
         .then((value) {
       diagnosedController.text = '';
@@ -123,9 +140,13 @@ class AcceptRejectScreenController extends GetxController {
       (value) {
         Get.back();
         if (value.status == true) {
-          CustomUi.snackBar(iconData: Icons.done_outline_outlined, message: value.message, positive: true);
+          CustomUi.snackBar(
+              iconData: Icons.done_outline_outlined,
+              message: value.message,
+              positive: true);
         } else {
-          CustomUi.snackBar(iconData: Icons.done_outline_outlined, message: value.message);
+          CustomUi.snackBar(
+              iconData: Icons.done_outline_outlined, message: value.message);
         }
       },
     );

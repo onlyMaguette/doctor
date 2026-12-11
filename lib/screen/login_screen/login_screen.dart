@@ -51,7 +51,8 @@ class LoginScreen extends StatelessWidget {
                                 controller: controller.passwordController,
                                 isError: controller.passwordError,
                                 keyboardType: TextInputType.visiblePassword,
-                                onChangedPasswordVisibility: controller.onChangedReTypePassword,
+                                onChangedPasswordVisibility:
+                                    controller.onChangedReTypePassword,
                                 isSuffixVisible: true,
                                 obSecure: controller.isPasswordVisible,
                                 passwordVisible: controller.isPasswordVisible,
@@ -63,7 +64,9 @@ class LoginScreen extends StatelessWidget {
                                   child: Text(
                                     S.of(context).forgetPassword,
                                     style: const TextStyle(
-                                        fontFamily: FontRes.semiBold, fontSize: 14, color: ColorRes.primary),
+                                        fontFamily: FontRes.semiBold,
+                                        fontSize: 14,
+                                        color: ColorRes.primary),
                                   ),
                                 ),
                               ),

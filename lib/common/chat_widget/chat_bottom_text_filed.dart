@@ -28,7 +28,8 @@ class ChatBottomTextFiled extends StatelessWidget {
         color: ColorRes.white,
         border: Border(top: BorderSide(color: ColorRes.border)),
       ),
-      padding: const EdgeInsetsDirectional.only(start: 14, end: 6, top: 10, bottom: 10),
+      padding: const EdgeInsetsDirectional.only(
+          start: 14, end: 6, top: 10, bottom: 10),
       child: SafeArea(
         top: false,
         child: Row(
@@ -38,7 +39,9 @@ class ChatBottomTextFiled extends StatelessWidget {
                 constraints: const BoxConstraints(minHeight: 44),
                 alignment: Alignment.center,
                 padding: const EdgeInsetsDirectional.only(start: 4, end: 3),
-                decoration: BoxDecoration(color: ColorRes.whiteSmoke, borderRadius: BorderRadius.circular(24)),
+                decoration: BoxDecoration(
+                    color: ColorRes.whiteSmoke,
+                    borderRadius: BorderRadius.circular(24)),
                 child: Row(
                   children: [
                     Expanded(
@@ -53,10 +56,14 @@ class ChatBottomTextFiled extends StatelessWidget {
                           border: InputBorder.none,
                           enabledBorder: InputBorder.none,
                           focusedBorder: InputBorder.none,
-                          contentPadding: EdgeInsets.symmetric(horizontal: 12, vertical: 11),
+                          contentPadding: EdgeInsets.symmetric(
+                              horizontal: 12, vertical: 11),
                           isDense: true,
                         ),
-                        style: const TextStyle(fontSize: 14.5, fontFamily: FontRes.regular, color: ColorRes.textPrimary),
+                        style: const TextStyle(
+                            fontSize: 14.5,
+                            fontFamily: FontRes.regular,
+                            color: ColorRes.textPrimary),
                         cursorColor: ColorRes.primary,
                         textCapitalization: TextCapitalization.sentences,
                       ),
@@ -66,13 +73,16 @@ class ChatBottomTextFiled extends StatelessWidget {
                       shape: const CircleBorder(),
                       clipBehavior: Clip.antiAlias,
                       child: Ink(
-                        decoration: const BoxDecoration(gradient: StyleRes.linearGradient, shape: BoxShape.circle),
+                        decoration: const BoxDecoration(
+                            gradient: StyleRes.linearGradient,
+                            shape: BoxShape.circle),
                         child: InkWell(
                           onTap: onSendTap,
                           child: const SizedBox(
                             height: 38,
                             width: 38,
-                            child: Icon(Icons.send_rounded, color: ColorRes.white, size: 18),
+                            child: Icon(Icons.send_rounded,
+                                color: ColorRes.white, size: 18),
                           ),
                         ),
                       ),

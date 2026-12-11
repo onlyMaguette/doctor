@@ -47,27 +47,39 @@ class ProfileScreen extends StatelessWidget {
                     titleSpacing: 20,
                     clipBehavior: Clip.antiAlias,
                     shape: const RoundedRectangleBorder(
-                      borderRadius: BorderRadius.vertical(bottom: Radius.circular(30)),
+                      borderRadius:
+                          BorderRadius.vertical(bottom: Radius.circular(30)),
                     ),
                     title: Row(
                       children: [
                         Expanded(
                           child: LayoutBuilder(builder: (context, _) {
-                            final settings = context.dependOnInheritedWidgetOfExactType<FlexibleSpaceBarSettings>();
+                            final settings =
+                                context.dependOnInheritedWidgetOfExactType<
+                                    FlexibleSpaceBarSettings>();
                             double t = 1;
                             if (settings != null) {
-                              final range = settings.maxExtent - settings.minExtent;
+                              final range =
+                                  settings.maxExtent - settings.minExtent;
                               t = range <= 0
                                   ? 1
-                                  : 1 - ((settings.currentExtent - settings.minExtent) / range).clamp(0.0, 1.0);
+                                  : 1 -
+                                      ((settings.currentExtent -
+                                                  settings.minExtent) /
+                                              range)
+                                          .clamp(0.0, 1.0);
                             }
                             return Opacity(
                               opacity: ((t - 0.6) / 0.4).clamp(0.0, 1.0),
                               child: Text(
-                                controller.doctorData?.name ?? S.current.unKnown,
+                                controller.doctorData?.name ??
+                                    S.current.unKnown,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(fontFamily: FontRes.bold, fontSize: 18, color: ColorRes.white),
+                                style: const TextStyle(
+                                    fontFamily: FontRes.bold,
+                                    fontSize: 18,
+                                    color: ColorRes.white),
                               ),
                             );
                           }),
@@ -76,7 +88,8 @@ class ProfileScreen extends StatelessWidget {
                           color: ColorRes.white.withValues(alpha: 0.12),
                           shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(14),
-                            side: BorderSide(color: ColorRes.white.withValues(alpha: 0.18)),
+                            side: BorderSide(
+                                color: ColorRes.white.withValues(alpha: 0.18)),
                           ),
                           child: InkWell(
                             borderRadius: BorderRadius.circular(14),
@@ -86,7 +99,8 @@ class ProfileScreen extends StatelessWidget {
                               child: const SizedBox(
                                 width: 44,
                                 height: 44,
-                                child: Icon(Icons.settings_rounded, color: ColorRes.white, size: 22),
+                                child: Icon(Icons.settings_rounded,
+                                    color: ColorRes.white, size: 22),
                               ),
                             ),
                           ),
@@ -99,7 +113,11 @@ class ProfileScreen extends StatelessWidget {
                       background: BrandBackdrop(
                         pulse: false,
                         child: Padding(
-                          padding: EdgeInsets.only(top: topInset + 64, left: 24, right: 24, bottom: 26),
+                          padding: EdgeInsets.only(
+                              top: topInset + 64,
+                              left: 24,
+                              right: 24,
+                              bottom: 26),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
@@ -112,7 +130,8 @@ class ProfileScreen extends StatelessWidget {
                               ),
                               const SizedBox(height: 16),
                               Text(
-                                controller.doctorData?.name ?? S.current.unKnown,
+                                controller.doctorData?.name ??
+                                    S.current.unKnown,
                                 textAlign: TextAlign.center,
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
@@ -126,11 +145,15 @@ class ProfileScreen extends StatelessWidget {
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.center,
                                 children: [
-                                  if ((controller.doctorData?.designation ?? '').isNotEmpty)
+                                  if ((controller.doctorData?.designation ?? '')
+                                      .isNotEmpty)
                                     Flexible(
                                       child: _HeaderPill(
-                                        icon: specialityIcon(controller.doctorData?.designation),
-                                        text: controller.doctorData?.designation ?? '',
+                                        icon: specialityIcon(
+                                            controller.doctorData?.designation),
+                                        text: controller
+                                                .doctorData?.designation ??
+                                            '',
                                       ),
                                     ),
                                   if (rating != null && rating != 0) ...[
@@ -173,7 +196,8 @@ class ProfileScreen extends StatelessWidget {
                                       )
                                     : controller.selectedCategory == 3
                                         ? ReviewPage(
-                                            reviewScrollController: controller.reviewScrollController,
+                                            reviewScrollController: controller
+                                                .reviewScrollController,
                                             doctorData: controller.doctorData,
                                             reviewData: controller.reviewData,
                                           )
@@ -221,7 +245,10 @@ class _HeaderPill extends StatelessWidget {
   final String text;
   final Color iconColor;
 
-  const _HeaderPill({required this.icon, required this.text, this.iconColor = ColorRes.white});
+  const _HeaderPill(
+      {required this.icon,
+      required this.text,
+      this.iconColor = ColorRes.white});
 
   @override
   Widget build(BuildContext context) {
@@ -242,7 +269,10 @@ class _HeaderPill extends StatelessWidget {
               text,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontFamily: FontRes.semiBold, fontSize: 13, color: ColorRes.white),
+              style: const TextStyle(
+                  fontFamily: FontRes.semiBold,
+                  fontSize: 13,
+                  color: ColorRes.white),
             ),
           ),
         ],

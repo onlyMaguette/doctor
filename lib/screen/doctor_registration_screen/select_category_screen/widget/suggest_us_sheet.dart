@@ -20,19 +20,25 @@ class SuggestUsSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           AppSheetHeader(
-              title: S.current.suggestCategory, subtitle: S.current.enterTheCategoryEtc, onClose: () => Get.back()),
+              title: S.current.suggestCategory,
+              subtitle: S.current.enterTheCategoryEtc,
+              onClose: () => Get.back()),
           Flexible(
             child: SingleChildScrollView(
               child: GetBuilder<SelectCategoryScreenController>(
                 init: controller,
                 builder: (context) => Column(
                   children: [
-                    _textField(controller: controller.titleController, focusNode: controller.titleFocusNode),
+                    _textField(
+                        controller: controller.titleController,
+                        focusNode: controller.titleFocusNode),
                     const SizedBox(
                       height: 20,
                     ),
                     _textField(
-                        expand: true, controller: controller.aboutController, focusNode: controller.aboutFocusNode),
+                        expand: true,
+                        controller: controller.aboutController,
+                        focusNode: controller.aboutFocusNode),
                   ],
                 ),
               ),
@@ -41,13 +47,18 @@ class SuggestUsSheet extends StatelessWidget {
           const SizedBox(
             height: 20,
           ),
-          AppPrimaryButton(onTap: controller.suggestDoctorCategoryApiCall, title: S.current.submit),
+          AppPrimaryButton(
+              onTap: controller.suggestDoctorCategoryApiCall,
+              title: S.current.submit),
         ],
       ),
     );
   }
 
-  Widget _textField({bool expand = false, required TextEditingController controller, required FocusNode focusNode}) {
+  Widget _textField(
+      {bool expand = false,
+      required TextEditingController controller,
+      required FocusNode focusNode}) {
     return Container(
       height: expand ? 160 : 52,
       decoration: BoxDecoration(
@@ -62,16 +73,20 @@ class SuggestUsSheet extends StatelessWidget {
         minLines: expand ? null : 1,
         maxLines: expand ? null : 1,
         textCapitalization: TextCapitalization.sentences,
-        textAlignVertical: expand ? TextAlignVertical.top : TextAlignVertical.center,
+        textAlignVertical:
+            expand ? TextAlignVertical.top : TextAlignVertical.center,
         decoration: InputDecoration(
           isDense: true,
-          contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: expand ? 15 : 0),
+          contentPadding:
+              EdgeInsets.symmetric(horizontal: 20, vertical: expand ? 15 : 0),
           border: InputBorder.none,
           enabledBorder: InputBorder.none,
           focusedBorder: InputBorder.none,
           filled: false,
-          hintText: expand ? S.current.explainUsAboutIt : S.current.enterCategoryName,
-          hintStyle: const TextStyle(fontFamily: FontRes.regular, color: ColorRes.textMuted),
+          hintText:
+              expand ? S.current.explainUsAboutIt : S.current.enterCategoryName,
+          hintStyle: const TextStyle(
+              fontFamily: FontRes.regular, color: ColorRes.textMuted),
         ),
         style: TextStyle(
           fontFamily: expand ? FontRes.medium : FontRes.semiBold,

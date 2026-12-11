@@ -29,13 +29,21 @@ class PayoutHistoryScreen extends StatelessWidget {
               builder: (_) {
                 return controller.isLoading
                     ? CustomUi.loaderWidget()
-                    : controller.payoutData == null || controller.payoutData!.isEmpty
-                        ? CustomUi.noData(message: '${S.current.no} ${S.current.payoutHistory}', icon: Icons.payments_rounded)
+                    : controller.payoutData == null ||
+                            controller.payoutData!.isEmpty
+                        ? CustomUi.noData(
+                            message:
+                                '${S.current.no} ${S.current.payoutHistory}',
+                            icon: Icons.payments_rounded)
                         : ListView.builder(
                             itemCount: controller.payoutData?.length ?? 0,
-                            padding: EdgeInsets.only(top: 16, bottom: MediaQuery.paddingOf(context).bottom + 16),
+                            padding: EdgeInsets.only(
+                                top: 16,
+                                bottom:
+                                    MediaQuery.paddingOf(context).bottom + 16),
                             itemBuilder: (context, index) {
-                              PayoutHistoryData? data = controller.payoutData?[index];
+                              PayoutHistoryData? data =
+                                  controller.payoutData?[index];
                               final Color statusColor = data?.status == 0
                                   ? ColorRes.mangoOrange
                                   : data?.status == 1
@@ -44,40 +52,53 @@ class PayoutHistoryScreen extends StatelessWidget {
                               return FadeSlideIn(
                                 delayMs: index.clamp(0, 8) * 40,
                                 child: Container(
-                                  margin: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+                                  margin:
+                                      const EdgeInsets.fromLTRB(20, 0, 20, 10),
                                   padding: const EdgeInsets.all(14),
                                   decoration: SectionStyle.decoration,
                                   child: Row(
                                     children: [
-                                      AppIconBadge(icon: Icons.account_balance_rounded, color: statusColor, size: 42),
+                                      AppIconBadge(
+                                          icon: Icons.account_balance_rounded,
+                                          color: statusColor,
+                                          size: 42),
                                       const SizedBox(width: 12),
                                       Expanded(
                                         child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               data?.requestNumber ?? '',
                                               maxLines: 1,
                                               overflow: TextOverflow.ellipsis,
                                               style: const TextStyle(
-                                                  color: ColorRes.ink, fontFamily: FontRes.bold, fontSize: 14),
+                                                  color: ColorRes.ink,
+                                                  fontFamily: FontRes.bold,
+                                                  fontSize: 14),
                                             ),
                                             const SizedBox(height: 4),
                                             Text(
-                                              (data?.createdAt ?? createdDate).dateParse(ddMmmmYyyyHhMmA),
-                                              style: const TextStyle(fontSize: 12, color: ColorRes.textMuted),
+                                              (data?.createdAt ?? createdDate)
+                                                  .dateParse(ddMmmmYyyyHhMmA),
+                                              style: const TextStyle(
+                                                  fontSize: 12,
+                                                  color: ColorRes.textMuted),
                                             ),
                                           ],
                                         ),
                                       ),
                                       const SizedBox(width: 8),
                                       Column(
-                                        crossAxisAlignment: CrossAxisAlignment.end,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.end,
                                         children: [
                                           Text(
                                             "$dollar${data?.amount ?? '0'}",
                                             style: const TextStyle(
-                                                fontFamily: FontRes.extraBold, fontSize: 16, color: ColorRes.ink),
+                                                fontFamily: FontRes.extraBold,
+                                                fontSize: 16,
+                                                color: ColorRes.ink),
                                           ),
                                           const SizedBox(height: 6),
                                           AppStatusChip(

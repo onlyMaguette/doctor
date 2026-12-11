@@ -28,13 +28,15 @@ class OtpSheetController extends GetxController {
 
   void verifyOtp() async {
     if (otpController.text.isEmpty) {
-      CustomUi.snackBar(message: S.current.pleaseEnterYourOtp, iconData: Icons.numbers_rounded);
+      CustomUi.snackBar(
+          message: S.current.pleaseEnterYourOtp,
+          iconData: Icons.numbers_rounded);
       return;
     }
     CustomUi.loader();
     try {
-      PhoneAuthCredential credential =
-          PhoneAuthProvider.credential(verificationId: '$_verificationId', smsCode: otpController.text);
+      PhoneAuthCredential credential = PhoneAuthProvider.credential(
+          verificationId: '$_verificationId', smsCode: otpController.text);
       await auth.signInWithCredential(credential).then((value) {
         ApiService.instance
             .updateDoctorDetails(
@@ -48,7 +50,9 @@ class OtpSheetController extends GetxController {
       });
     } catch (e) {
       Get.back();
-      CustomUi.snackBar(message: S.current.smsVerificationCodeEtc, iconData: Icons.verified_rounded);
+      CustomUi.snackBar(
+          message: S.current.smsVerificationCodeEtc,
+          iconData: Icons.verified_rounded);
     }
   }
 
@@ -61,7 +65,9 @@ class OtpSheetController extends GetxController {
       verificationFailed: (FirebaseAuthException e) {
         Get.back();
         if (e.code == 'invalid-phone-number') {
-          CustomUi.snackBar(message: S.current.theProvidedPhoneEtc, iconData: Icons.not_interested_rounded);
+          CustomUi.snackBar(
+              message: S.current.theProvidedPhoneEtc,
+              iconData: Icons.not_interested_rounded);
         }
       },
       codeSent: (String verificationId, int? resendToken) {

@@ -54,10 +54,12 @@ class ManageHolidayScreen extends StatelessWidget {
 
   Widget _manageHolidays(ManageHolidayScreenController controller) {
     return controller.holidays == null || controller.holidays!.isEmpty
-        ? CustomUi.noData(message: S.current.noHolidayData, icon: Icons.beach_access_rounded)
+        ? CustomUi.noData(
+            message: S.current.noHolidayData, icon: Icons.beach_access_rounded)
         : ListView.builder(
             itemCount: controller.holidays?.length,
-            padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(Get.context!).bottom + 96),
+            padding: EdgeInsets.only(
+                bottom: MediaQuery.paddingOf(Get.context!).bottom + 96),
             itemBuilder: (context, index) {
               Holidays? holidays = controller.holidays?[index];
               controller.holidays?.sort(
@@ -75,12 +77,18 @@ class ManageHolidayScreen extends StatelessWidget {
                 decoration: SectionStyle.decoration,
                 child: Row(
                   children: [
-                    const AppIconBadge(icon: Icons.beach_access_rounded, color: ColorRes.warning, size: 40),
+                    const AppIconBadge(
+                        icon: Icons.beach_access_rounded,
+                        color: ColorRes.warning,
+                        size: 40),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
                         CommonFun.dateFormat(holidays?.date ?? '2023-02-01', 1),
-                        style: const TextStyle(color: ColorRes.ink, fontFamily: FontRes.semiBold, fontSize: 14.5),
+                        style: const TextStyle(
+                            color: ColorRes.ink,
+                            fontFamily: FontRes.semiBold,
+                            fontSize: 14.5),
                       ),
                     ),
                     IconButton(

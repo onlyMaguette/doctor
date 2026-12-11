@@ -66,12 +66,18 @@ class RegistrationScreenController extends GetxController {
       return;
     }
     if (!GetUtils.isEmail(emailController.text.trim())) {
-      CustomUi.snackBar(iconData: Icons.email, positive: false, message: S.current.pleaseEnterValidEmail);
+      CustomUi.snackBar(
+          iconData: Icons.email,
+          positive: false,
+          message: S.current.pleaseEnterValidEmail);
       return;
     }
-    if (passwordController.text.trim() != reTypePasswordController.text.trim()) {
+    if (passwordController.text.trim() !=
+        reTypePasswordController.text.trim()) {
       CustomUi.snackBar(
-          iconData: Icons.password, positive: false, message: S.current.passwordDosentMatchEnterSamePassword);
+          iconData: Icons.password,
+          positive: false,
+          message: S.current.passwordDosentMatchEnterSamePassword);
       return;
     }
     CustomUi.loader();
@@ -80,7 +86,8 @@ class RegistrationScreenController extends GetxController {
 
   Future<void> createUserWithEmailAndPassword() async {
     try {
-      final credential = await FirebaseAuth.instance.createUserWithEmailAndPassword(
+      final credential =
+          await FirebaseAuth.instance.createUserWithEmailAndPassword(
         email: emailController.text.trim(),
         password: passwordController.text.trim(),
       );
@@ -123,14 +130,19 @@ class RegistrationScreenController extends GetxController {
   void registrationApi() {
     ApiService.instance
         .doctorRegistration(
-            identity: emailController.text.trim(), name: fullNameController.text.trim(), deviceToken: deviceToken)
+            identity: emailController.text.trim(),
+            name: fullNameController.text.trim(),
+            deviceToken: deviceToken)
         .then((value) async {
       Get.back();
       if (value.status == true) {
         PrefService.id = value.data?.id ?? -1;
         navigatePage(value.data!);
       } else {
-        CustomUi.snackBar(iconData: Icons.app_registration, positive: false, message: value.message);
+        CustomUi.snackBar(
+            iconData: Icons.app_registration,
+            positive: false,
+            message: value.message);
       }
     });
   }

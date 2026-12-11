@@ -1,3 +1,4 @@
+import 'package:doctor_flutter/common/ink_surface.dart';
 import 'package:doctor_flutter/common/brand.dart';
 import 'package:doctor_flutter/common/common_fun.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
@@ -203,65 +204,61 @@ class AppointmentScreen extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 4),
       child: Material(
         color: Colors.transparent,
-        child: InkWell(
+        child: InkSurface(
           onTap: () {
             controller.onSelectedDateClick(day.year, day.month, day.day);
           },
-          borderRadius: BorderRadius.circular(16),
-          child: AnimatedContainer(
-            duration: const Duration(milliseconds: 250),
-            curve: Curves.easeOutCubic,
-            decoration: BoxDecoration(
-              color: selected
-                  ? ColorRes.white
-                  : ColorRes.white.withValues(alpha: disabled ? 0.03 : 0.08),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                  color: ColorRes.white.withValues(alpha: selected ? 0 : 0.10)),
-              boxShadow: selected
-                  ? [
-                      BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.25),
-                          blurRadius: 16,
-                          offset: const Offset(0, 6))
-                    ]
-                  : null,
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                const Row(),
-                Text(
-                  DateFormat(ee).format(day).toUpperCase(),
-                  maxLines: 1,
-                  style: TextStyle(
-                    fontSize: 10,
-                    letterSpacing: 0.6,
-                    fontFamily: FontRes.semiBold,
-                    color: selected
-                        ? ColorRes.primary
-                        : ColorRes.white
-                            .withValues(alpha: disabled ? 0.3 : 0.6),
-                  ),
+          duration: const Duration(milliseconds: 250),
+          curve: Curves.easeOutCubic,
+          decoration: BoxDecoration(
+            color: selected
+                ? ColorRes.white
+                : ColorRes.white.withValues(alpha: disabled ? 0.03 : 0.08),
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+                color: ColorRes.white.withValues(alpha: selected ? 0 : 0.10)),
+            boxShadow: selected
+                ? [
+                    BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.25),
+                        blurRadius: 16,
+                        offset: const Offset(0, 6))
+                  ]
+                : null,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: [
+              const Row(),
+              Text(
+                DateFormat(ee).format(day).toUpperCase(),
+                maxLines: 1,
+                style: TextStyle(
+                  fontSize: 10,
+                  letterSpacing: 0.6,
+                  fontFamily: FontRes.semiBold,
+                  color: selected
+                      ? ColorRes.primary
+                      : ColorRes.white.withValues(alpha: disabled ? 0.3 : 0.6),
                 ),
-                const SizedBox(height: 4),
-                Text(
-                  day.day.toString(),
-                  style: TextStyle(
-                      fontSize: 19, fontFamily: FontRes.bold, color: fg),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                day.day.toString(),
+                style: TextStyle(
+                    fontSize: 19, fontFamily: FontRes.bold, color: fg),
+              ),
+              const SizedBox(height: 4),
+              Container(
+                height: 4,
+                width: 4,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: selected ? ColorRes.primary : Colors.transparent,
                 ),
-                const SizedBox(height: 4),
-                Container(
-                  height: 4,
-                  width: 4,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: selected ? ColorRes.primary : Colors.transparent,
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

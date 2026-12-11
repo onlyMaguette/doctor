@@ -11,7 +11,9 @@ class MarkCompleteSheet extends StatelessWidget {
   final VoidCallback onTap;
   final AcceptRejectScreenController controller;
 
-  const MarkCompleteSheet({Key? key, required this.onTap, required this.controller}) : super(key: key);
+  const MarkCompleteSheet(
+      {Key? key, required this.onTap, required this.controller})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +24,8 @@ class MarkCompleteSheet extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: AppSheetHeader(title: S.current.summary, onClose: () => Get.back()),
+            child: AppSheetHeader(
+                title: S.current.summary, onClose: () => Get.back()),
           ),
           Flexible(
               child: SingleChildScrollView(
@@ -39,9 +42,12 @@ class MarkCompleteSheet extends StatelessWidget {
                         hintTitle: S.current.writeHere,
                         controller: controller.diagnosedController,
                         textFieldHeight: 150,
-                        errorColor:
-                            controller.isDiagnosed ? ColorRes.bittersweet.withValues(alpha: 0.2) : ColorRes.whiteSmoke,
-                        hintTextColor: controller.isDiagnosed ? ColorRes.bittersweet : ColorRes.silverChalice,
+                        errorColor: controller.isDiagnosed
+                            ? ColorRes.bittersweet.withValues(alpha: 0.2)
+                            : ColorRes.whiteSmoke,
+                        hintTextColor: controller.isDiagnosed
+                            ? ColorRes.bittersweet
+                            : ColorRes.silverChalice,
                       );
                     }),
                 GetBuilder(
@@ -56,9 +62,12 @@ class MarkCompleteSheet extends StatelessWidget {
                         textInputType: TextInputType.number,
                         maxLength: 4,
                         textAlign: TextAlign.left,
-                        errorColor:
-                            controller.isCompletionOtp ? ColorRes.bittersweet.withValues(alpha: 0.2) : ColorRes.whiteSmoke,
-                        hintTextColor: controller.isCompletionOtp ? ColorRes.bittersweet : ColorRes.silverChalice,
+                        errorColor: controller.isCompletionOtp
+                            ? ColorRes.bittersweet.withValues(alpha: 0.2)
+                            : ColorRes.whiteSmoke,
+                        hintTextColor: controller.isCompletionOtp
+                            ? ColorRes.bittersweet
+                            : ColorRes.silverChalice,
                       );
                     }),
                 const SizedBox(

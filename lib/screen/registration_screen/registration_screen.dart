@@ -38,9 +38,13 @@ class RegistrationScreen extends StatelessWidget {
                           const AppLogoMark(size: 56),
                           const SizedBox(height: 18),
                           Text(
-                            S.of(context).pleaseFillYourDetailsAndCompleteRegistrationToStartFind,
+                            S
+                                .of(context)
+                                .pleaseFillYourDetailsAndCompleteRegistrationToStartFind,
                             style: const TextStyle(
-                                color: ColorRes.textSecondary, fontSize: 14.5, height: 1.5),
+                                color: ColorRes.textSecondary,
+                                fontSize: 14.5,
+                                height: 1.5),
                           ),
                           const SizedBox(height: 24),
                           TextWithTextField(
@@ -61,7 +65,8 @@ class RegistrationScreen extends StatelessWidget {
                               controller: controller.passwordController,
                               isError: controller.passwordError,
                               keyboardType: TextInputType.visiblePassword,
-                              onChangedPasswordVisibility: controller.onChangePassword,
+                              onChangedPasswordVisibility:
+                                  controller.onChangePassword,
                               isSuffixVisible: true,
                               obSecure: controller.isPasswordVisible,
                               passwordVisible: controller.isPasswordVisible),
@@ -70,7 +75,8 @@ class RegistrationScreen extends StatelessWidget {
                             controller: controller.reTypePasswordController,
                             isError: controller.reTypePasswordError,
                             keyboardType: TextInputType.visiblePassword,
-                            onChangedPasswordVisibility: controller.onChangedReTypePassword,
+                            onChangedPasswordVisibility:
+                                controller.onChangedReTypePassword,
                             isSuffixVisible: true,
                             obSecure: controller.isReTypePasswordVisible,
                             passwordVisible: controller.isReTypePasswordVisible,
@@ -82,7 +88,9 @@ class RegistrationScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 20),
                           const PolicyText(),
-                          SizedBox(height: MediaQuery.paddingOf(context).bottom + 24),
+                          SizedBox(
+                              height:
+                                  MediaQuery.paddingOf(context).bottom + 24),
                         ],
                       ),
                     );
@@ -122,10 +130,13 @@ class TextWithTextField extends StatelessWidget {
   });
 
   IconData? get _prefix {
-    if (keyboardType == TextInputType.emailAddress) return Icons.mail_outline_rounded;
-    if (keyboardType == TextInputType.visiblePassword || isSuffixVisible) return Icons.lock_outline_rounded;
+    if (keyboardType == TextInputType.emailAddress)
+      return Icons.mail_outline_rounded;
+    if (keyboardType == TextInputType.visiblePassword || isSuffixVisible)
+      return Icons.lock_outline_rounded;
     if (keyboardType == TextInputType.name) return Icons.person_outline_rounded;
-    if (keyboardType == TextInputType.phone || keyboardType == TextInputType.number) return Icons.dialpad_rounded;
+    if (keyboardType == TextInputType.phone ||
+        keyboardType == TextInputType.number) return Icons.dialpad_rounded;
     return null;
   }
 
@@ -153,19 +164,26 @@ class TextWithTextField extends StatelessWidget {
               enabledBorder: isError
                   ? OutlineInputBorder(
                       borderRadius: BorderRadius.circular(14),
-                      borderSide: const BorderSide(color: ColorRes.danger, width: 1.2))
+                      borderSide:
+                          const BorderSide(color: ColorRes.danger, width: 1.2))
                   : null,
-              fillColor: isError ? ColorRes.dangerSoft.withValues(alpha: 0.5) : null,
+              fillColor:
+                  isError ? ColorRes.dangerSoft.withValues(alpha: 0.5) : null,
               suffixIcon: !isSuffixVisible
                   ? null
                   : IconButton(
                       icon: Icon(
-                          passwordVisible ? Icons.visibility_outlined : Icons.visibility_off_outlined,
+                          passwordVisible
+                              ? Icons.visibility_outlined
+                              : Icons.visibility_off_outlined,
                           size: 20),
                       onPressed: onChangedPasswordVisibility,
                     ),
             ),
-            style: const TextStyle(fontFamily: FontRes.medium, fontSize: 15, color: ColorRes.textPrimary),
+            style: const TextStyle(
+                fontFamily: FontRes.medium,
+                fontSize: 15,
+                color: ColorRes.textPrimary),
             obscureText: obSecure,
             keyboardType: keyboardType,
             textCapitalization: textCapitalization,

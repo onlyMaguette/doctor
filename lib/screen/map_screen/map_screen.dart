@@ -19,7 +19,8 @@ class MapScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(MapScreenController(LatLng(latitude ?? -1, longitude ?? -1)));
+    final controller =
+        Get.put(MapScreenController(LatLng(latitude ?? -1, longitude ?? -1)));
     return Scaffold(
       body: GetBuilder(
           init: controller,
@@ -33,10 +34,13 @@ class MapScreen extends StatelessWidget {
                     children: [
                       GoogleMap(
                         onTap: (argument) {
-                          controller.getCameraPosition(latitude: argument.latitude, longitude: argument.longitude);
+                          controller.getCameraPosition(
+                              latitude: argument.latitude,
+                              longitude: argument.longitude);
                         },
                         initialCameraPosition: CameraPosition(
-                          target: LatLng(controller.lng.latitude, controller.lng.longitude),
+                          target: LatLng(controller.lng.latitude,
+                              controller.lng.longitude),
                           zoom: 14.4746,
                         ),
                         markers: Set<Marker>.of(controller.markers.toSet()),
@@ -72,7 +76,8 @@ class MapScreen extends StatelessWidget {
       floatingActionButton: FloatingActionButton(
         onPressed: () async {
           controller.getUserCurrentLocation().then((value) async {
-            controller.getCameraPosition(latitude: value.latitude, longitude: value.longitude);
+            controller.getCameraPosition(
+                latitude: value.latitude, longitude: value.longitude);
           });
         },
         backgroundColor: ColorRes.white,

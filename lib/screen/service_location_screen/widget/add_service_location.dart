@@ -1,3 +1,4 @@
+import 'package:doctor_flutter/common/ink_surface.dart';
 import 'package:doctor_flutter/common/doctor_profile_text_filed.dart';
 import 'package:doctor_flutter/common/doctor_reg_button.dart';
 import 'package:doctor_flutter/common/top_bar_area.dart';
@@ -91,44 +92,61 @@ class AddServiceLocation extends StatelessWidget {
                       GetBuilder(
                         init: controller,
                         builder: (context) {
-                          final bool fetched = !((serviceLocations?.hospitalLong == null ||
-                                  serviceLocations?.hospitalLong == 'null') &&
-                              controller.longitude == null);
+                          final bool fetched =
+                              !((serviceLocations?.hospitalLong == null ||
+                                      serviceLocations?.hospitalLong ==
+                                          'null') &&
+                                  controller.longitude == null);
                           return Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 20),
                             child: Material(
-                              color: fetched ? ColorRes.successSoft : ColorRes.aquaHaze,
+                              color: fetched
+                                  ? ColorRes.successSoft
+                                  : ColorRes.aquaHaze,
                               borderRadius: BorderRadius.circular(14),
-                              child: InkWell(
-                                borderRadius: BorderRadius.circular(14),
-                                onTap: () => controller.navigateMapScreen(serviceLocations, apiType),
-                                child: Container(
-                                  height: 56,
-                                  width: double.infinity,
-                                  padding: const EdgeInsets.symmetric(horizontal: 14),
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(14),
-                                    border: Border.all(
-                                        color: fetched ? ColorRes.success.withValues(alpha: 0.35) : ColorRes.border),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      Icon(fetched ? Icons.check_circle_rounded : Icons.my_location_rounded,
-                                          size: 20, color: fetched ? ColorRes.success : ColorRes.primary),
-                                      const SizedBox(width: 10),
-                                      Expanded(
-                                        child: Text(
-                                          fetched ? S.current.locationFetched : S.current.clickToFetchLocation,
-                                          style: TextStyle(
-                                            fontFamily: FontRes.semiBold,
-                                            fontSize: 14,
-                                            color: fetched ? ColorRes.irishGreen : ColorRes.textSecondary,
-                                          ),
+                              child: InkSurface(
+                                onTap: () => controller.navigateMapScreen(
+                                    serviceLocations, apiType),
+                                height: 56,
+                                width: double.infinity,
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 14),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(14),
+                                  border: Border.all(
+                                      color: fetched
+                                          ? ColorRes.success
+                                              .withValues(alpha: 0.35)
+                                          : ColorRes.border),
+                                ),
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                        fetched
+                                            ? Icons.check_circle_rounded
+                                            : Icons.my_location_rounded,
+                                        size: 20,
+                                        color: fetched
+                                            ? ColorRes.success
+                                            : ColorRes.primary),
+                                    const SizedBox(width: 10),
+                                    Expanded(
+                                      child: Text(
+                                        fetched
+                                            ? S.current.locationFetched
+                                            : S.current.clickToFetchLocation,
+                                        style: TextStyle(
+                                          fontFamily: FontRes.semiBold,
+                                          fontSize: 14,
+                                          color: fetched
+                                              ? ColorRes.irishGreen
+                                              : ColorRes.textSecondary,
                                         ),
                                       ),
-                                      const Icon(Icons.chevron_right_rounded, color: ColorRes.textMuted),
-                                    ],
-                                  ),
+                                    ),
+                                    const Icon(Icons.chevron_right_rounded,
+                                        color: ColorRes.textMuted),
+                                  ],
                                 ),
                               ),
                             ),

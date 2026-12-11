@@ -66,7 +66,8 @@ class ServicesScreen extends StatelessWidget {
         ],
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: () => controller.onServiceSheetOpen(screenType: type, apiType: 1, isAdd: true),
+        onPressed: () => controller.onServiceSheetOpen(
+            screenType: type, apiType: 1, isAdd: true),
         backgroundColor: ColorRes.primary,
         elevation: 4,
         child: const Icon(

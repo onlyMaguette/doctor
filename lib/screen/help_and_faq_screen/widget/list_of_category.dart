@@ -34,10 +34,18 @@ class ListOfCategory extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(horizontal: 18),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    gradient: controller.selectedCategory == index ? StyleRes.linearGradient : null,
-                    color: controller.selectedCategory == index ? null : ColorRes.white,
-                    border: controller.selectedCategory == index ? null : Border.all(color: ColorRes.border),
-                    boxShadow: controller.selectedCategory == index ? StyleRes.primaryShadow : null,
+                    gradient: controller.selectedCategory == index
+                        ? StyleRes.linearGradient
+                        : null,
+                    color: controller.selectedCategory == index
+                        ? null
+                        : ColorRes.white,
+                    border: controller.selectedCategory == index
+                        ? null
+                        : Border.all(color: ColorRes.border),
+                    boxShadow: controller.selectedCategory == index
+                        ? StyleRes.primaryShadow
+                        : null,
                     borderRadius: BorderRadius.circular(30),
                   ),
                   child: Text(

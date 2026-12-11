@@ -59,9 +59,12 @@ class StartingProfileScreenController extends GetxController {
     await prefService.init();
     doctorData = prefService.getRegistrationData();
 
-    if (doctorData?.mobileNumber != null && doctorData!.mobileNumber!.isNotEmpty) {
-      phoneController = TextEditingController(text: doctorData?.mobileNumber?.split(' ')[0]);
-      selectCountry = countries.firstWhere((element) => element.phoneCode == doctorData?.countryCode);
+    if (doctorData?.mobileNumber != null &&
+        doctorData!.mobileNumber!.isNotEmpty) {
+      phoneController =
+          TextEditingController(text: doctorData?.mobileNumber?.split(' ')[0]);
+      selectCountry = countries.firstWhere(
+          (element) => element.phoneCode == doctorData?.countryCode);
       // phoneNumber = PhoneNumber(
       //   isoCode: doctorData?.mobileNumber?.split(' ')[1],
       //   phoneNumber: doctorData?.mobileNumber?.split(' ')[0],
@@ -120,7 +123,8 @@ class StartingProfileScreenController extends GetxController {
 
   void onCountryChange(String value) {
     filterCountries = countries.where((element) {
-      return (element.countryName ?? '').isCaseInsensitiveContains(countryController.text);
+      return (element.countryName ?? '')
+          .isCaseInsensitiveContains(countryController.text);
     }).toList();
     update();
   }
@@ -144,8 +148,9 @@ class StartingProfileScreenController extends GetxController {
         .updateDoctorDetails(
       countryCode: selectCountry?.phoneCode,
       gender: selectGender == S.current.male ? 1 : 0,
-      mobileNumber:
-          phoneController.text.trim().isEmpty ? null : '${phoneController.text.trim()} ${selectCountry?.countryCode}',
+      mobileNumber: phoneController.text.trim().isEmpty
+          ? null
+          : '${phoneController.text.trim()} ${selectCountry?.countryCode}',
     )
         .then((value) {
       if (value.status == true) {

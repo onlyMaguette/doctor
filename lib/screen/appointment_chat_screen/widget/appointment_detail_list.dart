@@ -22,7 +22,8 @@ class AppointmentDetailList extends StatelessWidget {
         dense: true,
         contentPadding: const EdgeInsets.all(0),
         child: ExpansionTile(
-          leading: const Icon(Icons.event_note_rounded, color: ColorRes.primary, size: 20),
+          leading: const Icon(Icons.event_note_rounded,
+              color: ColorRes.primary, size: 20),
           title: Text(
             S.current.appointmentDetails,
             style: const TextStyle(
@@ -35,7 +36,8 @@ class AppointmentDetailList extends StatelessWidget {
           collapsedIconColor: ColorRes.textMuted,
           backgroundColor: ColorRes.snowDrift,
           shape: const Border(bottom: BorderSide(color: ColorRes.border)),
-          collapsedShape: const Border(bottom: BorderSide(color: ColorRes.border)),
+          collapsedShape:
+              const Border(bottom: BorderSide(color: ColorRes.border)),
           tilePadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
           children: [
             AnimatedExpansion(
@@ -47,7 +49,8 @@ class AppointmentDetailList extends StatelessWidget {
                     appointmentData: appointmentData,
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+                    padding:
+                        const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
                     margin: const EdgeInsets.fromLTRB(20, 6, 20, 14),
                     decoration: BoxDecoration(
                         color: ColorRes.white,

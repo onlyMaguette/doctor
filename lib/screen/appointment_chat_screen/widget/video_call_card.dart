@@ -1,3 +1,4 @@
+import 'package:doctor_flutter/common/ink_surface.dart';
 import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/model/chat/appointment_chat.dart';
@@ -64,8 +65,10 @@ class VideoCallCard extends StatelessWidget {
                 ),
                 Text(
                   '${data.senderUser?.name} ${S.current.isAskingYouToJoinEtc} ',
-                  style:
-                      const TextStyle(color: ColorRes.textSecondary, fontSize: 13.5, height: 1.45),
+                  style: const TextStyle(
+                      color: ColorRes.textSecondary,
+                      fontSize: 13.5,
+                      height: 1.45),
                 ),
                 const SizedBox(
                   height: 7,
@@ -81,27 +84,30 @@ class VideoCallCard extends StatelessWidget {
               ],
             ),
           ),
-          InkWell(
+          InkSurface(
             onTap: () => onJoinMeeting(data),
-            child: Container(
-              padding: const EdgeInsets.all(14),
-              decoration: BoxDecoration(
-                  gradient: data.videoCall?.isStarted == true
-                      ? const LinearGradient(colors: [ColorRes.mediumGreen, ColorRes.irishGreen])
-                      : null,
-                  color: data.videoCall?.isStarted == true ? null : ColorRes.whiteSmoke),
-              alignment: Alignment.center,
-              child: Text(
-                (data.videoCall?.isStarted == true
-                        ? S.current.joinMeeting
-                        : S.current.endMeeting)
-                    .toUpperCase(),
-                style: TextStyle(
-                    color: data.videoCall?.isStarted == true ? ColorRes.white : ColorRes.textMuted,
-                    fontSize: 13,
-                    letterSpacing: 0.6,
-                    fontFamily: FontRes.bold),
-              ),
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+                gradient: data.videoCall?.isStarted == true
+                    ? const LinearGradient(
+                        colors: [ColorRes.mediumGreen, ColorRes.irishGreen])
+                    : null,
+                color: data.videoCall?.isStarted == true
+                    ? null
+                    : ColorRes.whiteSmoke),
+            alignment: Alignment.center,
+            child: Text(
+              (data.videoCall?.isStarted == true
+                      ? S.current.joinMeeting
+                      : S.current.endMeeting)
+                  .toUpperCase(),
+              style: TextStyle(
+                  color: data.videoCall?.isStarted == true
+                      ? ColorRes.white
+                      : ColorRes.textMuted,
+                  fontSize: 13,
+                  letterSpacing: 0.6,
+                  fontFamily: FontRes.bold),
             ),
           )
         ],

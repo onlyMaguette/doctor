@@ -17,16 +17,21 @@ import 'package:get/get.dart';
 class SelectCategoryScreen extends StatelessWidget {
   final int screenType;
 
-  const SelectCategoryScreen({Key? key, required this.screenType}) : super(key: key);
+  const SelectCategoryScreen({Key? key, required this.screenType})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    SelectCategoryScreenController controller = Get.put(SelectCategoryScreenController(screenType));
+    SelectCategoryScreenController controller =
+        Get.put(SelectCategoryScreenController(screenType));
     return Scaffold(
       backgroundColor: ColorRes.background,
       body: Column(
         children: [
-          TopBarArea(title: screenType == 1 ? S.of(context).myCategory : S.current.doctorRegistration),
+          TopBarArea(
+              title: screenType == 1
+                  ? S.of(context).myCategory
+                  : S.current.doctorRegistration),
           _searchArea(controller),
           _categories(controller),
           const SizedBox(height: 6),
@@ -34,12 +39,17 @@ class SelectCategoryScreen extends StatelessWidget {
             textAlign: TextAlign.center,
             text: TextSpan(
               text: S.current.yourCategoryIsNotEtc,
-              style: const TextStyle(fontSize: 14, color: ColorRes.textSecondary, fontFamily: FontRes.regular),
+              style: const TextStyle(
+                  fontSize: 14,
+                  color: ColorRes.textSecondary,
+                  fontFamily: FontRes.regular),
               children: [
                 TextSpan(
                   text: " ${S.current.suggestUs}",
-                  recognizer: TapGestureRecognizer()..onTap = controller.onSuggestUsTap,
-                  style: const TextStyle(fontFamily: FontRes.bold, color: ColorRes.primary),
+                  recognizer: TapGestureRecognizer()
+                    ..onTap = controller.onSuggestUsTap,
+                  style: const TextStyle(
+                      fontFamily: FontRes.bold, color: ColorRes.primary),
                 ),
               ],
             ),
@@ -64,7 +74,8 @@ class SelectCategoryScreen extends StatelessWidget {
           if (screenType == 0) const SizedBox(height: 14),
           Text(
             S.current.selectYourCategory,
-            style: const TextStyle(color: ColorRes.ink, fontFamily: FontRes.bold, fontSize: 17),
+            style: const TextStyle(
+                color: ColorRes.ink, fontFamily: FontRes.bold, fontSize: 17),
           ),
           const SizedBox(height: 14),
           TextField(
@@ -72,14 +83,20 @@ class SelectCategoryScreen extends StatelessWidget {
             decoration: InputDecoration(
               isDense: true,
               hintText: S.current.search,
-              prefixIcon: const Icon(Icons.search_rounded, color: ColorRes.textMuted),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              border: OutlineInputBorder(borderRadius: BorderRadius.circular(30), borderSide: BorderSide.none),
+              prefixIcon:
+                  const Icon(Icons.search_rounded, color: ColorRes.textMuted),
+              contentPadding:
+                  const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+              border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(30),
+                  borderSide: BorderSide.none),
               enabledBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(30), borderSide: const BorderSide(color: ColorRes.border)),
+                  borderRadius: BorderRadius.circular(30),
+                  borderSide: const BorderSide(color: ColorRes.border)),
               focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(30),
-                  borderSide: const BorderSide(color: ColorRes.primary, width: 1.4)),
+                  borderSide:
+                      const BorderSide(color: ColorRes.primary, width: 1.4)),
             ),
             style: const TextStyle(
               color: ColorRes.textPrimary,
@@ -102,19 +119,25 @@ class SelectCategoryScreen extends StatelessWidget {
         child: controller.isLoading && controller.filterList.isEmpty
             ? CustomUi.loaderWidget()
             : controller.filterList.isEmpty
-                ? CustomUi.noData(message: S.current.emptyCategory, icon: Icons.category_rounded)
+                ? CustomUi.noData(
+                    message: S.current.emptyCategory,
+                    icon: Icons.category_rounded)
                 : GridView.builder(
                     itemCount: controller.filterList.length,
                     padding: const EdgeInsets.fromLTRB(20, 2, 20, 16),
-                    gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
                       mainAxisSpacing: 12,
                       crossAxisSpacing: 12,
                       childAspectRatio: 1.35,
                     ),
                     itemBuilder: (BuildContext context, int index) {
-                      DoctorCategoryData? categories = controller.filterList[index];
-                      bool selected = controller.selectedCategories?.title?.contains('${categories.title}') ?? false;
+                      DoctorCategoryData? categories =
+                          controller.filterList[index];
+                      bool selected = controller.selectedCategories?.title
+                              ?.contains('${categories.title}') ??
+                          false;
                       return GestureDetector(
                         onTap: () {
                           controller.onSelectedCategories(categories);
@@ -127,8 +150,13 @@ class SelectCategoryScreen extends StatelessWidget {
                             borderRadius: BorderRadius.circular(20),
                             color: selected ? null : ColorRes.white,
                             gradient: selected ? StyleRes.linearGradient : null,
-                            border: Border.all(color: selected ? Colors.transparent : ColorRes.border),
-                            boxShadow: selected ? StyleRes.primaryShadow : StyleRes.cardShadow,
+                            border: Border.all(
+                                color: selected
+                                    ? Colors.transparent
+                                    : ColorRes.border),
+                            boxShadow: selected
+                                ? StyleRes.primaryShadow
+                                : StyleRes.cardShadow,
                           ),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -140,15 +168,25 @@ class SelectCategoryScreen extends StatelessWidget {
                                     width: 40,
                                     padding: const EdgeInsets.all(8),
                                     decoration: BoxDecoration(
-                                      color: selected ? ColorRes.white.withValues(alpha: 0.2) : ColorRes.primarySoft,
+                                      color: selected
+                                          ? ColorRes.white
+                                              .withValues(alpha: 0.2)
+                                          : ColorRes.primarySoft,
                                       borderRadius: BorderRadius.circular(12),
                                     ),
                                     child: CachedNetworkImage(
-                                      imageUrl: '${ConstRes.itemBaseURL}${categories.image}',
-                                      color: selected ? ColorRes.white : ColorRes.primary,
+                                      imageUrl:
+                                          '${ConstRes.itemBaseURL}${categories.image}',
+                                      color: selected
+                                          ? ColorRes.white
+                                          : ColorRes.primary,
                                       errorWidget: (context, url, error) {
-                                        return Icon(Icons.medical_services_outlined,
-                                            size: 20, color: selected ? ColorRes.white : ColorRes.primary);
+                                        return Icon(
+                                            Icons.medical_services_outlined,
+                                            size: 20,
+                                            color: selected
+                                                ? ColorRes.white
+                                                : ColorRes.primary);
                                       },
                                     ),
                                   ),
@@ -156,7 +194,10 @@ class SelectCategoryScreen extends StatelessWidget {
                                   AnimatedOpacity(
                                     duration: const Duration(milliseconds: 200),
                                     opacity: selected ? 1 : 0,
-                                    child: const Icon(Icons.check_circle_rounded, color: ColorRes.white, size: 22),
+                                    child: const Icon(
+                                        Icons.check_circle_rounded,
+                                        color: ColorRes.white,
+                                        size: 22),
                                   ),
                                 ],
                               ),
@@ -166,7 +207,9 @@ class SelectCategoryScreen extends StatelessWidget {
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: TextStyle(
-                                    color: selected ? ColorRes.white : ColorRes.ink,
+                                    color: selected
+                                        ? ColorRes.white
+                                        : ColorRes.ink,
                                     fontFamily: FontRes.bold,
                                     height: 1.25,
                                     fontSize: 14),

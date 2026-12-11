@@ -26,20 +26,25 @@ class BottomButtonArea extends StatelessWidget {
               decoration: BoxDecoration(
                 color: ColorRes.ink.withValues(alpha: 0.45),
                 borderRadius: BorderRadius.circular(40),
-                border: Border.all(color: ColorRes.white.withValues(alpha: 0.12)),
+                border:
+                    Border.all(color: ColorRes.white.withValues(alpha: 0.12)),
               ),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                 children: [
                   _CallButton(
                     onTap: controller.muteUnMute,
-                    icon: controller.isMuted ? Icons.keyboard_voice_rounded : Icons.mic_off_rounded,
+                    icon: controller.isMuted
+                        ? Icons.keyboard_voice_rounded
+                        : Icons.mic_off_rounded,
                     background: ColorRes.white.withValues(alpha: 0.16),
                     iconColor: ColorRes.white,
                   ),
                   _CallButton(
                     onTap: controller.videoDisable,
-                    icon: controller.isVideo ? Icons.videocam_rounded : Icons.videocam_off_rounded,
+                    icon: controller.isVideo
+                        ? Icons.videocam_rounded
+                        : Icons.videocam_off_rounded,
                     gradient: StyleRes.linearGradient,
                     iconColor: ColorRes.white,
                     size: 62,

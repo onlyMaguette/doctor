@@ -12,7 +12,8 @@ import 'package:flutter/services.dart';
 class StartingDoctorTop extends StatelessWidget {
   final double heightFactor;
 
-  const StartingDoctorTop({Key? key, this.heightFactor = 0.56}) : super(key: key);
+  const StartingDoctorTop({Key? key, this.heightFactor = 0.56})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +27,8 @@ class StartingDoctorTop extends StatelessWidget {
         height: height,
         width: double.infinity,
         child: BrandBackdrop(
-          borderRadius: const BorderRadius.vertical(bottom: Radius.circular(36)),
+          borderRadius:
+              const BorderRadius.vertical(bottom: Radius.circular(36)),
           child: Stack(
             children: [
               Positioned(
@@ -40,7 +42,10 @@ class StartingDoctorTop extends StatelessWidget {
                     Text(
                       appName,
                       style: const TextStyle(
-                          fontFamily: FontRes.extraBold, fontSize: 17, color: Colors.white, letterSpacing: 1.2),
+                          fontFamily: FontRes.extraBold,
+                          fontSize: 17,
+                          color: Colors.white,
+                          letterSpacing: 1.2),
                     ),
                   ],
                 ),
@@ -49,7 +54,8 @@ class StartingDoctorTop extends StatelessWidget {
                 left: 0,
                 right: 0,
                 bottom: 18,
-                child: Center(child: FadeSlideIn(child: BrandHeroArt(size: artHeight))),
+                child: Center(
+                    child: FadeSlideIn(child: BrandHeroArt(size: artHeight))),
               ),
             ],
           ),

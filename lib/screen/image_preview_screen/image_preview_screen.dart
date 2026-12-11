@@ -11,7 +11,8 @@ import 'package:photo_view/photo_view.dart';
 class ImagePreviewScreen extends StatelessWidget {
   final String? imageUrl;
 
-  const ImagePreviewScreen({Key? key, required this.imageUrl}) : super(key: key);
+  const ImagePreviewScreen({Key? key, required this.imageUrl})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +26,8 @@ class ImagePreviewScreen extends StatelessWidget {
             SafeArea(
               bottom: false,
               child: Padding(
-                padding: const EdgeInsetsDirectional.only(start: 16, top: 8, bottom: 8),
+                padding: const EdgeInsetsDirectional.only(
+                    start: 16, top: 8, bottom: 8),
                 child: AppCircleButton(
                   icon: Icons.arrow_back_rounded,
                   background: ColorRes.white.withValues(alpha: 0.14),
@@ -40,7 +42,8 @@ class ImagePreviewScreen extends StatelessWidget {
                   '${ConstRes.itemBaseURL}$imageUrl',
                 ),
                 filterQuality: FilterQuality.high,
-                backgroundDecoration: const BoxDecoration(color: ColorRes.black),
+                backgroundDecoration:
+                    const BoxDecoration(color: ColorRes.black),
               ),
             ),
           ],

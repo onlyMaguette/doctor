@@ -1,3 +1,4 @@
+import 'package:doctor_flutter/common/ink_surface.dart';
 import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/model/doctorProfile/registration/registration.dart';
@@ -59,7 +60,8 @@ class AboutDr extends StatelessWidget {
             builder: (context) {
               return Text(
                 controller.doctorData?.aboutYouself ?? S.current.noData,
-                style: const TextStyle(color: ColorRes.textSecondary, fontSize: 14, height: 1.55),
+                style: const TextStyle(
+                    color: ColorRes.textSecondary, fontSize: 14, height: 1.55),
               );
             },
           ),
@@ -285,7 +287,7 @@ class ServiceLocation extends StatelessWidget {
                 itemBuilder: (context, index) {
                   ServiceLocations? serviceLocations =
                       controller.doctorData!.serviceLocations?[index];
-                  return InkWell(
+                  return InkSurface(
                     onTap: () {
                       Get.to(
                         () => AddServiceLocation(
@@ -298,53 +300,53 @@ class ServiceLocation extends StatelessWidget {
                         },
                       );
                     },
-                    child: Container(
-                      decoration: const BoxDecoration(
-                          border: Border(top: BorderSide(color: ColorRes.border))),
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 16, vertical: 12),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            children: [
-                              const AppIconBadge(icon: Icons.local_hospital_rounded, size: 34),
-                              const SizedBox(width: 12),
-                              Expanded(
-                                child: Text(
-                                  serviceLocations?.hospitalTitle ?? '',
-                                  style: const TextStyle(
-                                      fontSize: 15,
-                                      fontFamily: FontRes.bold,
-                                      color: ColorRes.ink,
-                                      overflow: TextOverflow.ellipsis),
-                                ),
+                    decoration: const BoxDecoration(
+                        border:
+                            Border(top: BorderSide(color: ColorRes.border))),
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          children: [
+                            const AppIconBadge(
+                                icon: Icons.local_hospital_rounded, size: 34),
+                            const SizedBox(width: 12),
+                            Expanded(
+                              child: Text(
+                                serviceLocations?.hospitalTitle ?? '',
+                                style: const TextStyle(
+                                    fontSize: 15,
+                                    fontFamily: FontRes.bold,
+                                    color: ColorRes.ink,
+                                    overflow: TextOverflow.ellipsis),
                               ),
-                              Icon(
-                                Directionality.of(context) == TextDirection.rtl
-                                    ? Icons.keyboard_arrow_left_rounded
-                                    : Icons.keyboard_arrow_right_rounded,
-                                color: ColorRes.textMuted,
-                                size: 26,
-                              )
-                            ],
-                          ),
-                          Text(
-                            serviceLocations?.hospitalAddress ??
-                                S.current.noAddressFound,
-                            style: const TextStyle(
-                              fontSize: 13,
-                              color: ColorRes.textSecondary,
-                              height: 1.4,
-                              overflow: TextOverflow.ellipsis,
                             ),
-                            maxLines: 2,
+                            Icon(
+                              Directionality.of(context) == TextDirection.rtl
+                                  ? Icons.keyboard_arrow_left_rounded
+                                  : Icons.keyboard_arrow_right_rounded,
+                              color: ColorRes.textMuted,
+                              size: 26,
+                            )
+                          ],
+                        ),
+                        Text(
+                          serviceLocations?.hospitalAddress ??
+                              S.current.noAddressFound,
+                          style: const TextStyle(
+                            fontSize: 13,
+                            color: ColorRes.textSecondary,
+                            height: 1.4,
+                            overflow: TextOverflow.ellipsis,
                           ),
-                          const SizedBox(
-                            height: 5,
-                          )
-                        ],
-                      ),
+                          maxLines: 2,
+                        ),
+                        const SizedBox(
+                          height: 5,
+                        )
+                      ],
                     ),
                   );
                 },

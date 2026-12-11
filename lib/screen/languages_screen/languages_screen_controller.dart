@@ -87,7 +87,8 @@ class LanguagesScreenController extends GetxController {
 
   void onLanguageChange(int? value) async {
     this.value = value;
-    await prefService.saveString(key: kLanguageCode, value: languageCode[value ?? 0]);
+    await prefService.saveString(
+        key: kLanguageCode, value: languageCode[value ?? 0]);
     selectedLanguage = languageCode[value ?? 0];
     RestartWidget.restartApp(Get.context!);
     update();
@@ -95,7 +96,8 @@ class LanguagesScreenController extends GetxController {
 
   void prefData() async {
     await prefService.init();
-    selectedLanguage = prefService.getString(key: kLanguageCode) ?? appLanguageCode;
+    selectedLanguage =
+        prefService.getString(key: kLanguageCode) ?? appLanguageCode;
     value = languageCode.indexOf(selectedLanguage);
     update();
   }

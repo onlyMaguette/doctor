@@ -33,13 +33,16 @@ class EarningReportScreen extends StatelessWidget {
                     _earningTopCard(
                         icon: Icons.payments_rounded,
                         color: ColorRes.success,
-                        title1: '$dollar${controller.doctorData?.lifetimeEarnings ?? 0}',
+                        title1:
+                            '$dollar${controller.doctorData?.lifetimeEarnings ?? 0}',
                         category: S.current.totalEarnings),
                     const SizedBox(width: 12),
                     _earningTopCard(
                         icon: Icons.receipt_long_rounded,
                         color: ColorRes.primary,
-                        title1: controller.doctorData?.totalPatientsCured?.number ?? '0',
+                        title1:
+                            controller.doctorData?.totalPatientsCured?.number ??
+                                '0',
                         category: S.current.totalOrders),
                   ],
                 ),
@@ -54,7 +57,10 @@ class EarningReportScreen extends StatelessWidget {
   }
 
   Widget _earningTopCard(
-      {required String title1, required String category, required IconData icon, required Color color}) {
+      {required String title1,
+      required String category,
+      required IconData icon,
+      required Color color}) {
     return Expanded(
       child: Container(
         padding: const EdgeInsets.all(16),
@@ -68,7 +74,10 @@ class EarningReportScreen extends StatelessWidget {
               fit: BoxFit.scaleDown,
               child: Text(
                 title1,
-                style: const TextStyle(color: ColorRes.ink, fontFamily: FontRes.extraBold, fontSize: 21),
+                style: const TextStyle(
+                    color: ColorRes.ink,
+                    fontFamily: FontRes.extraBold,
+                    fontSize: 21),
               ),
             ),
             const SizedBox(height: 2),
@@ -76,7 +85,10 @@ class EarningReportScreen extends StatelessWidget {
               category,
               maxLines: 1,
               style: const TextStyle(
-                  fontSize: 12.5, color: ColorRes.textSecondary, fontFamily: FontRes.medium, overflow: TextOverflow.ellipsis),
+                  fontSize: 12.5,
+                  color: ColorRes.textSecondary,
+                  fontFamily: FontRes.medium,
+                  overflow: TextOverflow.ellipsis),
             )
           ],
         ),

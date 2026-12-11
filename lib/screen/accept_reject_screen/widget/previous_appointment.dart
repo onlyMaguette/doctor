@@ -33,7 +33,10 @@ class PreviousAppointment extends StatelessWidget {
             child: Row(
               children: [
                 AppIconBadge(
-                    icon: isDescription ? Icons.history_rounded : Icons.medication_rounded, size: 40),
+                    icon: isDescription
+                        ? Icons.history_rounded
+                        : Icons.medication_rounded,
+                    size: 40),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -41,7 +44,10 @@ class PreviousAppointment extends StatelessWidget {
                     children: [
                       Text(
                         title,
-                        style: const TextStyle(color: ColorRes.ink, fontFamily: FontRes.bold, fontSize: 14.5),
+                        style: const TextStyle(
+                            color: ColorRes.ink,
+                            fontFamily: FontRes.bold,
+                            fontSize: 14.5),
                       ),
                       Visibility(
                         visible: isDescription,
@@ -50,7 +56,9 @@ class PreviousAppointment extends StatelessWidget {
                           child: Text(
                             description,
                             style: const TextStyle(
-                                fontFamily: FontRes.regular, fontSize: 12.5, color: ColorRes.textSecondary),
+                                fontFamily: FontRes.regular,
+                                fontSize: 12.5,
+                                color: ColorRes.textSecondary),
                           ),
                         ),
                       ),

@@ -59,13 +59,20 @@ class TextButtonCustom extends StatelessWidget {
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  if (icon != null) ...[Icon(icon, size: 20, color: titleColor), const SizedBox(width: 8)],
+                  if (icon != null) ...[
+                    Icon(icon, size: 20, color: titleColor),
+                    const SizedBox(width: 8)
+                  ],
                   Flexible(
                     child: Text(
                       title,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: titleColor, fontFamily: FontRes.semiBold, fontSize: 16, letterSpacing: 0.2),
+                      style: TextStyle(
+                          color: titleColor,
+                          fontFamily: FontRes.semiBold,
+                          fontSize: 16,
+                          letterSpacing: 0.2),
                     ),
                   ),
                 ],

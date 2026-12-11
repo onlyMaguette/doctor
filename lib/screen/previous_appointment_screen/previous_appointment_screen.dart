@@ -35,9 +35,13 @@ class PreviousAppointmentScreen extends StatelessWidget {
           Expanded(
             child: appointmentData?.previousAppointments == null ||
                     appointmentData!.previousAppointments!.isEmpty
-                ? CustomUi.noData(message: S.current.noPreviousAppointment, icon: Icons.history_rounded)
+                ? CustomUi.noData(
+                    message: S.current.noPreviousAppointment,
+                    icon: Icons.history_rounded)
                 : ListView.builder(
-                    padding: EdgeInsets.only(top: 4, bottom: MediaQuery.paddingOf(context).bottom + 16),
+                    padding: EdgeInsets.only(
+                        top: 4,
+                        bottom: MediaQuery.paddingOf(context).bottom + 16),
                     itemCount:
                         appointmentData?.previousAppointments?.length ?? 0,
                     itemBuilder: (context, index) {
@@ -57,14 +61,17 @@ class PreviousAppointmentScreen extends StatelessWidget {
                               );
                             },
                             child: Padding(
-                              padding: const EdgeInsets.fromLTRB(14, 12, 10, 12),
+                              padding:
+                                  const EdgeInsets.fromLTRB(14, 12, 10, 12),
                               child: Row(
                                 children: [
-                                  const AppIconBadge(icon: Icons.event_note_rounded),
+                                  const AppIconBadge(
+                                      icon: Icons.event_note_rounded),
                                   const SizedBox(width: 12),
                                   Expanded(
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text(
                                           data?.appointmentNumber ?? '',
@@ -78,7 +85,8 @@ class PreviousAppointmentScreen extends StatelessWidget {
                                         ),
                                         const SizedBox(height: 4),
                                         Text(
-                                          (data?.createdAt ?? createdDate).dateParse(ddMmmYyyyEeeHhMmA),
+                                          (data?.createdAt ?? createdDate)
+                                              .dateParse(ddMmmYyyyEeeHhMmA),
                                           style: const TextStyle(
                                             fontSize: 13,
                                             color: ColorRes.textSecondary,
@@ -89,7 +97,8 @@ class PreviousAppointmentScreen extends StatelessWidget {
                                       ],
                                     ),
                                   ),
-                                  const Icon(Icons.chevron_right_rounded, color: ColorRes.textMuted),
+                                  const Icon(Icons.chevron_right_rounded,
+                                      color: ColorRes.textMuted),
                                 ],
                               ),
                             ),

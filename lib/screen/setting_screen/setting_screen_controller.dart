@@ -51,15 +51,18 @@ class SettingScreenController extends GetxController {
     });
   }
 
-  Future<void> updateDoctorDetails({bool? notification, bool? vacationMode}) async {
+  Future<void> updateDoctorDetails(
+      {bool? notification, bool? vacationMode}) async {
     await ApiService.instance
         .updateDoctorDetails(
-            notification: notification == true ? 0 : 1, vacationMode: vacationMode == true ? 0 : 1)
+            notification: notification == true ? 0 : 1,
+            vacationMode: vacationMode == true ? 0 : 1)
         .then((value) {
       if (value.status == true) {
         doctorData = value.data;
         update([kNotification]);
-        CustomUi.snackBar(iconData: Icons.settings, message: value.message, positive: true);
+        CustomUi.snackBar(
+            iconData: Icons.settings, message: value.message, positive: true);
       } else {
         CustomUi.snackBar(iconData: Icons.settings, message: value.message);
       }
@@ -69,14 +72,18 @@ class SettingScreenController extends GetxController {
   void onLogoutContinueTap() {
     ApiService.instance.logOutDoctor().then((value) async {
       if (value.status == true) {
-        CustomUi.snackBar(message: value.message, iconData: Icons.logout_rounded, positive: true);
+        CustomUi.snackBar(
+            message: value.message,
+            iconData: Icons.logout_rounded,
+            positive: true);
         FirebaseAuth.instance.signOut();
         await prefService.init();
         await prefService.preferences?.clear();
         PrefService.id = -1;
         Get.offAll(() => const SplashScreen());
       } else {
-        CustomUi.snackBar(message: value.message, iconData: Icons.logout_rounded);
+        CustomUi.snackBar(
+            message: value.message, iconData: Icons.logout_rounded);
       }
     });
   }
@@ -91,7 +98,9 @@ class SettingScreenController extends GetxController {
           ),
           isScrollControlled: true);
     } else {
-      CustomUi.snackBar(iconData: Icons.account_circle_rounded, message: S.current.youCantDeleteAAccount);
+      CustomUi.snackBar(
+          iconData: Icons.account_circle_rounded,
+          message: S.current.youCantDeleteAAccount);
     }
   }
 
@@ -103,11 +112,13 @@ class SettingScreenController extends GetxController {
         await prefService.init();
         await prefService.preferences?.clear();
         Get.back();
-        CustomUi.snackBar(message: value.message, iconData: Icons.delete_rounded);
+        CustomUi.snackBar(
+            message: value.message, iconData: Icons.delete_rounded);
         Get.offAll(() => const SplashScreen());
       } else {
         Get.back();
-        CustomUi.snackBar(message: value.message, iconData: Icons.delete_rounded);
+        CustomUi.snackBar(
+            message: value.message, iconData: Icons.delete_rounded);
       }
     });
   }

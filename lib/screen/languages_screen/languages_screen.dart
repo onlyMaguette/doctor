@@ -23,37 +23,51 @@ class LanguagesScreen extends StatelessWidget {
                 TopBarArea(title: S.current.languages),
                 Expanded(
                   child: ListView(
-                    padding: EdgeInsets.fromLTRB(20, 16, 20, MediaQuery.paddingOf(context).bottom + 20),
+                    padding: EdgeInsets.fromLTRB(
+                        20, 16, 20, MediaQuery.paddingOf(context).bottom + 20),
                     children: [
-                      Container(
-                        decoration: SectionStyle.decoration,
+                      Material(
+                        color: ColorRes.white,
+                        shape: SectionStyle.shape,
                         clipBehavior: Clip.antiAlias,
                         child: RadioGroup<int>(
                           groupValue: controller.value,
                           onChanged: controller.onLanguageChange,
                           child: Column(
-                            children: List.generate(controller.languages.length, (index) {
+                            children: List.generate(controller.languages.length,
+                                (index) {
                               final bool selected = controller.value == index;
                               return Column(
                                 children: [
                                   if (index != 0)
-                                    const Divider(height: 1, indent: 16, endIndent: 16, color: ColorRes.border),
+                                    const Divider(
+                                        height: 1,
+                                        indent: 16,
+                                        endIndent: 16,
+                                        color: ColorRes.border),
                                   RadioListTile(
                                     value: index,
-                                    controlAffinity: ListTileControlAffinity.trailing,
-                                    contentPadding: const EdgeInsetsDirectional.only(start: 16, end: 8),
-                                    tileColor: selected ? ColorRes.primarySoft : null,
+                                    controlAffinity:
+                                        ListTileControlAffinity.trailing,
+                                    contentPadding:
+                                        const EdgeInsetsDirectional.only(
+                                            start: 16, end: 8),
+                                    tileColor:
+                                        selected ? ColorRes.primarySoft : null,
                                     title: Text(controller.languages[index],
                                         style: TextStyle(
-                                            color: selected ? ColorRes.primaryDark : ColorRes.ink,
+                                            color: selected
+                                                ? ColorRes.primaryDark
+                                                : ColorRes.ink,
                                             fontFamily: FontRes.semiBold,
                                             fontSize: 15)),
-                                    subtitle: Text(controller.subLanguage[index],
-                                        style: const TextStyle(
-                                          color: ColorRes.textMuted,
-                                          fontFamily: FontRes.regular,
-                                          fontSize: 13,
-                                        )),
+                                    subtitle:
+                                        Text(controller.subLanguage[index],
+                                            style: const TextStyle(
+                                              color: ColorRes.textMuted,
+                                              fontFamily: FontRes.regular,
+                                              fontSize: 13,
+                                            )),
                                   ),
                                 ],
                               );

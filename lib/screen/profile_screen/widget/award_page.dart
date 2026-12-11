@@ -36,7 +36,9 @@ class AwardPage extends StatelessWidget {
                     height: 34,
                     width: 34,
                     padding: const EdgeInsets.all(8),
-                    decoration: BoxDecoration(color: ColorRes.white, borderRadius: BorderRadius.circular(11)),
+                    decoration: BoxDecoration(
+                        color: ColorRes.white,
+                        borderRadius: BorderRadius.circular(11)),
                     child: Image.asset(AssetRes.award),
                   ),
                   const SizedBox(width: 12),
@@ -44,7 +46,10 @@ class AwardPage extends StatelessWidget {
                     child: Text(
                       doctorData?.awards?[index].title ?? S.current.noData,
                       style: const TextStyle(
-                          color: ColorRes.textPrimary, fontSize: 14, height: 1.45, fontFamily: 'medium'),
+                          color: ColorRes.textPrimary,
+                          fontSize: 14,
+                          height: 1.45,
+                          fontFamily: 'medium'),
                     ),
                   ),
                 ],

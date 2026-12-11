@@ -20,7 +20,10 @@ class DoctorProfileScreenTwo extends StatelessWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TopBarArea(title: Get.arguments == null ? S.current.doctorRegistration : S.current.aboutAndEducation),
+          TopBarArea(
+              title: Get.arguments == null
+                  ? S.current.doctorRegistration
+                  : S.current.aboutAndEducation),
           Expanded(
             child: SingleChildScrollView(
               physics: const ClampingScrollPhysics(),
@@ -118,8 +121,11 @@ class DoctorProfileScreenTwo extends StatelessWidget {
                 ),
               ),
               onChanged: onChange,
-              style:
-                  const TextStyle(fontFamily: FontRes.medium, color: ColorRes.textPrimary, height: 1.45, fontSize: 15),
+              style: const TextStyle(
+                  fontFamily: FontRes.medium,
+                  color: ColorRes.textPrimary,
+                  height: 1.45,
+                  fontSize: 15),
               cursorColor: ColorRes.primary,
             ),
           ),
@@ -134,7 +140,9 @@ class DoctorProfileScreenTwo extends StatelessWidget {
                     style: TextStyle(
                         fontSize: 12.5,
                         fontFamily: FontRes.semiBold,
-                        color: textController.text.length >= 400 ? ColorRes.danger : ColorRes.textMuted),
+                        color: textController.text.length >= 400
+                            ? ColorRes.danger
+                            : ColorRes.textMuted),
                   ),
                 );
               }),

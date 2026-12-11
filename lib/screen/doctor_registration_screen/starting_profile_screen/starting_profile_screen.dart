@@ -1,3 +1,4 @@
+import 'package:doctor_flutter/common/ink_surface.dart';
 import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:doctor_flutter/common/doctor_reg_button.dart';
 import 'package:doctor_flutter/common/mobile_number_box.dart';
@@ -16,7 +17,8 @@ import 'package:get/get.dart';
 class StartingProfileScreen extends StatelessWidget {
   final DoctorData? doctorData;
 
-  const StartingProfileScreen({Key? key, required this.doctorData}) : super(key: key);
+  const StartingProfileScreen({Key? key, required this.doctorData})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +34,8 @@ class StartingProfileScreen extends StatelessWidget {
               builder: (_) {
                 return _yourName(controller);
               }),
-          DoctorRegButton(onTap: controller.updateDoctor, title: S.current.continueText),
+          DoctorRegButton(
+              onTap: controller.updateDoctor, title: S.current.continueText),
         ],
       ),
     );
@@ -43,7 +46,10 @@ class StartingProfileScreen extends StatelessWidget {
       padding: const EdgeInsetsDirectional.only(start: 2, bottom: 8, top: 18),
       child: Text(
         text,
-        style: const TextStyle(fontFamily: FontRes.semiBold, fontSize: 14, color: ColorRes.textPrimary),
+        style: const TextStyle(
+            fontFamily: FontRes.semiBold,
+            fontSize: 14,
+            color: ColorRes.textPrimary),
       ),
     );
   }
@@ -86,39 +92,44 @@ class StartingProfileScreen extends StatelessWidget {
                 onTapOutside: (event) {
                   return FocusManager.instance.primaryFocus?.unfocus();
                 },
-                style: const TextStyle(fontFamily: FontRes.bold, fontSize: 15, color: ColorRes.textPrimary),
+                style: const TextStyle(
+                    fontFamily: FontRes.bold,
+                    fontSize: 15,
+                    color: ColorRes.textPrimary),
               ),
             ),
             _label(S.current.selectCountry),
             Material(
               color: ColorRes.aquaHaze,
               borderRadius: BorderRadius.circular(14),
-              child: InkWell(
-                borderRadius: BorderRadius.circular(14),
+              child: InkSurface(
                 onTap: () => controller.countryBottomSheet(controller),
-                child: Container(
-                  height: 54,
-                  width: double.infinity,
-                  padding: const EdgeInsets.symmetric(horizontal: 14),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(14),
-                    border: Border.all(color: ColorRes.border),
-                  ),
-                  child: Row(
-                    children: [
-                      const Icon(Icons.public_rounded, size: 20, color: ColorRes.primary),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Text(
-                          controller.selectCountry?.countryName ?? '',
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(fontFamily: FontRes.bold, fontSize: 15, color: ColorRes.textPrimary),
-                        ),
+                height: 54,
+                width: double.infinity,
+                padding: const EdgeInsets.symmetric(horizontal: 14),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: ColorRes.border),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(Icons.public_rounded,
+                        size: 20, color: ColorRes.primary),
+                    const SizedBox(width: 10),
+                    Expanded(
+                      child: Text(
+                        controller.selectCountry?.countryName ?? '',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                            fontFamily: FontRes.bold,
+                            fontSize: 15,
+                            color: ColorRes.textPrimary),
                       ),
-                      const Icon(Icons.keyboard_arrow_down_rounded, color: ColorRes.textMuted, size: 26)
-                    ],
-                  ),
+                    ),
+                    const Icon(Icons.keyboard_arrow_down_rounded,
+                        color: ColorRes.textMuted, size: 26)
+                  ],
                 ),
               ),
             ),

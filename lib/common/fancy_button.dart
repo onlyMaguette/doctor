@@ -1,3 +1,4 @@
+import 'package:doctor_flutter/common/ink_surface.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:doctor_flutter/utils/style_res.dart';
 import 'package:flutter/material.dart';
@@ -22,7 +23,8 @@ class FancyButton extends StatefulWidget {
   State<FancyButton> createState() => FancyButtonState();
 }
 
-class FancyButtonState extends State<FancyButton> with SingleTickerProviderStateMixin {
+class FancyButtonState extends State<FancyButton>
+    with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
 
   // late Animation<Color?> _buttonColor;
@@ -36,7 +38,8 @@ class FancyButtonState extends State<FancyButton> with SingleTickerProviderState
   initState() {
     isOpened = widget.isOpen;
     setState(() {});
-    _animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 380))
+    _animationController = AnimationController(
+        vsync: this, duration: const Duration(milliseconds: 380))
       ..addListener(() {
         setState(() {});
       });
@@ -77,61 +80,61 @@ class FancyButtonState extends State<FancyButton> with SingleTickerProviderState
     isOpened = !isOpened;
   }
 
-  Widget inbox({required IconData icon, required VoidCallback onTap, required double value}) {
+  Widget inbox(
+      {required IconData icon,
+      required VoidCallback onTap,
+      required double value}) {
     return Transform(
-      transform: Matrix4.translationValues(0.0, _translateButton.value * value, 0.0),
-      child: InkWell(
+      transform:
+          Matrix4.translationValues(0.0, _translateButton.value * value, 0.0),
+      child: InkSurface(
         onTap: onTap,
-        child: Container(
-          height: 38,
-          width: 38,
-          decoration: BoxDecoration(
-            gradient: StyleRes.linearGradient,
-            shape: BoxShape.circle,
-            boxShadow: isOpened ? StyleRes.primaryShadow : null,
-          ),
-          margin: EdgeInsets.only(bottom: isOpened ? 10 : 0),
-          child: Icon(
-            icon,
-            color: ColorRes.white,
-          ),
+        height: 38,
+        width: 38,
+        decoration: BoxDecoration(
+          gradient: StyleRes.linearGradient,
+          shape: BoxShape.circle,
+          boxShadow: isOpened ? StyleRes.primaryShadow : null,
+        ),
+        margin: EdgeInsets.only(bottom: isOpened ? 10 : 0),
+        child: Icon(
+          icon,
+          color: ColorRes.white,
         ),
       ),
     );
   }
 
   Widget toggle() {
-    return InkWell(
+    return InkSurface(
       onTap: animate,
-      child: Container(
-        height: 38,
-        width: 38,
-        decoration: BoxDecoration(
-          color: isOpened ? ColorRes.ink : ColorRes.primarySoft,
-          shape: BoxShape.circle,
-        ),
-        child: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 500),
-          transitionBuilder: (child, anim) {
-            return RotationTransition(
-              turns: child.key == const ValueKey('icon1')
-                  ? Tween<double>(begin: 1, end: 0.75).animate(anim)
-                  : Tween<double>(begin: 0.75, end: 1).animate(anim),
-              child: ScaleTransition(scale: anim, child: child),
-            );
-          },
-          child: !isOpened
-              ? const Icon(
-                  Icons.add_rounded,
-                  color: ColorRes.primary,
-                  key: ValueKey('icon1'),
-                )
-              : const Icon(
-                  Icons.close,
-                  color: ColorRes.white,
-                  key: ValueKey('icon2'),
-                ),
-        ),
+      height: 38,
+      width: 38,
+      decoration: BoxDecoration(
+        color: isOpened ? ColorRes.ink : ColorRes.primarySoft,
+        shape: BoxShape.circle,
+      ),
+      child: AnimatedSwitcher(
+        duration: const Duration(milliseconds: 500),
+        transitionBuilder: (child, anim) {
+          return RotationTransition(
+            turns: child.key == const ValueKey('icon1')
+                ? Tween<double>(begin: 1, end: 0.75).animate(anim)
+                : Tween<double>(begin: 0.75, end: 1).animate(anim),
+            child: ScaleTransition(scale: anim, child: child),
+          );
+        },
+        child: !isOpened
+            ? const Icon(
+                Icons.add_rounded,
+                color: ColorRes.primary,
+                key: ValueKey('icon1'),
+              )
+            : const Icon(
+                Icons.close,
+                color: ColorRes.white,
+                key: ValueKey('icon2'),
+              ),
       ),
     );
   }
@@ -143,9 +146,15 @@ class FancyButtonState extends State<FancyButton> with SingleTickerProviderState
       child: Column(
         mainAxisAlignment: MainAxisAlignment.end,
         children: <Widget>[
-          inbox(icon: Icons.camera_alt_rounded, onTap: widget.onCameraTap, value: 3.0),
+          inbox(
+              icon: Icons.camera_alt_rounded,
+              onTap: widget.onCameraTap,
+              value: 3.0),
           inbox(icon: Icons.image, onTap: widget.onGalleryTap, value: 2.0),
-          inbox(icon: Icons.videocam_rounded, onTap: widget.onVideoTap, value: 1.0),
+          inbox(
+              icon: Icons.videocam_rounded,
+              onTap: widget.onVideoTap,
+              value: 1.0),
           toggle(),
         ],
       ),

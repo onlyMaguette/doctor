@@ -27,7 +27,8 @@ class SplashScreen extends StatelessWidget {
             builder: (_) {
               return Container(
                 width: double.infinity,
-                decoration: const BoxDecoration(gradient: StyleRes.headerGradient),
+                decoration:
+                    const BoxDecoration(gradient: StyleRes.headerGradient),
                 child: SafeArea(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 32),
@@ -38,7 +39,8 @@ class SplashScreen extends StatelessWidget {
                           tween: Tween(begin: 0.7, end: 1),
                           duration: const Duration(milliseconds: 900),
                           curve: Curves.easeOutBack,
-                          builder: (context, v, child) => Transform.scale(scale: v, child: child),
+                          builder: (context, v, child) =>
+                              Transform.scale(scale: v, child: child),
                           child: Container(
                             height: 112,
                             width: 112,
@@ -54,8 +56,12 @@ class SplashScreen extends StatelessWidget {
                             ),
                             child: Center(
                               child: ShaderMask(
-                                shaderCallback: (r) => StyleRes.linearGradient.createShader(r),
-                                child: const Icon(Icons.medical_services_rounded, size: 58, color: Colors.white),
+                                shaderCallback: (r) =>
+                                    StyleRes.linearGradient.createShader(r),
+                                child: const Icon(
+                                    Icons.medical_services_rounded,
+                                    size: 58,
+                                    color: Colors.white),
                               ),
                             ),
                           ),
@@ -66,7 +72,10 @@ class SplashScreen extends StatelessWidget {
                           child: Text(
                             appName.toUpperCase(),
                             style: const TextStyle(
-                                fontFamily: FontRes.black, fontSize: 30, color: Colors.white, letterSpacing: 2),
+                                fontFamily: FontRes.black,
+                                fontSize: 30,
+                                color: Colors.white,
+                                letterSpacing: 2),
                           ),
                         ),
                         const SizedBox(height: 12),
@@ -87,7 +96,9 @@ class SplashScreen extends StatelessWidget {
                           height: 30,
                           width: 30,
                           child: CircularProgressIndicator(
-                              color: Colors.white, strokeWidth: 2.6, strokeCap: StrokeCap.round),
+                              color: Colors.white,
+                              strokeWidth: 2.6,
+                              strokeCap: StrokeCap.round),
                         ),
                         const Spacer(),
                       ],

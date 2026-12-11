@@ -38,9 +38,12 @@ class TopBarArea extends StatelessWidget {
               child: Row(
                 children: [
                   _HeaderButton(
-                    icon: rtl ? Icons.arrow_forward_ios_rounded : Icons.arrow_back_ios_new_rounded,
+                    icon: rtl
+                        ? Icons.arrow_forward_ios_rounded
+                        : Icons.arrow_back_ios_new_rounded,
                     onTap: () => Get.back(),
-                    tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+                    tooltip:
+                        MaterialLocalizations.of(context).backButtonTooltip,
                   ),
                   Expanded(
                     child: Padding(
@@ -51,12 +54,18 @@ class TopBarArea extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: const TextStyle(
-                            color: ColorRes.white, fontFamily: FontRes.bold, fontSize: 17.5, letterSpacing: -0.1),
+                            color: ColorRes.white,
+                            fontFamily: FontRes.bold,
+                            fontSize: 17.5,
+                            letterSpacing: -0.1),
                       ),
                     ),
                   ),
                   isMoreBtnVisible
-                      ? _HeaderButton(icon: Icons.videocam_rounded, onTap: onVideoCallTap, highlighted: true)
+                      ? _HeaderButton(
+                          icon: Icons.videocam_rounded,
+                          onTap: onVideoCallTap,
+                          highlighted: true)
                       : const SizedBox(width: 44),
                 ],
               ),
@@ -74,12 +83,17 @@ class _HeaderButton extends StatelessWidget {
   final String? tooltip;
   final bool highlighted;
 
-  const _HeaderButton({required this.icon, required this.onTap, this.tooltip, this.highlighted = false});
+  const _HeaderButton(
+      {required this.icon,
+      required this.onTap,
+      this.tooltip,
+      this.highlighted = false});
 
   @override
   Widget build(BuildContext context) {
     final child = Material(
-      color: highlighted ? ColorRes.white : ColorRes.white.withValues(alpha: 0.12),
+      color:
+          highlighted ? ColorRes.white : ColorRes.white.withValues(alpha: 0.12),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
         side: BorderSide(color: ColorRes.white.withValues(alpha: 0.16)),
@@ -90,7 +104,9 @@ class _HeaderButton extends StatelessWidget {
         child: SizedBox(
           width: 44,
           height: 44,
-          child: Icon(icon, size: highlighted ? 22 : 18, color: highlighted ? ColorRes.primary : ColorRes.white),
+          child: Icon(icon,
+              size: highlighted ? 22 : 18,
+              color: highlighted ? ColorRes.primary : ColorRes.white),
         ),
       ),
     );

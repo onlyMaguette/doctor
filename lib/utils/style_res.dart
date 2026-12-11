@@ -35,25 +35,44 @@ class StyleRes {
 
   /// Ombre douce des cartes.
   static List<BoxShadow> cardShadow = [
-    BoxShadow(color: const Color(0xff1E3A66).withValues(alpha: 0.06), blurRadius: 20, spreadRadius: -6, offset: const Offset(0, 8)),
-    BoxShadow(color: const Color(0xff1E3A66).withValues(alpha: 0.03), blurRadius: 3, offset: const Offset(0, 1)),
+    BoxShadow(
+        color: const Color(0xff1E3A66).withValues(alpha: 0.06),
+        blurRadius: 20,
+        spreadRadius: -6,
+        offset: const Offset(0, 8)),
+    BoxShadow(
+        color: const Color(0xff1E3A66).withValues(alpha: 0.03),
+        blurRadius: 3,
+        offset: const Offset(0, 1)),
   ];
 
   /// Ombre des éléments flottants (barre de navigation, boutons principaux).
   static List<BoxShadow> floatingShadow = [
-    BoxShadow(color: const Color(0xff1E3A66).withValues(alpha: 0.10), blurRadius: 24, offset: const Offset(0, 8)),
+    BoxShadow(
+        color: const Color(0xff1E3A66).withValues(alpha: 0.10),
+        blurRadius: 24,
+        offset: const Offset(0, 8)),
   ];
 
   static List<BoxShadow> primaryShadow = [
-    BoxShadow(color: ColorRes.primary.withValues(alpha: 0.28), blurRadius: 20, spreadRadius: -6, offset: const Offset(0, 10)),
+    BoxShadow(
+        color: ColorRes.primary.withValues(alpha: 0.28),
+        blurRadius: 20,
+        spreadRadius: -6,
+        offset: const Offset(0, 10)),
   ];
 
   /// Décoration standard d'une carte blanche.
-  static BoxDecoration card({double radius = radiusL, Color color = ColorRes.white, bool border = true}) =>
+  static BoxDecoration card(
+          {double radius = radiusL,
+          Color color = ColorRes.white,
+          bool border = true}) =>
       BoxDecoration(
         color: color,
         borderRadius: BorderRadius.circular(radius),
-        border: border ? Border.all(color: ColorRes.border.withValues(alpha: 0.7)) : null,
+        border: border
+            ? Border.all(color: ColorRes.border.withValues(alpha: 0.7))
+            : null,
         boxShadow: cardShadow,
       );
 }
@@ -66,8 +85,19 @@ class SectionStyle {
         border: Border.all(color: ColorRes.border),
       );
 
+  /// Même apparence que [decoration], à utiliser avec un widget [Material]
+  /// lorsque la carte contient des ListTile ou des effets d'encre (InkWell) :
+  /// un fond peint par un DecoratedBox masquerait leurs couleurs et leurs ondulations.
+  static ShapeBorder get shape => RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(StyleRes.radiusL),
+        side: const BorderSide(color: ColorRes.border),
+      );
+
   static const EdgeInsets margin = EdgeInsets.fromLTRB(20, 0, 20, 12);
 
-  static const TextStyle title =
-      TextStyle(fontSize: 15.5, fontFamily: 'bold', color: ColorRes.ink, letterSpacing: -0.1);
+  static const TextStyle title = TextStyle(
+      fontSize: 15.5,
+      fontFamily: 'bold',
+      color: ColorRes.ink,
+      letterSpacing: -0.1);
 }

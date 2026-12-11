@@ -31,7 +31,8 @@ class TopBarNameCard extends StatelessWidget {
               children: [
                 IconButton(
                   onPressed: controller.leave,
-                  icon: const Icon(Icons.arrow_back_rounded, color: ColorRes.white),
+                  icon: const Icon(Icons.arrow_back_rounded,
+                      color: ColorRes.white),
                 ),
                 Expanded(
                   child: Text(

@@ -10,7 +10,8 @@ class LocalPlaceHolder extends StatelessWidget {
   final String name;
   final double? size;
 
-  const LocalPlaceHolder({super.key, required this.image, required this.name, this.size});
+  const LocalPlaceHolder(
+      {super.key, required this.image, required this.name, this.size});
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +27,8 @@ class LocalPlaceHolder extends StatelessWidget {
           alignment: Alignment.center,
           child: Text(
             name,
-            style: const TextStyle(color: ColorRes.white, fontSize: 70, fontFamily: FontRes.black),
+            style: const TextStyle(
+                color: ColorRes.white, fontSize: 70, fontFamily: FontRes.black),
           ),
         );
       },
@@ -39,7 +41,8 @@ class RemotePlaceHolder extends StatelessWidget {
   final String name;
   final Widget? widget;
 
-  const RemotePlaceHolder({super.key, required this.image, required this.name, this.widget});
+  const RemotePlaceHolder(
+      {super.key, required this.image, required this.name, this.widget});
 
   @override
   Widget build(BuildContext context) {

@@ -28,28 +28,31 @@ class AcceptRejectScreen extends StatelessWidget {
       backgroundColor: ColorRes.background,
       body: GetBuilder(
         init: controller,
-        tag: (Get.arguments ?? controller.appointmentData)?.appointmentNumber ?? '',
+        tag: (Get.arguments ?? controller.appointmentData)?.appointmentNumber ??
+            '',
         builder: (_) {
           AppointmentData? aData = Get.arguments ?? controller.appointmentData;
           return Column(
-              children: [
-                TopBarArea(title: aData?.appointmentNumber ?? ''),
-                Expanded(
-                  child: controller.isLoading
-                      ? CustomUi.loaderWidget()
-                      : controller.appointmentData == null
-                          ? AppEmptyState(message: S.current.noData)
-                          : SingleChildScrollView(
-                              padding: EdgeInsets.only(
-                                  top: 8,
-                                  bottom: controller.appointmentData?.status == 0
-                                      ? 16
-                                      : MediaQuery.paddingOf(context).bottom + 16),
-                              child: FadeSlideIn(
-                               child: Column(
+            children: [
+              TopBarArea(title: aData?.appointmentNumber ?? ''),
+              Expanded(
+                child: controller.isLoading
+                    ? CustomUi.loaderWidget()
+                    : controller.appointmentData == null
+                        ? AppEmptyState(message: S.current.noData)
+                        : SingleChildScrollView(
+                            padding: EdgeInsets.only(
+                                top: 8,
+                                bottom: controller.appointmentData?.status == 0
+                                    ? 16
+                                    : MediaQuery.paddingOf(context).bottom +
+                                        16),
+                            child: FadeSlideIn(
+                              child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  UserCard(appointmentData: aData, onViewTap: () {}),
+                                  UserCard(
+                                      appointmentData: aData, onViewTap: () {}),
                                   const SizedBox(height: 6),
                                   AppointmentDetailCard(
                                     data: aData,
@@ -57,23 +60,30 @@ class AcceptRejectScreen extends StatelessWidget {
                                     onExpandTap: controller.onExpandTap,
                                   ),
                                   PreviousAppointment(
-                                      onTap: controller.onPreviousAppointmentTap,
+                                      onTap:
+                                          controller.onPreviousAppointmentTap,
                                       title: S.current.previousAppointments,
-                                      description: S.current.clickToSeePreviousEtc,
+                                      description:
+                                          S.current.clickToSeePreviousEtc,
                                       isDescription: true),
-                                  ProblemCard(title: S.current.problem, description: aData?.problem ?? ''),
+                                  ProblemCard(
+                                      title: S.current.problem,
+                                      description: aData?.problem ?? ''),
                                   AttachmentCard(doc: aData?.documents),
                                   _bottomButton(controller),
                                   Visibility(
                                     visible: aData?.status == 2,
                                     child: ProblemCard(
                                         title: S.current.diagnosedWith,
-                                        description: controller.appointmentData?.diagnosedWith ?? ''),
+                                        description: controller.appointmentData
+                                                ?.diagnosedWith ??
+                                            ''),
                                   ),
                                   Visibility(
                                     visible: aData?.status == 2,
                                     child: PreviousAppointment(
-                                      onTap: controller.onMedicalPrescriptionTap,
+                                      onTap:
+                                          controller.onMedicalPrescriptionTap,
                                       title: S.current.medicalPrescription,
                                       description: '',
                                     ),
@@ -81,12 +91,12 @@ class AcceptRejectScreen extends StatelessWidget {
                                   _ratingBarWidget(controller)
                                 ],
                               ),
-                              ),
                             ),
-                ),
-                if (!controller.isLoading && controller.appointmentData != null)
-                  _acceptRejectButton(controller),
-              ],
+                          ),
+              ),
+              if (!controller.isLoading && controller.appointmentData != null)
+                _acceptRejectButton(controller),
+            ],
           );
         },
       ),
@@ -122,7 +132,8 @@ class AcceptRejectScreen extends StatelessWidget {
                   begin: Alignment.topLeft,
                   end: Alignment.bottomRight,
                 ),
-                onTap: () => controller.onAcceptBtnTap(controller.appointmentData),
+                onTap: () =>
+                    controller.onAcceptBtnTap(controller.appointmentData),
               ),
             ),
           ],
@@ -183,7 +194,8 @@ class AcceptRejectScreen extends StatelessWidget {
           children: [
             Text(
               controller.appointmentData?.user?.fullname ?? S.current.unKnown,
-              style: const TextStyle(color: ColorRes.ink, fontSize: 15, fontFamily: FontRes.bold),
+              style: const TextStyle(
+                  color: ColorRes.ink, fontSize: 15, fontFamily: FontRes.bold),
             ),
             const SizedBox(
               height: 5,
@@ -191,7 +203,8 @@ class AcceptRejectScreen extends StatelessWidget {
             RatingBarIndicator(
               itemCount: 5,
               itemSize: 21,
-              rating: controller.appointmentData?.rating?.rating?.toDouble() ?? 0,
+              rating:
+                  controller.appointmentData?.rating?.rating?.toDouble() ?? 0,
               itemBuilder: (context, index) {
                 return const Icon(
                   Icons.star_rate_rounded,

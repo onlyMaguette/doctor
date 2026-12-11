@@ -1,3 +1,4 @@
+import 'package:doctor_flutter/common/ink_surface.dart';
 import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:doctor_flutter/common/doctor_profile_text_filed.dart';
 import 'package:doctor_flutter/utils/style_res.dart';
@@ -21,13 +22,17 @@ class DoctorProfileScreenThree extends StatelessWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TopBarArea(title: Get.arguments == null ? S.current.doctorRegistration : S.current.consultationType),
+          TopBarArea(
+              title: Get.arguments == null
+                  ? S.current.doctorRegistration
+                  : S.current.consultationType),
           Expanded(
             child: Stack(
               children: [
                 SingleChildScrollView(
                   physics: const ClampingScrollPhysics(),
-                  keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                  keyboardDismissBehavior:
+                      ScrollViewKeyboardDismissBehavior.onDrag,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -41,14 +46,16 @@ class DoctorProfileScreenThree extends StatelessWidget {
                               children: [
                                 Container(
                                   width: double.infinity,
-                                  margin: const EdgeInsets.fromLTRB(20, 10, 20, 0),
+                                  margin:
+                                      const EdgeInsets.fromLTRB(20, 10, 20, 0),
                                   padding: const EdgeInsets.all(14),
                                   decoration: BoxDecoration(
                                     color: ColorRes.primarySoft,
                                     borderRadius: BorderRadius.circular(16),
                                   ),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
                                         S.current.addClinicDetails,
@@ -62,7 +69,8 @@ class DoctorProfileScreenThree extends StatelessWidget {
                                         height: 5,
                                       ),
                                       Text(
-                                        S.current.whereYouWillBeConsultingPatients,
+                                        S.current
+                                            .whereYouWillBeConsultingPatients,
                                         style: const TextStyle(
                                           fontFamily: FontRes.regular,
                                           color: ColorRes.textSecondary,
@@ -80,8 +88,10 @@ class DoctorProfileScreenThree extends StatelessWidget {
                                         isExample: false,
                                         exampleTitle: "",
                                         hintTitle: S.current.enterHere,
-                                        controller: controller.clinicNameController,
-                                        focusNode: controller.clinicNameFocusNode,
+                                        controller:
+                                            controller.clinicNameController,
+                                        focusNode:
+                                            controller.clinicNameFocusNode,
                                       );
                                     }),
                                 GetBuilder(
@@ -94,8 +104,10 @@ class DoctorProfileScreenThree extends StatelessWidget {
                                       exampleTitle: "",
                                       hintTitle: S.current.enterHere,
                                       textFieldHeight: 100,
-                                      controller: controller.clinicAddressController,
-                                      focusNode: controller.clinicAddressFocusNode,
+                                      controller:
+                                          controller.clinicAddressController,
+                                      focusNode:
+                                          controller.clinicAddressFocusNode,
                                       textInputType: TextInputType.multiline,
                                     );
                                   },
@@ -133,7 +145,8 @@ class DoctorProfileScreenThree extends StatelessWidget {
           if (Get.arguments == null) const SizedBox(height: 16),
           Text(
             S.current.chooseConsultationType,
-            style: const TextStyle(fontFamily: FontRes.bold, fontSize: 17, color: ColorRes.ink),
+            style: const TextStyle(
+                fontFamily: FontRes.bold, fontSize: 17, color: ColorRes.ink),
           ),
           const SizedBox(height: 4),
           Text(
@@ -171,7 +184,10 @@ class DoctorProfileScreenThree extends StatelessWidget {
   }
 
   Widget _typeCard(
-      {required IconData icon, required String title, bool? value, required Function(bool? value) onChange}) {
+      {required IconData icon,
+      required String title,
+      bool? value,
+      required Function(bool? value) onChange}) {
     final bool selected = value ?? false;
     return Semantics(
       checked: selected,
@@ -186,7 +202,8 @@ class DoctorProfileScreenThree extends StatelessWidget {
             borderRadius: BorderRadius.circular(18),
             gradient: selected ? StyleRes.linearGradient : null,
             color: selected ? null : ColorRes.white,
-            border: Border.all(color: selected ? Colors.transparent : ColorRes.border),
+            border: Border.all(
+                color: selected ? Colors.transparent : ColorRes.border),
             boxShadow: selected ? StyleRes.primaryShadow : StyleRes.cardShadow,
           ),
           child: Column(
@@ -198,14 +215,20 @@ class DoctorProfileScreenThree extends StatelessWidget {
                     height: 38,
                     width: 38,
                     decoration: BoxDecoration(
-                      color: selected ? ColorRes.white.withValues(alpha: 0.2) : ColorRes.primarySoft,
+                      color: selected
+                          ? ColorRes.white.withValues(alpha: 0.2)
+                          : ColorRes.primarySoft,
                       borderRadius: BorderRadius.circular(12),
                     ),
-                    child: Icon(icon, size: 20, color: selected ? ColorRes.white : ColorRes.primary),
+                    child: Icon(icon,
+                        size: 20,
+                        color: selected ? ColorRes.white : ColorRes.primary),
                   ),
                   const Spacer(),
                   Icon(
-                    selected ? Icons.check_box_rounded : Icons.check_box_outline_blank_rounded,
+                    selected
+                        ? Icons.check_box_rounded
+                        : Icons.check_box_outline_blank_rounded,
                     color: selected ? ColorRes.white : ColorRes.textMuted,
                   ),
                 ],
@@ -215,8 +238,10 @@ class DoctorProfileScreenThree extends StatelessWidget {
                 title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style:
-                    TextStyle(fontFamily: FontRes.bold, fontSize: 15, color: selected ? ColorRes.white : ColorRes.ink),
+                style: TextStyle(
+                    fontFamily: FontRes.bold,
+                    fontSize: 15,
+                    color: selected ? ColorRes.white : ColorRes.ink),
               ),
             ],
           ),
@@ -247,36 +272,45 @@ class DoctorProfileScreenThree extends StatelessWidget {
               return Material(
                 color: fetched ? ColorRes.successSoft : ColorRes.aquaHaze,
                 borderRadius: BorderRadius.circular(14),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(14),
+                child: InkSurface(
                   onTap: () {
                     controller.onLocationFetchTap();
                   },
-                  child: Container(
-                    height: 56,
-                    width: double.infinity,
-                    padding: const EdgeInsets.symmetric(horizontal: 14),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(color: fetched ? ColorRes.success.withValues(alpha: 0.35) : ColorRes.border),
-                    ),
-                    child: Row(
-                      children: [
-                        Icon(fetched ? Icons.check_circle_rounded : Icons.my_location_rounded,
-                            size: 20, color: fetched ? ColorRes.success : ColorRes.primary),
-                        const SizedBox(width: 10),
-                        Expanded(
-                          child: Text(
-                            fetched ? S.current.locationFetched : S.current.clickToFetchLocation,
-                            style: TextStyle(
-                                color: fetched ? ColorRes.irishGreen : ColorRes.textSecondary,
-                                fontFamily: FontRes.semiBold,
-                                fontSize: 14),
-                          ),
+                  height: 56,
+                  width: double.infinity,
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(
+                        color: fetched
+                            ? ColorRes.success.withValues(alpha: 0.35)
+                            : ColorRes.border),
+                  ),
+                  child: Row(
+                    children: [
+                      Icon(
+                          fetched
+                              ? Icons.check_circle_rounded
+                              : Icons.my_location_rounded,
+                          size: 20,
+                          color: fetched ? ColorRes.success : ColorRes.primary),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          fetched
+                              ? S.current.locationFetched
+                              : S.current.clickToFetchLocation,
+                          style: TextStyle(
+                              color: fetched
+                                  ? ColorRes.irishGreen
+                                  : ColorRes.textSecondary,
+                              fontFamily: FontRes.semiBold,
+                              fontSize: 14),
                         ),
-                        const Icon(Icons.chevron_right_rounded, color: ColorRes.textMuted),
-                      ],
-                    ),
+                      ),
+                      const Icon(Icons.chevron_right_rounded,
+                          color: ColorRes.textMuted),
+                    ],
                   ),
                 ),
               );

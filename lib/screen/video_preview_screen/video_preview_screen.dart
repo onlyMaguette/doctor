@@ -68,7 +68,8 @@ class VideoPreviewScreen extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: ColorRes.white.withValues(alpha: 0.18),
                             shape: BoxShape.circle,
-                            border: Border.all(color: ColorRes.white.withValues(alpha: 0.4)),
+                            border: Border.all(
+                                color: ColorRes.white.withValues(alpha: 0.4)),
                           ),
                           child: Icon(
                             controller.videoPlayerController.value.isPlaying
@@ -106,8 +107,10 @@ class VideoPreviewScreen extends StatelessWidget {
                           controller.videoPlayerController,
                           allowScrubbing: true,
                           colors: VideoProgressColors(
-                              backgroundColor: ColorRes.white.withValues(alpha: 0.3),
-                              bufferedColor: ColorRes.white.withValues(alpha: 0.5),
+                              backgroundColor:
+                                  ColorRes.white.withValues(alpha: 0.3),
+                              bufferedColor:
+                                  ColorRes.white.withValues(alpha: 0.5),
                               playedColor: ColorRes.primaryLight),
                           padding: const EdgeInsets.only(bottom: 15, top: 3),
                         ),

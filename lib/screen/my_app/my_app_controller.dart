@@ -15,7 +15,8 @@ import 'package:get/get.dart';
 
 class MyAppController extends GetxController {
   FirebaseMessaging firebaseMessaging = FirebaseMessaging.instance;
-  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin = FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
+      FlutterLocalNotificationsPlugin();
   PrefService prefService = PrefService();
   String languageCode = Platform.localeName.split('_')[0];
 
@@ -30,7 +31,9 @@ class MyAppController extends GetxController {
 
   void fetchSettingData() {
     ApiService.instance.fetchGlobalSettings().then((value) {
-      dollar = value.data?.currency == null || value.data!.currency!.isEmpty ? '\$' : (value.data?.currency ?? '\$');
+      dollar = value.data?.currency == null || value.data!.currency!.isEmpty
+          ? '\$'
+          : (value.data?.currency ?? '\$');
     });
   }
 
@@ -38,11 +41,13 @@ class MyAppController extends GetxController {
     await firebaseMessaging.subscribeToTopic(ConstRes.subscribeTopic);
     if (Platform.isAndroid) {
       await flutterLocalNotificationsPlugin
-          .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+          .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin>()
           ?.requestNotificationsPermission();
     } else {
       await flutterLocalNotificationsPlugin
-          .resolvePlatformSpecificImplementation<IOSFlutterLocalNotificationsPlugin>()
+          .resolvePlatformSpecificImplementation<
+              IOSFlutterLocalNotificationsPlugin>()
           ?.requestPermissions(
             alert: true,
             sound: true,
@@ -59,37 +64,55 @@ class MyAppController extends GetxController {
 
     /// Required to display a heads up notification (For iOS)
     await FirebaseMessaging.instance
-        .setForegroundNotificationPresentationOptions(alert: true, badge: false, sound: true);
+        .setForegroundNotificationPresentationOptions(
+            alert: true, badge: false, sound: true);
 
     const AndroidInitializationSettings initializationSettingsAndroid =
         AndroidInitializationSettings('@mipmap/ic_launcher');
-    const DarwinInitializationSettings initializationSettingsIOS = DarwinInitializationSettings(
-        requestAlertPermission: true, requestSoundPermission: true, requestBadgePermission: false);
+    const DarwinInitializationSettings initializationSettingsIOS =
+        DarwinInitializationSettings(
+            requestAlertPermission: true,
+            requestSoundPermission: true,
+            requestBadgePermission: false);
 
     const InitializationSettings initializationSettings =
-        InitializationSettings(android: initializationSettingsAndroid, iOS: initializationSettingsIOS);
+        InitializationSettings(
+            android: initializationSettingsAndroid,
+            iOS: initializationSettingsIOS);
 
-    flutterLocalNotificationsPlugin.initialize(settings: initializationSettings);
+    flutterLocalNotificationsPlugin.initialize(
+        settings: initializationSettings);
 
     FirebaseMessaging.onMessage.listen(
       (RemoteMessage message) {
         if (message.data[nNotificationType] == '0') {
           if (message.data[nSenderId] != MessageChatScreenController.senderId) {
-            showNotification(channel: channel, notification: message.data, remoteNotification: message.notification);
+            showNotification(
+                channel: channel,
+                notification: message.data,
+                remoteNotification: message.notification);
           }
           return;
         }
         if (message.data[nNotificationType] == '1') {
-          if (message.data[nAppointmentId] != AppointmentChatScreenController.appointmentId) {
-            showNotification(channel: channel, notification: message.data, remoteNotification: message.notification);
+          if (message.data[nAppointmentId] !=
+              AppointmentChatScreenController.appointmentId) {
+            showNotification(
+                channel: channel,
+                notification: message.data,
+                remoteNotification: message.notification);
           }
           return;
         }
-        showNotification(channel: channel, notification: message.data, remoteNotification: message.notification);
+        showNotification(
+            channel: channel,
+            notification: message.data,
+            remoteNotification: message.notification);
       },
     );
     flutterLocalNotificationsPlugin
-        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>()
+        .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin>()
         ?.createNotificationChannel(channel);
   }
 
@@ -102,7 +125,8 @@ class MyAppController extends GetxController {
       title: notification?[nTitle] ?? remoteNotification?.title,
       body: notification?[nBody] ?? remoteNotification?.body,
       notificationDetails: NotificationDetails(
-        android: AndroidNotificationDetails(channel.id, channel.name, importance: channel.importance),
+        android: AndroidNotificationDetails(channel.id, channel.name,
+            importance: channel.importance),
         iOS: const DarwinNotificationDetails(
           presentSound: true,
           presentAlert: true,

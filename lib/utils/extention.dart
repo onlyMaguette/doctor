@@ -18,7 +18,6 @@ extension B on num {
 }
 
 extension C on String {
-
   String dateMilliFormat(String formatKey) {
     return DateFormat(formatKey, 'en')
         .format(DateTime.fromMillisecondsSinceEpoch(int.parse(this)).toLocal());

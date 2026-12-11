@@ -66,9 +66,13 @@ class DoctorProfileScreenThreeController extends GetxController {
     update();
     if (value?[0] != null) {
       CustomUi.snackBar(
-          message: S.current.locationFetchSuccessfully, iconData: Icons.location_on_sharp, positive: true);
+          message: S.current.locationFetchSuccessfully,
+          iconData: Icons.location_on_sharp,
+          positive: true);
     } else {
-      CustomUi.snackBar(message: S.current.locationNotFetch, iconData: Icons.location_on_sharp);
+      CustomUi.snackBar(
+          message: S.current.locationNotFetch,
+          iconData: Icons.location_on_sharp);
     }
   }
 
@@ -104,7 +108,8 @@ class DoctorProfileScreenThreeController extends GetxController {
         if (Get.arguments == null) {
           Get.offAll(() => const RegistrationSuccessfulScreen());
         }
-        CustomUi.snackBar(iconData: Icons.person, positive: true, message: value.message);
+        CustomUi.snackBar(
+            iconData: Icons.person, positive: true, message: value.message);
       } else {
         Get.back();
         CustomUi.snackBar(iconData: Icons.person, message: value.message);
@@ -115,8 +120,10 @@ class DoctorProfileScreenThreeController extends GetxController {
   void _prefData() async {
     await prefService.init();
     userData = prefService.getRegistrationData();
-    clinicNameController = TextEditingController(text: userData?.clinicName ?? '');
-    clinicAddressController = TextEditingController(text: userData?.clinicAddress ?? '');
+    clinicNameController =
+        TextEditingController(text: userData?.clinicName ?? '');
+    clinicAddressController =
+        TextEditingController(text: userData?.clinicAddress ?? '');
     if (userData?.onlineConsultation != null) {
       isOnline = userData?.onlineConsultation == 1 ? true : false;
     }

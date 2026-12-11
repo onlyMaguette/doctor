@@ -22,56 +22,60 @@ class EarningReportList extends StatelessWidget {
         init: controller,
         builder: (_) {
           return ListView.builder(
-              itemCount: controller.earningData?.length ?? 0,
-              padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 16),
-              itemBuilder: (context, index) {
-                EarningHistoryData? data = controller.earningData?[index];
-                return Container(
-                  margin: const EdgeInsets.fromLTRB(20, 0, 20, 10),
-                  padding: const EdgeInsets.all(14),
-                  decoration: SectionStyle.decoration,
-                  child: Row(
-                    children: [
-                      const AppIconBadge(icon: Icons.trending_up_rounded, color: ColorRes.success, size: 42),
-                      const SizedBox(width: 12),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              data?.earningNumber ?? '',
-                              style: const TextStyle(
-                                  color: ColorRes.ink,
-                                  fontSize: 13.5,
-                                  fontFamily: FontRes.bold),
-                            ),
-                            const SizedBox(
-                              height: 2,
-                            ),
-                            Text(
-                              (data?.createdAt ?? createdDate)
-                                  .dateParse(eeeDdMmmYyyyHhMmA),
-                              style: const TextStyle(
-                                  color: ColorRes.textMuted, fontSize: 12),
-                            ),
-                          ],
-                        ),
+            itemCount: controller.earningData?.length ?? 0,
+            padding: EdgeInsets.only(
+                bottom: MediaQuery.paddingOf(context).bottom + 16),
+            itemBuilder: (context, index) {
+              EarningHistoryData? data = controller.earningData?[index];
+              return Container(
+                margin: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+                padding: const EdgeInsets.all(14),
+                decoration: SectionStyle.decoration,
+                child: Row(
+                  children: [
+                    const AppIconBadge(
+                        icon: Icons.trending_up_rounded,
+                        color: ColorRes.success,
+                        size: 42),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            data?.earningNumber ?? '',
+                            style: const TextStyle(
+                                color: ColorRes.ink,
+                                fontSize: 13.5,
+                                fontFamily: FontRes.bold),
+                          ),
+                          const SizedBox(
+                            height: 2,
+                          ),
+                          Text(
+                            (data?.createdAt ?? createdDate)
+                                .dateParse(eeeDdMmmYyyyHhMmA),
+                            style: const TextStyle(
+                                color: ColorRes.textMuted, fontSize: 12),
+                          ),
+                        ],
                       ),
-                      const SizedBox(
-                        width: 10,
-                      ),
-                      Text(
-                        "$dollar${data?.amount ?? 0}",
-                        style: const TextStyle(
-                            fontFamily: FontRes.extraBold,
-                            fontSize: 16,
-                            color: ColorRes.success),
-                      )
-                    ],
-                  ),
-                );
-              },
-            );
+                    ),
+                    const SizedBox(
+                      width: 10,
+                    ),
+                    Text(
+                      "$dollar${data?.amount ?? 0}",
+                      style: const TextStyle(
+                          fontFamily: FontRes.extraBold,
+                          fontSize: 16,
+                          color: ColorRes.success),
+                    )
+                  ],
+                ),
+              );
+            },
+          );
         },
       ),
     );

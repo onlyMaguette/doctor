@@ -36,8 +36,16 @@ class AppTheme {
     SystemChrome.setSystemUIOverlayStyle(darkIcons);
   }
 
-  static TextStyle _t(String family, double size, {Color color = ColorRes.textPrimary, double? height, double? spacing}) =>
-      TextStyle(fontFamily: family, fontSize: size, color: color, height: height, letterSpacing: spacing);
+  static TextStyle _t(String family, double size,
+          {Color color = ColorRes.textPrimary,
+          double? height,
+          double? spacing}) =>
+      TextStyle(
+          fontFamily: family,
+          fontSize: size,
+          color: color,
+          height: height,
+          letterSpacing: spacing);
 
   static ThemeData get light {
     const scheme = ColorScheme(
@@ -73,8 +81,8 @@ class AppTheme {
     );
 
     final radius = BorderRadius.circular(14);
-    OutlineInputBorder border(Color c, [double w = 1]) =>
-        OutlineInputBorder(borderRadius: radius, borderSide: BorderSide(color: c, width: w));
+    OutlineInputBorder border(Color c, [double w = 1]) => OutlineInputBorder(
+        borderRadius: radius, borderSide: BorderSide(color: c, width: w));
 
     return ThemeData(
       useMaterial3: true,
@@ -94,18 +102,22 @@ class AppTheme {
         TargetPlatform.iOS: CupertinoPageTransitionsBuilder(),
       }),
       textTheme: TextTheme(
-        displaySmall: _t(FontRes.extraBold, 32, color: ColorRes.ink, height: 1.15, spacing: -0.5),
-        headlineMedium: _t(FontRes.extraBold, 26, color: ColorRes.ink, height: 1.2, spacing: -0.3),
+        displaySmall: _t(FontRes.extraBold, 32,
+            color: ColorRes.ink, height: 1.15, spacing: -0.5),
+        headlineMedium: _t(FontRes.extraBold, 26,
+            color: ColorRes.ink, height: 1.2, spacing: -0.3),
         headlineSmall: _t(FontRes.bold, 22, color: ColorRes.ink, height: 1.25),
         titleLarge: _t(FontRes.bold, 19, color: ColorRes.ink),
         titleMedium: _t(FontRes.semiBold, 16),
         titleSmall: _t(FontRes.semiBold, 14),
         bodyLarge: _t(FontRes.regular, 16, height: 1.45),
         bodyMedium: _t(FontRes.regular, 14, height: 1.45),
-        bodySmall: _t(FontRes.regular, 12, color: ColorRes.textSecondary, height: 1.4),
+        bodySmall:
+            _t(FontRes.regular, 12, color: ColorRes.textSecondary, height: 1.4),
         labelLarge: _t(FontRes.semiBold, 15, spacing: 0.1),
         labelMedium: _t(FontRes.medium, 13),
-        labelSmall: _t(FontRes.medium, 11, color: ColorRes.textSecondary, spacing: 0.2),
+        labelSmall:
+            _t(FontRes.medium, 11, color: ColorRes.textSecondary, spacing: 0.2),
       ),
       iconTheme: const IconThemeData(color: ColorRes.textPrimary, size: 24),
       appBarTheme: const AppBarTheme(
@@ -116,7 +128,8 @@ class AppTheme {
         scrolledUnderElevation: 0,
         centerTitle: true,
         systemOverlayStyle: darkIcons,
-        titleTextStyle: TextStyle(fontFamily: FontRes.bold, fontSize: 18, color: ColorRes.ink),
+        titleTextStyle: TextStyle(
+            fontFamily: FontRes.bold, fontSize: 18, color: ColorRes.ink),
       ),
       cardTheme: CardThemeData(
         color: Colors.white,
@@ -124,7 +137,8 @@ class AppTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(20), side: const BorderSide(color: ColorRes.border)),
+            borderRadius: BorderRadius.circular(20),
+            side: const BorderSide(color: ColorRes.border)),
       ),
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
@@ -133,7 +147,8 @@ class AppTheme {
           elevation: 0,
           minimumSize: const Size(64, 54),
           shape: RoundedRectangleBorder(borderRadius: radius),
-          textStyle: const TextStyle(fontFamily: FontRes.semiBold, fontSize: 16),
+          textStyle:
+              const TextStyle(fontFamily: FontRes.semiBold, fontSize: 16),
         ),
       ),
       filledButtonTheme: FilledButtonThemeData(
@@ -141,7 +156,8 @@ class AppTheme {
           backgroundColor: ColorRes.primary,
           minimumSize: const Size(64, 54),
           shape: RoundedRectangleBorder(borderRadius: radius),
-          textStyle: const TextStyle(fontFamily: FontRes.semiBold, fontSize: 16),
+          textStyle:
+              const TextStyle(fontFamily: FontRes.semiBold, fontSize: 16),
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
@@ -150,14 +166,16 @@ class AppTheme {
           minimumSize: const Size(64, 54),
           side: const BorderSide(color: ColorRes.border, width: 1.2),
           shape: RoundedRectangleBorder(borderRadius: radius),
-          textStyle: const TextStyle(fontFamily: FontRes.semiBold, fontSize: 16),
+          textStyle:
+              const TextStyle(fontFamily: FontRes.semiBold, fontSize: 16),
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
           foregroundColor: ColorRes.primary,
           shape: RoundedRectangleBorder(borderRadius: radius),
-          textStyle: const TextStyle(fontFamily: FontRes.semiBold, fontSize: 15),
+          textStyle:
+              const TextStyle(fontFamily: FontRes.semiBold, fontSize: 15),
         ),
       ),
       iconButtonTheme: IconButtonThemeData(
@@ -173,9 +191,16 @@ class AppTheme {
         filled: true,
         fillColor: ColorRes.aquaHaze,
         isDense: true,
-        contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        hintStyle: const TextStyle(fontFamily: FontRes.regular, fontSize: 15, color: ColorRes.textMuted),
-        labelStyle: const TextStyle(fontFamily: FontRes.medium, fontSize: 15, color: ColorRes.textSecondary),
+        contentPadding:
+            const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+        hintStyle: const TextStyle(
+            fontFamily: FontRes.regular,
+            fontSize: 15,
+            color: ColorRes.textMuted),
+        labelStyle: const TextStyle(
+            fontFamily: FontRes.medium,
+            fontSize: 15,
+            color: ColorRes.textSecondary),
         prefixIconColor: ColorRes.textMuted,
         suffixIconColor: ColorRes.textMuted,
         border: border(Colors.transparent),
@@ -190,16 +215,21 @@ class AppTheme {
         selectionColor: ColorRes.primary.withValues(alpha: 0.25),
         selectionHandleColor: ColorRes.primary,
       ),
-      cupertinoOverrideTheme: const CupertinoThemeData(primaryColor: ColorRes.primary),
+      cupertinoOverrideTheme:
+          const CupertinoThemeData(primaryColor: ColorRes.primary),
       dialogTheme: DialogThemeData(
         backgroundColor: Colors.white,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        titleTextStyle: const TextStyle(fontFamily: FontRes.bold, fontSize: 19, color: ColorRes.ink),
-        contentTextStyle:
-            const TextStyle(fontFamily: FontRes.regular, fontSize: 15, color: ColorRes.textSecondary, height: 1.45),
+        titleTextStyle: const TextStyle(
+            fontFamily: FontRes.bold, fontSize: 19, color: ColorRes.ink),
+        contentTextStyle: const TextStyle(
+            fontFamily: FontRes.regular,
+            fontSize: 15,
+            color: ColorRes.textSecondary,
+            height: 1.45),
       ),
       bottomSheetTheme: const BottomSheetThemeData(
         backgroundColor: Colors.white,
@@ -208,7 +238,8 @@ class AppTheme {
         elevation: 0,
         modalElevation: 0,
         showDragHandle: false,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
         clipBehavior: Clip.antiAlias,
       ),
       snackBarTheme: SnackBarThemeData(
@@ -216,7 +247,8 @@ class AppTheme {
         behavior: SnackBarBehavior.floating,
         elevation: 0,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        contentTextStyle: const TextStyle(fontFamily: FontRes.medium, fontSize: 14, color: Colors.white),
+        contentTextStyle: const TextStyle(
+            fontFamily: FontRes.medium, fontSize: 14, color: Colors.white),
       ),
       popupMenuTheme: PopupMenuThemeData(
         color: Colors.white,
@@ -224,7 +256,10 @@ class AppTheme {
         elevation: 8,
         shadowColor: const Color(0x331E3A66),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        textStyle: const TextStyle(fontFamily: FontRes.medium, fontSize: 14, color: ColorRes.textPrimary),
+        textStyle: const TextStyle(
+            fontFamily: FontRes.medium,
+            fontSize: 14,
+            color: ColorRes.textPrimary),
       ),
       menuTheme: const MenuThemeData(
         style: MenuStyle(
@@ -236,7 +271,10 @@ class AppTheme {
         backgroundColor: ColorRes.whiteSmoke,
         selectedColor: ColorRes.primarySoft,
         side: BorderSide.none,
-        labelStyle: const TextStyle(fontFamily: FontRes.medium, fontSize: 13, color: ColorRes.textPrimary),
+        labelStyle: const TextStyle(
+            fontFamily: FontRes.medium,
+            fontSize: 13,
+            color: ColorRes.textPrimary),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
       ),
       tabBarTheme: const TabBarThemeData(
@@ -245,7 +283,8 @@ class AppTheme {
         indicatorColor: ColorRes.primary,
         dividerColor: Colors.transparent,
         labelStyle: TextStyle(fontFamily: FontRes.semiBold, fontSize: 14),
-        unselectedLabelStyle: TextStyle(fontFamily: FontRes.medium, fontSize: 14),
+        unselectedLabelStyle:
+            TextStyle(fontFamily: FontRes.medium, fontSize: 14),
       ),
       progressIndicatorTheme: const ProgressIndicatorThemeData(
         color: ColorRes.primary,
@@ -254,25 +293,38 @@ class AppTheme {
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith((s) => Colors.white),
-        trackColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.selected) ? ColorRes.primary : ColorRes.lightGrey),
+        trackColor: WidgetStateProperty.resolveWith((s) =>
+            s.contains(WidgetState.selected)
+                ? ColorRes.primary
+                : ColorRes.lightGrey),
         trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
       ),
       checkboxTheme: CheckboxThemeData(
-        fillColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.selected) ? ColorRes.primary : Colors.transparent),
+        fillColor: WidgetStateProperty.resolveWith((s) =>
+            s.contains(WidgetState.selected)
+                ? ColorRes.primary
+                : Colors.transparent),
         side: const BorderSide(color: ColorRes.silver, width: 1.5),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(6)),
       ),
       radioTheme: RadioThemeData(
-        fillColor: WidgetStateProperty.resolveWith(
-            (s) => s.contains(WidgetState.selected) ? ColorRes.primary : ColorRes.silver),
+        fillColor: WidgetStateProperty.resolveWith((s) =>
+            s.contains(WidgetState.selected)
+                ? ColorRes.primary
+                : ColorRes.silver),
       ),
-      dividerTheme: const DividerThemeData(color: ColorRes.border, thickness: 1, space: 1),
+      dividerTheme: const DividerThemeData(
+          color: ColorRes.border, thickness: 1, space: 1),
       listTileTheme: const ListTileThemeData(
         iconColor: ColorRes.primary,
-        titleTextStyle: TextStyle(fontFamily: FontRes.semiBold, fontSize: 15, color: ColorRes.textPrimary),
-        subtitleTextStyle: TextStyle(fontFamily: FontRes.regular, fontSize: 13, color: ColorRes.textSecondary),
+        titleTextStyle: TextStyle(
+            fontFamily: FontRes.semiBold,
+            fontSize: 15,
+            color: ColorRes.textPrimary),
+        subtitleTextStyle: TextStyle(
+            fontFamily: FontRes.regular,
+            fontSize: 13,
+            color: ColorRes.textSecondary),
       ),
       datePickerTheme: DatePickerThemeData(
         backgroundColor: Colors.white,
@@ -288,7 +340,8 @@ class AppTheme {
         hourMinuteColor: ColorRes.whiteSmoke,
       ),
       scrollbarTheme: ScrollbarThemeData(
-        thumbColor: WidgetStatePropertyAll(ColorRes.textMuted.withValues(alpha: 0.4)),
+        thumbColor:
+            WidgetStatePropertyAll(ColorRes.textMuted.withValues(alpha: 0.4)),
         radius: const Radius.circular(8),
       ),
     );

@@ -36,7 +36,8 @@ Future<void> main() async {
   initializeTimeZones();
   PrefService prefService = PrefService();
   await prefService.init();
-  LanguagesScreenController.selectedLanguage = prefService.getString(key: kLanguageCode) ?? appLanguageCode;
+  LanguagesScreenController.selectedLanguage =
+      prefService.getString(key: kLanguageCode) ?? appLanguageCode;
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,

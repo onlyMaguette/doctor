@@ -36,16 +36,21 @@ class DropDownMenu extends StatelessWidget {
         alignment: AlignmentDirectional.centerStart,
         borderRadius: BorderRadius.circular(16),
         dropdownColor: ColorRes.white,
-        icon: const Icon(Icons.keyboard_arrow_down_rounded, color: ColorRes.textMuted, size: 26),
+        icon: const Icon(Icons.keyboard_arrow_down_rounded,
+            color: ColorRes.textMuted, size: 26),
         onChanged: onChange,
         items: items
-            .map<DropdownMenuItem<String>>((String value) => DropdownMenuItem<String>(
-                  value: value,
-                  child: Text(
-                    value,
-                    style: TextStyle(fontFamily: fontFamily, color: textColor, fontSize: 15),
-                  ),
-                ))
+            .map<DropdownMenuItem<String>>(
+                (String value) => DropdownMenuItem<String>(
+                      value: value,
+                      child: Text(
+                        value,
+                        style: TextStyle(
+                            fontFamily: fontFamily,
+                            color: textColor,
+                            fontSize: 15),
+                      ),
+                    ))
             .toList(),
         underline: const SizedBox(),
       ),

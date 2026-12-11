@@ -8,7 +8,8 @@ class VideoPreviewScreenController extends GetxController {
 
   @override
   void onInit() {
-    videoPlayerController = VideoPlayerController.networkUrl(Uri.parse('${ConstRes.itemBaseURL}$videoUrl'))
+    videoPlayerController = VideoPlayerController.networkUrl(
+        Uri.parse('${ConstRes.itemBaseURL}$videoUrl'))
       ..initialize().then((_) {
         videoPlayerController.play();
         update();

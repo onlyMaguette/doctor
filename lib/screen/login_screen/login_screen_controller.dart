@@ -53,56 +53,72 @@ class LoginScreenController extends GetxController {
       return;
     }
     if (!GetUtils.isEmail(emailController.text.trim())) {
-      CustomUi.snackBar(iconData: Icons.email, positive: false, message: S.current.pleaseEnterValidEmail);
+      CustomUi.snackBar(
+          iconData: Icons.email,
+          positive: false,
+          message: S.current.pleaseEnterValidEmail);
       return;
     }
     CustomUi.loader();
 
-    UserCredential? user = await signIn(email: emailController.text.trim(), password: passwordController.text.trim());
+    UserCredential? user = await signIn(
+        email: emailController.text.trim(),
+        password: passwordController.text.trim());
 
     if (user == null) return;
     if (user.user?.emailVerified == true) {
       ApiService.instance
-          .doctorRegistration(identity: emailController.text.trim(), deviceToken: deviceToken, name: 'UnKnown')
+          .doctorRegistration(
+              identity: emailController.text.trim(),
+              deviceToken: deviceToken,
+              name: 'UnKnown')
           .then((value) async {
         Get.back();
         if (value.status == true) {
           PrefService.id = value.data?.id ?? -1;
           await prefService.setLogin(key: kLogin, value: true);
-          await prefService.saveString(key: kPassword, value: passwordController.text);
+          await prefService.saveString(
+              key: kPassword, value: passwordController.text);
           if (value.data?.status == 0) {
             navigatePage(value.data!);
           } else {
             Get.offAll(() => const DashboardScreen());
           }
         } else {
-          CustomUi.snackBar(message: value.message.toString(), iconData: Icons.login);
+          CustomUi.snackBar(
+              message: value.message.toString(), iconData: Icons.login);
         }
       });
     } else {
       Get.back();
-      CustomUi.snackBar(message: S.current.pleaseVerifiedYourEmail, iconData: Icons.email);
+      CustomUi.snackBar(
+          message: S.current.pleaseVerifiedYourEmail, iconData: Icons.email);
     }
   }
 
   ///-------------- SIGN IN METHOD --------------///
-  Future<UserCredential?> signIn({required String email, required String password}) async {
+  Future<UserCredential?> signIn(
+      {required String email, required String password}) async {
     try {
-      UserCredential userCredential =
-          await FirebaseAuth.instance.signInWithEmailAndPassword(email: email, password: password);
+      UserCredential userCredential = await FirebaseAuth.instance
+          .signInWithEmailAndPassword(email: email, password: password);
       return userCredential;
     } on FirebaseAuthException catch (e) {
       Get.back();
       if (e.code == 'user-not-found') {
-        CustomUi.snackBar(iconData: Icons.email, message: S.current.noUserFoundForThisEmail);
+        CustomUi.snackBar(
+            iconData: Icons.email, message: S.current.noUserFoundForThisEmail);
       } else if (e.code == 'wrong-password') {
-        CustomUi.snackBar(message: S.current.wrongPasswordYouEnter, iconData: Icons.password);
+        CustomUi.snackBar(
+            message: S.current.wrongPasswordYouEnter, iconData: Icons.password);
       } else {
-        CustomUi.snackBar(message: S.current.somethingWentWrong, iconData: Icons.error);
+        CustomUi.snackBar(
+            message: S.current.somethingWentWrong, iconData: Icons.error);
       }
     } catch (e) {
       Get.back();
-      CustomUi.snackBar(message: S.current.somethingWentWrong, iconData: Icons.error);
+      CustomUi.snackBar(
+          message: S.current.somethingWentWrong, iconData: Icons.error);
     }
     return null;
   }

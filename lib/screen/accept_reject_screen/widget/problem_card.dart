@@ -7,7 +7,8 @@ class ProblemCard extends StatelessWidget {
   final String title;
   final String description;
 
-  const ProblemCard({Key? key, required this.title, required this.description}) : super(key: key);
+  const ProblemCard({Key? key, required this.title, required this.description})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -23,7 +24,11 @@ class ProblemCard extends StatelessWidget {
           const SizedBox(height: 8),
           Text(
             description,
-            style: const TextStyle(color: ColorRes.textSecondary, fontSize: 14, height: 1.5, fontFamily: FontRes.regular),
+            style: const TextStyle(
+                color: ColorRes.textSecondary,
+                fontSize: 14,
+                height: 1.5,
+                fontFamily: FontRes.regular),
           ),
         ],
       ),

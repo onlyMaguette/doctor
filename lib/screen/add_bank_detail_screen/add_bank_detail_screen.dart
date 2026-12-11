@@ -1,3 +1,4 @@
+import 'package:doctor_flutter/common/ink_surface.dart';
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -122,64 +123,65 @@ class AddBankDetailScreen extends StatelessWidget {
                           height: 120,
                           width: 120,
                           margin: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-                          child: InkWell(
+                          child: InkSurface(
                             onTap: controller.onChequePhotoTap,
-                            borderRadius: BorderRadius.circular(18),
-                            child: Container(
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(18),
-                                border: Border.all(color: ColorRes.primary.withValues(alpha: 0.35), width: 1.5),
-                              ),
-                              child: Stack(
-                                alignment: Alignment.center,
-                                children: [
-                                  ClipRRect(
-                                    borderRadius: BorderRadius.circular(17),
-                                    child: controller.chequePhoto != null
-                                        ? Image.file(
-                                            File(controller.chequePhoto!.path),
-                                            errorBuilder:
-                                                (context, error, stackTrace) {
-                                              return Container(
-                                                color: ColorRes.whiteSmoke,
-                                              );
-                                            },
-                                            height: 120,
-                                            width: 120,
-                                            fit: BoxFit.cover,
-                                          )
-                                        : controller.networkChequeImage != null
-                                            ? CachedNetworkImage(
-                                                imageUrl:
-                                                    '${ConstRes.itemBaseURL}${controller.networkChequeImage}',
-                                                height: 120,
-                                                width: 120,
-                                                fit: BoxFit.cover,
-                                                errorWidget: (context, error,
-                                                    stackTrace) {
-                                                  return Container(
-                                                      color:
-                                                          ColorRes.whiteSmoke);
-                                                },
-                                              )
-                                            : Container(
-                                                height: 120,
-                                                width: 120,
-                                                color: ColorRes.primarySoft.withValues(alpha: 0.5),
-                                              ),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(18),
+                              border: Border.all(
+                                  color:
+                                      ColorRes.primary.withValues(alpha: 0.35),
+                                  width: 1.5),
+                            ),
+                            child: Stack(
+                              alignment: Alignment.center,
+                              children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(17),
+                                  child: controller.chequePhoto != null
+                                      ? Image.file(
+                                          File(controller.chequePhoto!.path),
+                                          errorBuilder:
+                                              (context, error, stackTrace) {
+                                            return Container(
+                                              color: ColorRes.whiteSmoke,
+                                            );
+                                          },
+                                          height: 120,
+                                          width: 120,
+                                          fit: BoxFit.cover,
+                                        )
+                                      : controller.networkChequeImage != null
+                                          ? CachedNetworkImage(
+                                              imageUrl:
+                                                  '${ConstRes.itemBaseURL}${controller.networkChequeImage}',
+                                              height: 120,
+                                              width: 120,
+                                              fit: BoxFit.cover,
+                                              errorWidget:
+                                                  (context, error, stackTrace) {
+                                                return Container(
+                                                    color: ColorRes.whiteSmoke);
+                                              },
+                                            )
+                                          : Container(
+                                              height: 120,
+                                              width: 120,
+                                              color: ColorRes.primarySoft
+                                                  .withValues(alpha: 0.5),
+                                            ),
+                                ),
+                                Container(
+                                  height: 40,
+                                  width: 40,
+                                  decoration: BoxDecoration(
+                                    color: ColorRes.white,
+                                    shape: BoxShape.circle,
+                                    boxShadow: StyleRes.cardShadow,
                                   ),
-                                  Container(
-                                    height: 40,
-                                    width: 40,
-                                    decoration: BoxDecoration(
-                                      color: ColorRes.white,
-                                      shape: BoxShape.circle,
-                                      boxShadow: StyleRes.cardShadow,
-                                    ),
-                                    child: const Icon(Icons.add_a_photo_rounded, color: ColorRes.primary, size: 20),
-                                  )
-                                ],
-                              ),
+                                  child: const Icon(Icons.add_a_photo_rounded,
+                                      color: ColorRes.primary, size: 20),
+                                )
+                              ],
                             ),
                           ),
                         )

@@ -54,9 +54,12 @@ class WalletScreen extends StatelessWidget {
                   ? CustomUi.noData(icon: Icons.receipt_long_rounded, size: 120)
                   : ListView.builder(
                       itemCount: controller.walletData?.length ?? 0,
-                      padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(Get.context!).bottom + 16),
+                      padding: EdgeInsets.only(
+                          bottom:
+                              MediaQuery.paddingOf(Get.context!).bottom + 16),
                       itemBuilder: (context, index) {
-                        WalletStatementData? data = controller.walletData?[index];
+                        WalletStatementData? data =
+                            controller.walletData?[index];
                         return FadeSlideIn(
                           delayMs: index.clamp(0, 8) * 40,
                           child: AppTransactionTile(
@@ -72,7 +75,8 @@ class WalletScreen extends StatelessWidget {
                                                 ? S.current.refund
                                                 : S.current.reject)
                                 .toUpperCase(),
-                            subtitle: (data?.createdAt ?? createdDate).dateParse(eeeDdMmmYyyyHhMmA),
+                            subtitle: (data?.createdAt ?? createdDate)
+                                .dateParse(eeeDdMmmYyyyHhMmA),
                             amount: '$dollar${data?.amount ?? 0}',
                           ),
                         );

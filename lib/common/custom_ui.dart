@@ -146,12 +146,24 @@ class CustomUi {
     );
   }
 
-  static Widget noData({String? message, IconData icon = Icons.inbox_rounded, double size = 150}) {
-    return AppEmptyState(message: message ?? S.current.noData, icon: icon, illustrationSize: size);
+  static Widget noData(
+      {String? message,
+      IconData icon = Icons.inbox_rounded,
+      double size = 150}) {
+    return AppEmptyState(
+        message: message ?? S.current.noData,
+        icon: icon,
+        illustrationSize: size);
   }
 
-  static Widget noDataImage({double? size, String? message, IconData icon = Icons.event_note_rounded}) {
-    return AppEmptyState(message: message ?? S.current.noData, icon: icon, illustrationSize: size ?? 150);
+  static Widget noDataImage(
+      {double? size,
+      String? message,
+      IconData icon = Icons.event_note_rounded}) {
+    return AppEmptyState(
+        message: message ?? S.current.noData,
+        icon: icon,
+        illustrationSize: size ?? 150);
   }
 }
 

@@ -32,7 +32,9 @@ class MedicalPrescriptionScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  _simpleText(title: S.current.createPrescriptionFor, fontFamily: FontRes.semiBold),
+                  _simpleText(
+                      title: S.current.createPrescriptionFor,
+                      fontFamily: FontRes.semiBold),
                   Container(
                     margin: const EdgeInsets.fromLTRB(20, 0, 20, 6),
                     padding: const EdgeInsets.all(12),
@@ -42,16 +44,34 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                         builder: (_) {
                           return Row(
                             children: [
-                              AppAvatar(name: controller.appointmentData?.patientId == null ? controller.appointmentData?.user?.fullname : controller.appointmentData?.patient?.fullname, image: controller.appointmentData?.patientId == null ? controller.appointmentData?.user?.profileImage : controller.appointmentData?.patient?.image, size: 60, radius: 19),
+                              AppAvatar(
+                                  name: controller.appointmentData?.patientId ==
+                                          null
+                                      ? controller
+                                          .appointmentData?.user?.fullname
+                                      : controller
+                                          .appointmentData?.patient?.fullname,
+                                  image:
+                                      controller.appointmentData?.patientId ==
+                                              null
+                                          ? controller.appointmentData?.user
+                                              ?.profileImage
+                                          : controller
+                                              .appointmentData?.patient?.image,
+                                  size: 60,
+                                  radius: 19),
                               const SizedBox(width: 14),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      (controller.appointmentData?.patientId == null
-                                              ? controller.appointmentData?.user?.fullname
-                                              : controller.appointmentData?.patient?.fullname) ??
+                                      (controller.appointmentData?.patientId ==
+                                                  null
+                                              ? controller.appointmentData?.user
+                                                  ?.fullname
+                                              : controller.appointmentData
+                                                  ?.patient?.fullname) ??
                                           S.current.unKnown,
                                       style: const TextStyle(
                                         color: ColorRes.ink,
@@ -64,11 +84,14 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                                     const SizedBox(height: 6),
                                     Row(
                                       children: [
-                                        const Icon(Icons.person_outline_rounded, size: 15, color: ColorRes.textMuted),
+                                        const Icon(Icons.person_outline_rounded,
+                                            size: 15,
+                                            color: ColorRes.textMuted),
                                         const SizedBox(width: 4),
                                         Expanded(
                                           child: Text(
-                                            ageAndGenderFormat(controller.appointmentData),
+                                            ageAndGenderFormat(
+                                                controller.appointmentData),
                                             style: const TextStyle(
                                               color: ColorRes.textSecondary,
                                               fontFamily: FontRes.medium,
@@ -83,12 +106,15 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                              const AppIconBadge(icon: Icons.medication_rounded),
+                              const AppIconBadge(
+                                  icon: Icons.medication_rounded),
                             ],
                           );
                         }),
                   ),
-                  _simpleText(title: S.current.medicalPrescription, fontFamily: FontRes.semiBold),
+                  _simpleText(
+                      title: S.current.medicalPrescription,
+                      fontFamily: FontRes.semiBold),
                   GetBuilder(
                     init: controller,
                     builder: (_) {
@@ -100,13 +126,17 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                               shrinkWrap: true,
                               padding: EdgeInsets.zero,
                               itemBuilder: (context, index) {
-                                AddMedicine addMedicine = controller.medicines[index];
+                                AddMedicine addMedicine =
+                                    controller.medicines[index];
                                 return Container(
-                                  margin: const EdgeInsets.fromLTRB(20, 0, 20, 10),
-                                  padding: const EdgeInsetsDirectional.fromSTEB(14, 12, 4, 12),
+                                  margin:
+                                      const EdgeInsets.fromLTRB(20, 0, 20, 10),
+                                  padding: const EdgeInsetsDirectional.fromSTEB(
+                                      14, 12, 4, 12),
                                   decoration: SectionStyle.decoration,
                                   child: Row(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Container(
                                         height: 42,
@@ -114,23 +144,29 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                                         alignment: Alignment.center,
                                         decoration: BoxDecoration(
                                           gradient: StyleRes.linearGradient,
-                                          borderRadius: BorderRadius.circular(13),
+                                          borderRadius:
+                                              BorderRadius.circular(13),
                                         ),
                                         child: Text(
                                           '${addMedicine.quantity ?? ''}',
                                           style: const TextStyle(
-                                              fontFamily: FontRes.extraBold, color: ColorRes.white, fontSize: 17),
+                                              fontFamily: FontRes.extraBold,
+                                              color: ColorRes.white,
+                                              fontSize: 17),
                                         ),
                                       ),
                                       const SizedBox(width: 12),
                                       Expanded(
                                         child: Column(
-                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               addMedicine.title ?? '',
                                               style: const TextStyle(
-                                                  fontFamily: FontRes.bold, color: ColorRes.ink, fontSize: 15),
+                                                  fontFamily: FontRes.bold,
+                                                  color: ColorRes.ink,
+                                                  fontSize: 15),
                                             ),
                                             const SizedBox(height: 6),
                                             Wrap(
@@ -142,18 +178,27 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                                                     addMedicine.mealTime == 0
                                                         ? S.current.afterMeal
                                                         : S.current.beforeMeal),
-                                                if ((addMedicine.dosage ?? '').isNotEmpty)
-                                                  _chip(Icons.schedule_rounded, addMedicine.dosage ?? ''),
+                                                if ((addMedicine.dosage ?? '')
+                                                    .isNotEmpty)
+                                                  _chip(Icons.schedule_rounded,
+                                                      addMedicine.dosage ?? ''),
                                               ],
                                             ),
                                             Visibility(
-                                              visible: addMedicine.notes!.isEmpty ? false : true,
+                                              visible:
+                                                  addMedicine.notes!.isEmpty
+                                                      ? false
+                                                      : true,
                                               child: Padding(
-                                                padding: const EdgeInsets.only(top: 8),
+                                                padding: const EdgeInsets.only(
+                                                    top: 8),
                                                 child: Text(
                                                   '${S.current.notes} : ${addMedicine.notes ?? ''}',
                                                   style: const TextStyle(
-                                                      color: ColorRes.textSecondary, height: 1.4, fontSize: 13),
+                                                      color: ColorRes
+                                                          .textSecondary,
+                                                      height: 1.4,
+                                                      fontSize: 13),
                                                 ),
                                               ),
                                             )
@@ -162,19 +207,25 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                                       ),
                                       PopupMenuButton(
                                         initialValue: controller.initialValue,
-                                        icon: const Icon(Icons.more_vert_rounded, color: ColorRes.textMuted),
+                                        icon: const Icon(
+                                            Icons.more_vert_rounded,
+                                            color: ColorRes.textMuted),
                                         onSelected: (value) {
                                           if (value == 0) {
-                                            controller.onMedicineEdit(addMedicine, controller);
+                                            controller.onMedicineEdit(
+                                                addMedicine, controller);
                                           } else {
                                             controller.onDeleteTap(addMedicine);
                                           }
                                         },
-                                        itemBuilder: (BuildContext context) => <PopupMenuEntry>[
+                                        itemBuilder: (BuildContext context) =>
+                                            <PopupMenuEntry>[
                                           PopupMenuItem(
                                             value: 0,
                                             child: Row(children: [
-                                              const Icon(Icons.edit_rounded, size: 18, color: ColorRes.primary),
+                                              const Icon(Icons.edit_rounded,
+                                                  size: 18,
+                                                  color: ColorRes.primary),
                                               const SizedBox(width: 10),
                                               Text(S.current.edit),
                                             ]),
@@ -182,10 +233,14 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                                           PopupMenuItem(
                                             value: 1,
                                             child: Row(children: [
-                                              const Icon(Icons.delete_outline_rounded,
-                                                  size: 18, color: ColorRes.danger),
+                                              const Icon(
+                                                  Icons.delete_outline_rounded,
+                                                  size: 18,
+                                                  color: ColorRes.danger),
                                               const SizedBox(width: 10),
-                                              Text(S.current.delete, style: const TextStyle(color: ColorRes.danger)),
+                                              Text(S.current.delete,
+                                                  style: const TextStyle(
+                                                      color: ColorRes.danger)),
                                             ]),
                                           ),
                                         ],
@@ -204,7 +259,8 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                       onTap: () => controller.addMedicineTap(controller),
                     ),
                   ),
-                  _simpleText(title: S.current.notes, fontFamily: FontRes.semiBold),
+                  _simpleText(
+                      title: S.current.notes, fontFamily: FontRes.semiBold),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: SizedBox(
@@ -218,11 +274,15 @@ class MedicalPrescriptionScreen extends StatelessWidget {
                           hintText: S.current.writeHere,
                           enabledBorder: OutlineInputBorder(
                             borderRadius: BorderRadius.circular(14),
-                            borderSide: const BorderSide(color: ColorRes.border),
+                            borderSide:
+                                const BorderSide(color: ColorRes.border),
                           ),
                         ),
                         style: const TextStyle(
-                            fontSize: 15, height: 1.45, color: ColorRes.textPrimary, fontFamily: FontRes.medium),
+                            fontSize: 15,
+                            height: 1.45,
+                            color: ColorRes.textPrimary,
+                            fontFamily: FontRes.medium),
                         expands: true,
                         minLines: null,
                         maxLines: null,
@@ -234,8 +294,11 @@ class MedicalPrescriptionScreen extends StatelessWidget {
             ),
           ),
           DoctorRegButton(
-              onTap: () => controller.onContinueTap(controller.appointmentData?.prescription == null ? 0 : 1),
-              title: controller.appointmentData?.prescription == null ? S.current.continueText : S.current.edit)
+              onTap: () => controller.onContinueTap(
+                  controller.appointmentData?.prescription == null ? 0 : 1),
+              title: controller.appointmentData?.prescription == null
+                  ? S.current.continueText
+                  : S.current.edit)
         ],
       ),
     );
@@ -244,7 +307,8 @@ class MedicalPrescriptionScreen extends StatelessWidget {
   Widget _chip(IconData icon, String text) {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(color: ColorRes.primarySoft, borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(
+          color: ColorRes.primarySoft, borderRadius: BorderRadius.circular(20)),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -255,7 +319,10 @@ class MedicalPrescriptionScreen extends StatelessWidget {
               text,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 12, fontFamily: FontRes.semiBold, color: ColorRes.primaryDark),
+              style: const TextStyle(
+                  fontSize: 12,
+                  fontFamily: FontRes.semiBold,
+                  color: ColorRes.primaryDark),
             ),
           ),
         ],
@@ -271,7 +338,10 @@ class MedicalPrescriptionScreen extends StatelessWidget {
     }
   }
 
-  Widget _simpleText({required String title, required String fontFamily, Color color = ColorRes.ink}) {
+  Widget _simpleText(
+      {required String title,
+      required String fontFamily,
+      Color color = ColorRes.ink}) {
     return Padding(
       padding: const EdgeInsetsDirectional.fromSTEB(22, 18, 20, 10),
       child: Text(
@@ -310,11 +380,15 @@ class DottedAddButton extends StatelessWidget {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                const Icon(Icons.add_circle_outline_rounded, color: ColorRes.primary, size: 20),
+                const Icon(Icons.add_circle_outline_rounded,
+                    color: ColorRes.primary, size: 20),
                 const SizedBox(width: 8),
                 Text(
                   title,
-                  style: const TextStyle(color: ColorRes.primary, fontSize: 14.5, fontFamily: FontRes.bold),
+                  style: const TextStyle(
+                      color: ColorRes.primary,
+                      fontSize: 14.5,
+                      fontFamily: FontRes.bold),
                 ),
               ],
             ),

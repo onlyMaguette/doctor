@@ -9,7 +9,8 @@ class ForgotPasswordSheet extends StatelessWidget {
   final VoidCallback onPressed;
   final TextEditingController forgotController;
 
-  const ForgotPasswordSheet({super.key, required this.onPressed, required this.forgotController});
+  const ForgotPasswordSheet(
+      {super.key, required this.onPressed, required this.forgotController});
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +20,8 @@ class ForgotPasswordSheet extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            AppSheetHeader(title: S.of(context).forgotPassword, onClose: () => Get.back()),
+            AppSheetHeader(
+                title: S.of(context).forgotPassword, onClose: () => Get.back()),
             TextWithTextField(
               title: S.of(context).email,
               controller: forgotController,

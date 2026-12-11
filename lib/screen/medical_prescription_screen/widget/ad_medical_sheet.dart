@@ -25,7 +25,8 @@ class AdMedicalSheet extends StatelessWidget {
         children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: AppSheetHeader(title: S.current.addMedicine, onClose: () => Get.back()),
+            child: AppSheetHeader(
+                title: S.current.addMedicine, onClose: () => Get.back()),
           ),
           Flexible(
             child: SingleChildScrollView(
@@ -188,7 +189,9 @@ class AdMedicalSheet extends StatelessWidget {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-            child: AppPrimaryButton(onTap: () => controller.onSubmitClick(type), title: S.current.submit),
+            child: AppPrimaryButton(
+                onTap: () => controller.onSubmitClick(type),
+                title: S.current.submit),
           ),
         ],
       ),

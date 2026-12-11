@@ -20,16 +20,15 @@ class SettingsFiledTopBar extends StatelessWidget {
           Text(
             title1,
             style: const TextStyle(
-                fontFamily: FontRes.bold,
-                color: ColorRes.ink,
-                fontSize: 15.5),
+                fontFamily: FontRes.bold, color: ColorRes.ink, fontSize: 15.5),
           ),
           const SizedBox(
             height: 6,
           ),
           Text(
             title2,
-            style: const TextStyle(color: ColorRes.textSecondary, fontSize: 13.5, height: 1.45),
+            style: const TextStyle(
+                color: ColorRes.textSecondary, fontSize: 13.5, height: 1.45),
           ),
         ],
       ),

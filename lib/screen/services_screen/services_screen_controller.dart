@@ -28,7 +28,9 @@ class ServicesScreenController extends GetxController {
 
   void onAddBtnTap({int? apiType, int? id, required int screenType}) async {
     if (serviceController.text.isEmpty) {
-      CustomUi.snackBarMaterial(apiType == 1 ? S.current.pleaseAddServices : S.current.pleaseEditServices);
+      CustomUi.snackBarMaterial(apiType == 1
+          ? S.current.pleaseAddServices
+          : S.current.pleaseEditServices);
       return;
     }
 
@@ -39,19 +41,22 @@ class ServicesScreenController extends GetxController {
 
       switch (screenType) {
         case 0:
-          value =
-              await ApiService.instance.addEditService(apiType: apiType, title: serviceController.text, serviceId: id);
+          value = await ApiService.instance.addEditService(
+              apiType: apiType, title: serviceController.text, serviceId: id);
           break;
         case 1:
-          value = await ApiService.instance
-              .addEditExpertise(apiType: apiType, title: serviceController.text, expertiseId: id);
+          value = await ApiService.instance.addEditExpertise(
+              apiType: apiType, title: serviceController.text, expertiseId: id);
           break;
         case 2:
-          value = await ApiService.instance
-              .addEditExperience(apiType: apiType, title: serviceController.text, experienceId: id);
+          value = await ApiService.instance.addEditExperience(
+              apiType: apiType,
+              title: serviceController.text,
+              experienceId: id);
           break;
         case 3:
-          value = await ApiService.instance.addEditAwards(apiType: apiType, title: serviceController.text, awardId: id);
+          value = await ApiService.instance.addEditAwards(
+              apiType: apiType, title: serviceController.text, awardId: id);
           break;
         default:
           return;
@@ -75,14 +80,17 @@ class ServicesScreenController extends GetxController {
     }
   }
 
-  void onServiceSheetOpen({required int screenType, int? apiType, int? id, required bool isAdd}) {
+  void onServiceSheetOpen(
+      {required int screenType, int? apiType, int? id, required bool isAdd}) {
     if (isAdd) {
       serviceController.clear();
     }
     Get.bottomSheet(
       BottomSheetOneTextField(
-        onTap: () => onAddBtnTap(apiType: apiType, id: id, screenType: screenType),
-        title: "${isAdd ? S.current.add : S.current.edit} ${_getTitleForScreenType(screenType)}",
+        onTap: () =>
+            onAddBtnTap(apiType: apiType, id: id, screenType: screenType),
+        title:
+            "${isAdd ? S.current.add : S.current.edit} ${_getTitleForScreenType(screenType)}",
         controller: serviceController,
       ),
       isScrollControlled: true,

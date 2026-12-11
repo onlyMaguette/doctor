@@ -35,7 +35,9 @@ class MyApp extends StatelessWidget {
         return AnnotatedRegion<SystemUiOverlayStyle>(
           value: AppTheme.darkIcons,
           child: MediaQuery(
-            data: mq.copyWith(textScaler: mq.textScaler.clamp(minScaleFactor: 0.9, maxScaleFactor: 1.25)),
+            data: mq.copyWith(
+                textScaler: mq.textScaler
+                    .clamp(minScaleFactor: 0.9, maxScaleFactor: 1.25)),
             child: child!,
           ),
         );

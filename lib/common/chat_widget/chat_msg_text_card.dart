@@ -9,10 +9,15 @@ class ChatMsgTextCard extends StatelessWidget {
   final Color cardColor;
   final Color textColor;
 
-  const ChatMsgTextCard({Key? key, required this.msg, required this.cardColor, required this.textColor})
+  const ChatMsgTextCard(
+      {Key? key,
+      required this.msg,
+      required this.cardColor,
+      required this.textColor})
       : super(key: key);
 
-  bool get _mine => cardColor == ColorRes.havelockBlue || cardColor == ColorRes.primary;
+  bool get _mine =>
+      cardColor == ColorRes.havelockBlue || cardColor == ColorRes.primary;
 
   @override
   Widget build(BuildContext context) {

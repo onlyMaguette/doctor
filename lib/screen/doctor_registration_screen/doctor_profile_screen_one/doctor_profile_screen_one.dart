@@ -54,51 +54,66 @@ class DoctorProfileScreenOne extends StatelessWidget {
                                     radius: const Radius.circular(26),
                                     dashPattern: const [6, 3],
                                     strokeWidth: 1.4,
-                                    color: ColorRes.primary.withValues(alpha: 0.6),
+                                    color:
+                                        ColorRes.primary.withValues(alpha: 0.6),
                                     child: InkWell(
                                       onTap: controller.pickImage,
                                       child: GetBuilder(
                                         init: controller,
                                         builder: (context) {
                                           return ClipRRect(
-                                            borderRadius: const BorderRadius.all(
+                                            borderRadius:
+                                                const BorderRadius.all(
                                               Radius.circular(26),
                                             ),
                                             child: Stack(
                                               children: [
                                                 controller.profileImage != null
                                                     ? Image(
-                                                        image: FileImage(controller.profileImage!),
+                                                        image: FileImage(
+                                                            controller
+                                                                .profileImage!),
                                                         width: double.infinity,
                                                         height: double.infinity,
                                                         fit: BoxFit.cover,
                                                       )
-                                                    : controller.netWorkProfileImage != null
+                                                    : controller.netWorkProfileImage !=
+                                                            null
                                                         ? CachedNetworkImage(
                                                             imageUrl:
                                                                 '${ConstRes.itemBaseURL}${controller.netWorkProfileImage}',
                                                             cacheKey:
                                                                 '${ConstRes.itemBaseURL}${controller.netWorkProfileImage}',
-                                                            width: double.infinity,
-                                                            height: double.infinity,
+                                                            width:
+                                                                double.infinity,
+                                                            height:
+                                                                double.infinity,
                                                             fit: BoxFit.cover,
-                                                            errorWidget: (context, url, error) {
+                                                            errorWidget:
+                                                                (context, url,
+                                                                    error) {
                                                               return Container(
-                                                                color: ColorRes.white,
+                                                                color: ColorRes
+                                                                    .white,
                                                               );
                                                             },
                                                           )
                                                         : Container(
-                                                            color: ColorRes.white,
+                                                            color:
+                                                                ColorRes.white,
                                                           ),
                                                 Center(
                                                   child: Container(
                                                     height: 38,
                                                     width: 38,
                                                     decoration: BoxDecoration(
-                                                      color: ColorRes.ink.withValues(alpha: 0.35),
+                                                      color: ColorRes.ink
+                                                          .withValues(
+                                                              alpha: 0.35),
                                                       shape: BoxShape.circle,
-                                                      border: Border.all(color: ColorRes.white, width: 1.5),
+                                                      border: Border.all(
+                                                          color: ColorRes.white,
+                                                          width: 1.5),
                                                     ),
                                                     child: const Icon(
                                                       Icons.add_a_photo_rounded,
@@ -123,10 +138,12 @@ class DoctorProfileScreenOne extends StatelessWidget {
                                   builder: (_) {
                                     return Expanded(
                                       child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
                                           Text(
-                                            controller.userData?.name ?? S.current.unKnown,
+                                            controller.userData?.name ??
+                                                S.current.unKnown,
                                             style: const TextStyle(
                                               fontFamily: FontRes.extraBold,
                                               color: ColorRes.ink,
@@ -148,13 +165,21 @@ class DoctorProfileScreenOne extends StatelessWidget {
                                               ),
                                               Expanded(
                                                 child: Text(
-                                                  controller.designationController.text.isNotEmpty
-                                                      ? controller.designationController.text
-                                                      : controller.userData?.designation ??
-                                                          S.current.addYourDesignation,
+                                                  controller
+                                                          .designationController
+                                                          .text
+                                                          .isNotEmpty
+                                                      ? controller
+                                                          .designationController
+                                                          .text
+                                                      : controller.userData
+                                                              ?.designation ??
+                                                          S.current
+                                                              .addYourDesignation,
                                                   style: const TextStyle(
                                                     color: ColorRes.primaryDark,
-                                                    fontFamily: FontRes.semiBold,
+                                                    fontFamily:
+                                                        FontRes.semiBold,
                                                     fontSize: 14,
                                                   ),
                                                 ),
@@ -165,12 +190,18 @@ class DoctorProfileScreenOne extends StatelessWidget {
                                             height: 8,
                                           ),
                                           Text(
-                                            controller.degreeController.text.isNotEmpty
-                                                ? controller.degreeController.text
-                                                : controller.userData?.degrees ?? S.current.addYourDegreesEtc,
+                                            controller.degreeController.text
+                                                    .isNotEmpty
+                                                ? controller
+                                                    .degreeController.text
+                                                : controller
+                                                        .userData?.degrees ??
+                                                    S.current.addYourDegreesEtc,
                                             maxLines: 2,
                                             overflow: TextOverflow.ellipsis,
-                                            style: const TextStyle(fontSize: 13, color: ColorRes.textSecondary),
+                                            style: const TextStyle(
+                                                fontSize: 13,
+                                                color: ColorRes.textSecondary),
                                           ),
                                         ],
                                       ),

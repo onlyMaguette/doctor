@@ -36,12 +36,15 @@ class Brand {
 
   static String initials(String? name) {
     final cleaned = (name ?? '')
-        .replaceAll(RegExp(r'^(dr\.?|docteur|doctor)\s+', caseSensitive: false), '')
+        .replaceAll(
+            RegExp(r'^(dr\.?|docteur|doctor)\s+', caseSensitive: false), '')
         .trim();
     if (cleaned.isEmpty) return '?';
-    final parts = cleaned.split(RegExp(r'\s+')).where((e) => e.isNotEmpty).toList();
+    final parts =
+        cleaned.split(RegExp(r'\s+')).where((e) => e.isNotEmpty).toList();
     if (parts.length == 1) return parts.first.characters.first.toUpperCase();
-    return (parts.first.characters.first + parts[1].characters.first).toUpperCase();
+    return (parts.first.characters.first + parts[1].characters.first)
+        .toUpperCase();
   }
 
   /// Dégradé « nuit médicale » des surfaces immersives.
@@ -53,7 +56,10 @@ class Brand {
   );
 
   static LinearGradient tint(Color c) => LinearGradient(
-        colors: [Color.lerp(c, Colors.white, 0.18)!, Color.lerp(c, Colors.black, 0.12)!],
+        colors: [
+          Color.lerp(c, Colors.white, 0.18)!,
+          Color.lerp(c, Colors.black, 0.12)!
+        ],
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
       );
@@ -67,7 +73,12 @@ class BrandBackdrop extends StatelessWidget {
   final BorderRadius? borderRadius;
   final double patternOpacity;
 
-  const BrandBackdrop({super.key, this.child, this.pulse = true, this.borderRadius, this.patternOpacity = 1});
+  const BrandBackdrop(
+      {super.key,
+      this.child,
+      this.pulse = true,
+      this.borderRadius,
+      this.patternOpacity = 1});
 
   @override
   Widget build(BuildContext context) {
@@ -90,19 +101,23 @@ class _BackdropPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final rect = Offset.zero & size;
-    canvas.drawRect(rect, Paint()..shader = Brand.nightGradient.createShader(rect));
+    canvas.drawRect(
+        rect, Paint()..shader = Brand.nightGradient.createShader(rect));
 
     void glow(Offset c, double r, Color color) {
       canvas.drawCircle(
           c,
           r,
           Paint()
-            ..shader = RadialGradient(colors: [color, color.withValues(alpha: 0)])
-                .createShader(Rect.fromCircle(center: c, radius: r)));
+            ..shader =
+                RadialGradient(colors: [color, color.withValues(alpha: 0)])
+                    .createShader(Rect.fromCircle(center: c, radius: r)));
     }
 
-    glow(Offset(size.width * 0.95, size.height * 0.05), size.width * 0.75, const Color(0xff5FAAF4).withValues(alpha: 0.55));
-    glow(Offset(size.width * 0.02, size.height * 1.0), size.width * 0.6, const Color(0xff17B394).withValues(alpha: 0.22));
+    glow(Offset(size.width * 0.95, size.height * 0.05), size.width * 0.75,
+        const Color(0xff5FAAF4).withValues(alpha: 0.55));
+    glow(Offset(size.width * 0.02, size.height * 1.0), size.width * 0.6,
+        const Color(0xff17B394).withValues(alpha: 0.22));
 
     // Trame de croix médicales.
     final cross = Paint()
@@ -124,7 +139,8 @@ class _BackdropPainter extends CustomPainter {
       ..strokeWidth = 1.2
       ..color = Colors.white.withValues(alpha: 0.08);
     for (var i = 1; i <= 3; i++) {
-      canvas.drawCircle(Offset(size.width * 0.92, size.height * 0.08), 60.0 * i, arc);
+      canvas.drawCircle(
+          Offset(size.width * 0.92, size.height * 0.08), 60.0 * i, arc);
     }
 
     if (pulse) {
@@ -132,8 +148,16 @@ class _BackdropPainter extends CustomPainter {
       final path = Path()..moveTo(0, y);
       final w = size.width;
       final pts = [
-        [0.40, 0.0], [0.47, 0.0], [0.50, -18.0], [0.53, 22.0], [0.56, -42.0], [0.595, 30.0], [0.62, 0.0], [0.70, 0.0],
-        [0.73, -10.0], [0.76, 0.0],
+        [0.40, 0.0],
+        [0.47, 0.0],
+        [0.50, -18.0],
+        [0.53, 22.0],
+        [0.56, -42.0],
+        [0.595, 30.0],
+        [0.62, 0.0],
+        [0.70, 0.0],
+        [0.73, -10.0],
+        [0.76, 0.0],
       ];
       for (final p in pts) {
         path.lineTo(w * p[0], y + p[1]);
@@ -154,7 +178,8 @@ class _BackdropPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _BackdropPainter old) => old.pulse != pulse || old.patternOpacity != patternOpacity;
+  bool shouldRepaint(covariant _BackdropPainter old) =>
+      old.pulse != pulse || old.patternOpacity != patternOpacity;
 }
 
 /// Avatar : photo envoyée par l'utilisateur (si autorisée) ou monogramme.
@@ -165,7 +190,13 @@ class AppAvatar extends StatelessWidget {
   final double? radius;
   final bool ring;
 
-  const AppAvatar({super.key, this.name, this.image, this.size = 48, this.radius, this.ring = false});
+  const AppAvatar(
+      {super.key,
+      this.name,
+      this.image,
+      this.size = 48,
+      this.radius,
+      this.ring = false});
 
   @override
   Widget build(BuildContext context) {
@@ -183,14 +214,21 @@ class AppAvatar extends StatelessWidget {
         errorWidget: (_, __, ___) => mono,
       );
     }
-    child = ClipRRect(borderRadius: r, child: SizedBox(width: size, height: size, child: child));
+    child = ClipRRect(
+        borderRadius: r,
+        child: SizedBox(width: size, height: size, child: child));
     if (!ring) return child;
     return Container(
       padding: const EdgeInsets.all(2.5),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular((radius ?? size * 0.32) + 3),
         color: Colors.white,
-        boxShadow: [BoxShadow(color: ColorRes.midnight.withValues(alpha: 0.12), blurRadius: 12, offset: const Offset(0, 4))],
+        boxShadow: [
+          BoxShadow(
+              color: ColorRes.midnight.withValues(alpha: 0.12),
+              blurRadius: 12,
+              offset: const Offset(0, 4))
+        ],
       ),
       child: child,
     );
@@ -202,7 +240,8 @@ class _Monogram extends StatelessWidget {
   final double size;
   final BorderRadius radius;
 
-  const _Monogram({required this.name, required this.size, required this.radius});
+  const _Monogram(
+      {required this.name, required this.size, required this.radius});
 
   @override
   Widget build(BuildContext context) {
@@ -219,7 +258,9 @@ class _Monogram extends StatelessWidget {
             child: Container(
               width: size * 0.62,
               height: size * 0.62,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: Colors.white.withValues(alpha: 0.12)),
+              decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white.withValues(alpha: 0.12)),
             ),
           ),
           Center(
@@ -247,7 +288,12 @@ class AppIconTile extends StatelessWidget {
   final double size;
   final bool filled;
 
-  const AppIconTile({super.key, required this.icon, this.color = ColorRes.primary, this.size = 44, this.filled = false});
+  const AppIconTile(
+      {super.key,
+      required this.icon,
+      this.color = ColorRes.primary,
+      this.size = 44,
+      this.filled = false});
 
   @override
   Widget build(BuildContext context) {
@@ -259,7 +305,13 @@ class AppIconTile extends StatelessWidget {
         color: filled ? null : color.withValues(alpha: 0.11),
         gradient: filled ? Brand.tint(color) : null,
         boxShadow: filled
-            ? [BoxShadow(color: color.withValues(alpha: 0.30), blurRadius: 14, spreadRadius: -4, offset: const Offset(0, 6))]
+            ? [
+                BoxShadow(
+                    color: color.withValues(alpha: 0.30),
+                    blurRadius: 14,
+                    spreadRadius: -4,
+                    offset: const Offset(0, 6))
+              ]
             : null,
       ),
       child: Icon(icon, size: size * 0.5, color: filled ? Colors.white : color),
@@ -278,7 +330,11 @@ class AppEyebrow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Text(
       text.toUpperCase(),
-      style: TextStyle(fontFamily: FontRes.bold, fontSize: 11, letterSpacing: 1.3, color: color),
+      style: TextStyle(
+          fontFamily: FontRes.bold,
+          fontSize: 11,
+          letterSpacing: 1.3,
+          color: color),
     );
   }
 }
@@ -291,7 +347,12 @@ class AppSpotIllustration extends StatelessWidget {
   final double size;
   final bool onDark;
 
-  const AppSpotIllustration({super.key, required this.icon, this.color = ColorRes.primary, this.size = 150, this.onDark = false});
+  const AppSpotIllustration(
+      {super.key,
+      required this.icon,
+      this.color = ColorRes.primary,
+      this.size = 150,
+      this.onDark = false});
 
   @override
   Widget build(BuildContext context) {
@@ -306,12 +367,16 @@ class AppSpotIllustration extends StatelessWidget {
           Container(
             width: s * 0.94,
             height: s * 0.94,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: halo.withValues(alpha: onDark ? 0.06 : 0.07)),
+            decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: halo.withValues(alpha: onDark ? 0.06 : 0.07)),
           ),
           Container(
             width: s * 0.68,
             height: s * 0.68,
-            decoration: BoxDecoration(shape: BoxShape.circle, color: halo.withValues(alpha: onDark ? 0.08 : 0.10)),
+            decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: halo.withValues(alpha: onDark ? 0.08 : 0.10)),
           ),
           Transform.rotate(
             angle: 10 * math.pi / 180,
@@ -333,20 +398,29 @@ class AppSpotIllustration extends StatelessWidget {
                 borderRadius: BorderRadius.circular(s * 0.13),
                 gradient: Brand.tint(color),
                 boxShadow: [
-                  BoxShadow(color: color.withValues(alpha: 0.35), blurRadius: s * 0.12, spreadRadius: -s * 0.03, offset: Offset(0, s * 0.05)),
+                  BoxShadow(
+                      color: color.withValues(alpha: 0.35),
+                      blurRadius: s * 0.12,
+                      spreadRadius: -s * 0.03,
+                      offset: Offset(0, s * 0.05)),
                 ],
               ),
               child: Icon(icon, color: Colors.white, size: s * 0.22),
             ),
           ),
-          Positioned(left: s * 0.12, top: s * 0.2, child: _Plus(size: s * 0.1, color: onDark ? Colors.white : color)),
+          Positioned(
+              left: s * 0.12,
+              top: s * 0.2,
+              child:
+                  _Plus(size: s * 0.1, color: onDark ? Colors.white : color)),
           Positioned(
             right: s * 0.12,
             top: s * 0.3,
             child: Container(
               width: s * 0.06,
               height: s * 0.06,
-              decoration: const BoxDecoration(shape: BoxShape.circle, color: Color(0xff17B394)),
+              decoration: const BoxDecoration(
+                  shape: BoxShape.circle, color: Color(0xff17B394)),
             ),
           ),
           Positioned(
@@ -357,7 +431,10 @@ class AppSpotIllustration extends StatelessWidget {
               height: s * 0.09,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: (onDark ? Colors.white : color).withValues(alpha: 0.5), width: 2),
+                border: Border.all(
+                    color:
+                        (onDark ? Colors.white : color).withValues(alpha: 0.5),
+                    width: 2),
               ),
             ),
           ),
@@ -367,7 +444,9 @@ class AppSpotIllustration extends StatelessWidget {
             child: Container(
               width: s * 0.045,
               height: s * 0.045,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: const Color(0xffF0A23B).withValues(alpha: 0.9)),
+              decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: const Color(0xffF0A23B).withValues(alpha: 0.9)),
             ),
           ),
         ],
@@ -389,8 +468,18 @@ class _Plus extends StatelessWidget {
       width: size,
       height: size,
       child: Stack(alignment: Alignment.center, children: [
-        Container(width: size, height: t, decoration: BoxDecoration(color: color.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(t))),
-        Container(width: t, height: size, decoration: BoxDecoration(color: color.withValues(alpha: 0.6), borderRadius: BorderRadius.circular(t))),
+        Container(
+            width: size,
+            height: t,
+            decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.6),
+                borderRadius: BorderRadius.circular(t))),
+        Container(
+            width: t,
+            height: size,
+            decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.6),
+                borderRadius: BorderRadius.circular(t))),
       ]),
     );
   }
@@ -402,19 +491,25 @@ IconData specialityIcon(String? title) {
   bool has(List<String> k) => k.any(t.contains);
   if (has(['card', 'cœur', 'coeur', 'heart'])) return Icons.favorite_rounded;
   if (has(['pédi', 'pedi', 'enfant', 'child'])) return Icons.child_care_rounded;
-  if (has(['derm', 'peau', 'skin'])) return Icons.face_retouching_natural_rounded;
+  if (has(['derm', 'peau', 'skin']))
+    return Icons.face_retouching_natural_rounded;
   if (has(['psy', 'neuro', 'mental', 'brain'])) return Icons.psychology_rounded;
-  if (has(['opht', 'eye', 'œil', 'oeil', 'vision'])) return Icons.visibility_rounded;
+  if (has(['opht', 'eye', 'œil', 'oeil', 'vision']))
+    return Icons.visibility_rounded;
   if (has(['orl', 'ent', 'ear', 'oreille'])) return Icons.hearing_rounded;
   if (has(['dent', 'tooth'])) return Icons.mood_rounded;
-  if (has(['gyn', 'obst', 'women', 'femme'])) return Icons.pregnant_woman_rounded;
-  if (has(['ortho', 'bone', 'os', 'rhuma'])) return Icons.accessibility_new_rounded;
+  if (has(['gyn', 'obst', 'women', 'femme']))
+    return Icons.pregnant_woman_rounded;
+  if (has(['ortho', 'bone', 'os', 'rhuma']))
+    return Icons.accessibility_new_rounded;
   if (has(['gastro', 'stomach', 'digest'])) return Icons.restaurant_rounded;
   if (has(['pneu', 'lung', 'poumon', 'respir'])) return Icons.air_rounded;
   if (has(['onco', 'cancer'])) return Icons.healing_rounded;
-  if (has(['uro', 'kidney', 'rein', 'néph', 'neph'])) return Icons.water_drop_rounded;
+  if (has(['uro', 'kidney', 'rein', 'néph', 'neph']))
+    return Icons.water_drop_rounded;
   if (has(['radio', 'imag'])) return Icons.monitor_heart_rounded;
-  if (has(['général', 'general', 'family', 'famille'])) return Icons.medical_services_rounded;
+  if (has(['général', 'general', 'family', 'famille']))
+    return Icons.medical_services_rounded;
   return Icons.local_hospital_rounded;
 }
 
@@ -433,7 +528,8 @@ class BrandHeroArt extends StatelessWidget {
           height: d,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            border: Border.all(color: Colors.white.withValues(alpha: a), width: 1.2),
+            border: Border.all(
+                color: Colors.white.withValues(alpha: a), width: 1.2),
           ),
         );
     return SizedBox(
@@ -455,27 +551,45 @@ class BrandHeroArt extends StatelessWidget {
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
-              border: Border.all(color: Colors.white.withValues(alpha: 0.35), width: 1.5),
+              border: Border.all(
+                  color: Colors.white.withValues(alpha: 0.35), width: 1.5),
               boxShadow: [
-                BoxShadow(color: const Color(0xff4A8FE0).withValues(alpha: 0.55), blurRadius: s * 0.18, spreadRadius: -s * 0.02),
+                BoxShadow(
+                    color: const Color(0xff4A8FE0).withValues(alpha: 0.55),
+                    blurRadius: s * 0.18,
+                    spreadRadius: -s * 0.02),
               ],
             ),
-            child: Icon(Icons.medical_services_rounded, color: Colors.white, size: s * 0.17),
+            child: Icon(Icons.medical_services_rounded,
+                color: Colors.white, size: s * 0.17),
           ),
           Positioned(
             left: s * 0.02,
             top: s * 0.12,
-            child: _FloatCard(icon: Icons.event_available_rounded, color: const Color(0xff17B394), width: s * 0.42, s: s),
+            child: _FloatCard(
+                icon: Icons.event_available_rounded,
+                color: const Color(0xff17B394),
+                width: s * 0.42,
+                s: s),
           ),
           Positioned(
             right: s * 0.0,
             top: s * 0.26,
-            child: _FloatCard(icon: Icons.monitor_heart_rounded, color: const Color(0xffEF6B73), width: s * 0.38, s: s, pulse: true),
+            child: _FloatCard(
+                icon: Icons.monitor_heart_rounded,
+                color: const Color(0xffEF6B73),
+                width: s * 0.38,
+                s: s,
+                pulse: true),
           ),
           Positioned(
             left: s * 0.12,
             bottom: s * 0.08,
-            child: _FloatCard(icon: Icons.forum_rounded, color: const Color(0xff7B6CF0), width: s * 0.36, s: s),
+            child: _FloatCard(
+                icon: Icons.forum_rounded,
+                color: const Color(0xff7B6CF0),
+                width: s * 0.36,
+                s: s),
           ),
           Positioned(
             right: s * 0.12,
@@ -486,13 +600,25 @@ class BrandHeroArt extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(s * 0.055),
-                boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.18), blurRadius: 16, offset: const Offset(0, 6))],
+                boxShadow: [
+                  BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.18),
+                      blurRadius: 16,
+                      offset: const Offset(0, 6))
+                ],
               ),
-              child: Icon(Icons.medication_rounded, color: const Color(0xffF0A23B), size: s * 0.09),
+              child: Icon(Icons.medication_rounded,
+                  color: const Color(0xffF0A23B), size: s * 0.09),
             ),
           ),
-          Positioned(right: s * 0.36, top: s * 0.02, child: _Plus(size: s * 0.06, color: Colors.white)),
-          Positioned(left: s * 0.05, bottom: s * 0.38, child: _Plus(size: s * 0.045, color: Colors.white)),
+          Positioned(
+              right: s * 0.36,
+              top: s * 0.02,
+              child: _Plus(size: s * 0.06, color: Colors.white)),
+          Positioned(
+              left: s * 0.05,
+              bottom: s * 0.38,
+              child: _Plus(size: s * 0.045, color: Colors.white)),
         ],
       ),
     );
@@ -506,7 +632,12 @@ class _FloatCard extends StatelessWidget {
   final double s;
   final bool pulse;
 
-  const _FloatCard({required this.icon, required this.color, required this.width, required this.s, this.pulse = false});
+  const _FloatCard(
+      {required this.icon,
+      required this.color,
+      required this.width,
+      required this.s,
+      this.pulse = false});
 
   @override
   Widget build(BuildContext context) {
@@ -518,14 +649,21 @@ class _FloatCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(h * 0.32),
-        boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.18), blurRadius: 18, offset: const Offset(0, 8))],
+        boxShadow: [
+          BoxShadow(
+              color: Colors.black.withValues(alpha: 0.18),
+              blurRadius: 18,
+              offset: const Offset(0, 8))
+        ],
       ),
       child: Row(
         children: [
           Container(
             width: h * 0.64,
             height: h * 0.64,
-            decoration: BoxDecoration(color: color.withValues(alpha: 0.14), borderRadius: BorderRadius.circular(h * 0.2)),
+            decoration: BoxDecoration(
+                color: color.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(h * 0.2)),
             child: Icon(icon, color: color, size: h * 0.38),
           ),
           SizedBox(width: h * 0.16),
@@ -539,14 +677,20 @@ class _FloatCard extends StatelessWidget {
                       Container(
                         height: h * 0.11,
                         width: double.infinity,
-                        decoration: BoxDecoration(color: const Color(0xff0E1D33).withValues(alpha: 0.75), borderRadius: BorderRadius.circular(4)),
+                        decoration: BoxDecoration(
+                            color:
+                                const Color(0xff0E1D33).withValues(alpha: 0.75),
+                            borderRadius: BorderRadius.circular(4)),
                       ),
                       SizedBox(height: h * 0.1),
                       FractionallySizedBox(
                         widthFactor: 0.6,
                         child: Container(
                           height: h * 0.09,
-                          decoration: BoxDecoration(color: const Color(0xff8D99AD).withValues(alpha: 0.5), borderRadius: BorderRadius.circular(4)),
+                          decoration: BoxDecoration(
+                              color: const Color(0xff8D99AD)
+                                  .withValues(alpha: 0.5),
+                              borderRadius: BorderRadius.circular(4)),
                         ),
                       ),
                     ],
@@ -586,5 +730,6 @@ class _MiniPulse extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _MiniPulse oldDelegate) => oldDelegate.color != color;
+  bool shouldRepaint(covariant _MiniPulse oldDelegate) =>
+      oldDelegate.color != color;
 }

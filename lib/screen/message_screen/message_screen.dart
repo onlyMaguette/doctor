@@ -16,21 +16,21 @@ class MessageScreen extends StatelessWidget {
     return ColoredBox(
       color: ColorRes.white,
       child: Column(
-      children: [
-        TopBarTab(title: S.current.message),
-        GetBuilder(
-          init: controller,
-          builder: (context) {
-            return controller.isLoading
-                ? Expanded(child: CustomUi.loaderWidget())
-                : MessageCard(
-                    userList: controller.userList,
-                    onLongPress: controller.onLongPress,
-                  );
-          },
-        ),
-      ],
-    ),
+        children: [
+          TopBarTab(title: S.current.message),
+          GetBuilder(
+            init: controller,
+            builder: (context) {
+              return controller.isLoading
+                  ? Expanded(child: CustomUi.loaderWidget())
+                  : MessageCard(
+                      userList: controller.userList,
+                      onLongPress: controller.onLongPress,
+                    );
+            },
+          ),
+        ],
+      ),
     );
   }
 }

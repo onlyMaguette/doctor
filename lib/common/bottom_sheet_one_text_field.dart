@@ -30,7 +30,10 @@ class BottomSheetOneTextField extends StatelessWidget {
               controller: controller,
               autofocus: false,
               decoration: InputDecoration(hintText: S.current.enterHere),
-              style: const TextStyle(fontFamily: FontRes.medium, fontSize: 15, color: ColorRes.textPrimary),
+              style: const TextStyle(
+                  fontFamily: FontRes.medium,
+                  fontSize: 15,
+                  color: ColorRes.textPrimary),
             ),
             const SizedBox(height: 24),
             AppPrimaryButton(onTap: onTap, title: S.current.continueText),

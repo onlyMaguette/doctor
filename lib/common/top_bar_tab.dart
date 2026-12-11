@@ -12,7 +12,8 @@ class TopBarTab extends StatelessWidget {
   final String title;
   final Widget? trailing;
 
-  const TopBarTab({Key? key, required this.title, this.trailing}) : super(key: key);
+  const TopBarTab({Key? key, required this.title, this.trailing})
+      : super(key: key);
 
   @override
   Widget build(BuildContext context) {

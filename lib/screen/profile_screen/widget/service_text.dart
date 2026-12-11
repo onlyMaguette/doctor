@@ -30,14 +30,19 @@ class ServiceText extends StatelessWidget {
               Container(
                 height: 22,
                 width: 22,
-                decoration: const BoxDecoration(color: ColorRes.primarySoft, shape: BoxShape.circle),
-                child: const Icon(Icons.check_rounded, size: 14, color: ColorRes.primary),
+                decoration: const BoxDecoration(
+                    color: ColorRes.primarySoft, shape: BoxShape.circle),
+                child: const Icon(Icons.check_rounded,
+                    size: 14, color: ColorRes.primary),
               ),
               const SizedBox(width: 12),
               Expanded(
                 child: Text(
                   services?[index].title ?? S.current.noData,
-                  style: const TextStyle(fontSize: 14, fontFamily: FontRes.medium, color: ColorRes.textPrimary),
+                  style: const TextStyle(
+                      fontSize: 14,
+                      fontFamily: FontRes.medium,
+                      color: ColorRes.textPrimary),
                 ),
               ),
             ],
@@ -78,7 +83,8 @@ class ServiceHeading extends StatelessWidget {
               icon: const Icon(Icons.edit_rounded, size: 16),
               label: Text(
                 S.current.manage,
-                style: const TextStyle(fontFamily: FontRes.semiBold, fontSize: 13.5),
+                style: const TextStyle(
+                    fontFamily: FontRes.semiBold, fontSize: 13.5),
               ),
             ),
           ),

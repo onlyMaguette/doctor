@@ -76,130 +76,131 @@ class SettingScreen extends StatelessWidget {
                             height: 8,
                           ),
                           ListTilesGroup(children: [
-                          ListTiles(
-                            title: S.current.editProfileDetails,
-                            leading: Icons.person_rounded,
-                            onTap: () {
-                              CommonFun.doctorBanned(() {
-                                Get.to(() => const ProfileDetailScreen());
-                              });
-                            },
-                          ),
-                          ListTiles(
-                            title: S.current.appointmentHistory,
-                            leading: Icons.history_rounded,
-                            onTap: () {
-                              CommonFun.doctorBanned(() {
-                                Get.to(() => const AppointmentHistoryScreen());
-                              });
-                            },
-                          ),
-                          ListTiles(
-                            title: S.current.appointmentSlots,
-                            leading: Icons.schedule_rounded,
-                            onTap: () {
-                              CommonFun.doctorBanned(() {
-                                Get.to(() => const AppointmentSlotsScreen());
-                              });
-                            },
-                          ),
-                          ListTiles(
-                            title: S.current.manageHolidays,
-                            leading: Icons.beach_access_rounded,
-                            onTap: () {
-                              CommonFun.doctorBanned(() {
-                                Get.to(() => const ManageHolidayScreen());
-                              });
-                            },
-                          ),
+                            ListTiles(
+                              title: S.current.editProfileDetails,
+                              leading: Icons.person_rounded,
+                              onTap: () {
+                                CommonFun.doctorBanned(() {
+                                  Get.to(() => const ProfileDetailScreen());
+                                });
+                              },
+                            ),
+                            ListTiles(
+                              title: S.current.appointmentHistory,
+                              leading: Icons.history_rounded,
+                              onTap: () {
+                                CommonFun.doctorBanned(() {
+                                  Get.to(
+                                      () => const AppointmentHistoryScreen());
+                                });
+                              },
+                            ),
+                            ListTiles(
+                              title: S.current.appointmentSlots,
+                              leading: Icons.schedule_rounded,
+                              onTap: () {
+                                CommonFun.doctorBanned(() {
+                                  Get.to(() => const AppointmentSlotsScreen());
+                                });
+                              },
+                            ),
+                            ListTiles(
+                              title: S.current.manageHolidays,
+                              leading: Icons.beach_access_rounded,
+                              onTap: () {
+                                CommonFun.doctorBanned(() {
+                                  Get.to(() => const ManageHolidayScreen());
+                                });
+                              },
+                            ),
                           ]),
                           ListTilesGroup(children: [
-                          ListTiles(
-                            title: S.current.wallet,
-                            leading: Icons.account_balance_wallet_rounded,
-                            onTap: () {
-                              CommonFun.doctorBanned(() {
-                                Get.to(() => const WalletScreen());
-                              });
-                            },
-                          ),
-                          ListTiles(
-                            title: S.current.earningReport,
-                            leading: Icons.insights_rounded,
-                            onTap: () {
-                              CommonFun.doctorBanned(() {
-                                Get.to(() => const EarningReportScreen());
-                              });
-                            },
-                          ),
-                          ListTiles(
-                            title: S.current.payouts,
-                            leading: Icons.payments_rounded,
-                            onTap: () {
-                              CommonFun.doctorBanned(() {
-                                Get.to(() => const PayoutHistoryScreen());
-                              });
-                            },
-                          ),
-                          ListTiles(
-                            title: S.current.bankDetails,
-                            leading: Icons.account_balance_rounded,
-                            onTap: () {
-                              CommonFun.doctorBanned(() {
-                                Get.to(() => const AddBankDetailScreen());
-                              });
-                            },
-                          ),
+                            ListTiles(
+                              title: S.current.wallet,
+                              leading: Icons.account_balance_wallet_rounded,
+                              onTap: () {
+                                CommonFun.doctorBanned(() {
+                                  Get.to(() => const WalletScreen());
+                                });
+                              },
+                            ),
+                            ListTiles(
+                              title: S.current.earningReport,
+                              leading: Icons.insights_rounded,
+                              onTap: () {
+                                CommonFun.doctorBanned(() {
+                                  Get.to(() => const EarningReportScreen());
+                                });
+                              },
+                            ),
+                            ListTiles(
+                              title: S.current.payouts,
+                              leading: Icons.payments_rounded,
+                              onTap: () {
+                                CommonFun.doctorBanned(() {
+                                  Get.to(() => const PayoutHistoryScreen());
+                                });
+                              },
+                            ),
+                            ListTiles(
+                              title: S.current.bankDetails,
+                              leading: Icons.account_balance_rounded,
+                              onTap: () {
+                                CommonFun.doctorBanned(() {
+                                  Get.to(() => const AddBankDetailScreen());
+                                });
+                              },
+                            ),
                           ]),
                           ListTilesGroup(children: [
-                          ListTiles(
-                            title: S.current.languages,
-                            leading: Icons.translate_rounded,
-                            onTap: () {
-                              CommonFun.doctorBanned(() {
-                                Get.to(() => const LanguagesScreen());
-                              });
-                            },
-                          ),
-                          ListTiles(
-                            title: S.current.termsOfUse,
-                            leading: Icons.description_rounded,
-                            onTap: () {
-                              CommonFun.doctorBanned(() async {
-                                CommonFun.loadUrl(url: ConstRes.termsOfUser);
-                              });
-                            },
-                          ),
-                          ListTiles(
-                            title: S.current.privacyPolicy,
-                            leading: Icons.shield_rounded,
-                            onTap: () {
-                              CommonFun.loadUrl(url: ConstRes.privacyPolicy);
-                            },
-                          ),
-                          ListTiles(
-                            title: S.current.helpAndFAQs,
-                            leading: Icons.help_rounded,
-                            onTap: () {
-                              CommonFun.doctorBanned(() {
-                                Get.to(() => const HelpAndFaqScreen());
-                              });
-                            },
-                          ),
-                          ListTiles(
-                            title: S.current.logout,
-                            leading: Icons.logout_rounded,
-                            onTap: controller.onLogoutTap,
-                          ),
+                            ListTiles(
+                              title: S.current.languages,
+                              leading: Icons.translate_rounded,
+                              onTap: () {
+                                CommonFun.doctorBanned(() {
+                                  Get.to(() => const LanguagesScreen());
+                                });
+                              },
+                            ),
+                            ListTiles(
+                              title: S.current.termsOfUse,
+                              leading: Icons.description_rounded,
+                              onTap: () {
+                                CommonFun.doctorBanned(() async {
+                                  CommonFun.loadUrl(url: ConstRes.termsOfUser);
+                                });
+                              },
+                            ),
+                            ListTiles(
+                              title: S.current.privacyPolicy,
+                              leading: Icons.shield_rounded,
+                              onTap: () {
+                                CommonFun.loadUrl(url: ConstRes.privacyPolicy);
+                              },
+                            ),
+                            ListTiles(
+                              title: S.current.helpAndFAQs,
+                              leading: Icons.help_rounded,
+                              onTap: () {
+                                CommonFun.doctorBanned(() {
+                                  Get.to(() => const HelpAndFaqScreen());
+                                });
+                              },
+                            ),
+                            ListTiles(
+                              title: S.current.logout,
+                              leading: Icons.logout_rounded,
+                              onTap: controller.onLogoutTap,
+                            ),
                           ]),
                           ListTilesGroup(children: [
-                          ListTiles(
-                            title: S.current.deleteMyAccount,
-                            leading: Icons.delete_forever_rounded,
-                            onTap: controller.deleteMyAccountTap,
-                            textColor: ColorRes.bittersweet,
-                            iconColor: ColorRes.bittersweet,
-                          ),
+                            ListTiles(
+                              title: S.current.deleteMyAccount,
+                              leading: Icons.delete_forever_rounded,
+                              onTap: controller.deleteMyAccountTap,
+                              textColor: ColorRes.bittersweet,
+                              iconColor: ColorRes.bittersweet,
+                            ),
                           ]),
                         ],
                       ),

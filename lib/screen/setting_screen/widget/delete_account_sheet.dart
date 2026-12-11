@@ -32,16 +32,26 @@ class DeleteAccountSheet extends StatelessWidget {
             Container(
               width: double.infinity,
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(color: accent.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(
+                  color: accent.withValues(alpha: 0.08),
+                  borderRadius: BorderRadius.circular(16)),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Icon(destructive ? Icons.warning_amber_rounded : Icons.logout_rounded, color: accent),
+                  Icon(
+                      destructive
+                          ? Icons.warning_amber_rounded
+                          : Icons.logout_rounded,
+                      color: accent),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Text(
                       description,
-                      style: const TextStyle(fontFamily: FontRes.medium, fontSize: 14, height: 1.5, color: ColorRes.textPrimary),
+                      style: const TextStyle(
+                          fontFamily: FontRes.medium,
+                          fontSize: 14,
+                          height: 1.5,
+                          color: ColorRes.textPrimary),
                     ),
                   ),
                 ],
@@ -51,7 +61,10 @@ class DeleteAccountSheet extends StatelessWidget {
             AppPrimaryButton(
               onTap: onDeleteContinueTap,
               title: S.current.continueText,
-              gradient: destructive ? const LinearGradient(colors: [ColorRes.bittersweet, ColorRes.danger]) : null,
+              gradient: destructive
+                  ? const LinearGradient(
+                      colors: [ColorRes.bittersweet, ColorRes.danger])
+                  : null,
             ),
           ],
         ),

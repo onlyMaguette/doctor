@@ -16,7 +16,10 @@ class ExperiencePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return doctorData?.experience == null || doctorData!.experience!.isEmpty
-        ? CustomUi.noDataImage(message: S.current.nothingToShow, icon: Icons.work_history_rounded, size: 100)
+        ? CustomUi.noDataImage(
+            message: S.current.nothingToShow,
+            icon: Icons.work_history_rounded,
+            size: 100)
         : ListView.builder(
             padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
             shrinkWrap: true,
@@ -37,7 +40,8 @@ class _TimelineTile extends StatelessWidget {
   final IconData icon;
   final bool isLast;
 
-  const _TimelineTile({required this.text, required this.icon, required this.isLast});
+  const _TimelineTile(
+      {required this.text, required this.icon, required this.isLast});
 
   @override
   Widget build(BuildContext context) {
@@ -50,11 +54,17 @@ class _TimelineTile extends StatelessWidget {
               Container(
                 height: 34,
                 width: 34,
-                decoration: BoxDecoration(color: ColorRes.primarySoft, borderRadius: BorderRadius.circular(11)),
+                decoration: BoxDecoration(
+                    color: ColorRes.primarySoft,
+                    borderRadius: BorderRadius.circular(11)),
                 child: Icon(icon, size: 17, color: ColorRes.primary),
               ),
               if (!isLast)
-                Expanded(child: Container(width: 2, margin: const EdgeInsets.symmetric(vertical: 4), color: ColorRes.border)),
+                Expanded(
+                    child: Container(
+                        width: 2,
+                        margin: const EdgeInsets.symmetric(vertical: 4),
+                        color: ColorRes.border)),
             ],
           ),
           const SizedBox(width: 14),
@@ -64,7 +74,10 @@ class _TimelineTile extends StatelessWidget {
               child: Text(
                 text,
                 style: const TextStyle(
-                    color: ColorRes.textPrimary, fontSize: 14, height: 1.45, fontFamily: FontRes.medium),
+                    color: ColorRes.textPrimary,
+                    fontSize: 14,
+                    height: 1.45,
+                    fontFamily: FontRes.medium),
               ),
             ),
           ),

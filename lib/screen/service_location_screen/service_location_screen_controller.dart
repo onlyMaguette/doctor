@@ -30,15 +30,18 @@ class ServiceLocationScreenController extends GetxController {
     });
   }
 
-  void addServiceLocationApiCall({required int type, int? id, bool isBack = false}) async {
+  void addServiceLocationApiCall(
+      {required int type, int? id, bool isBack = false}) async {
     if (hospitalNameController.text.isEmpty) {
       CustomUi.snackBar(
-          message: '${S.current.please} ${type == 1 ? S.current.add : S.current.edit} ${S.current.hospitalName}',
+          message:
+              '${S.current.please} ${type == 1 ? S.current.add : S.current.edit} ${S.current.hospitalName}',
           iconData: Icons.local_hospital);
       return;
     } else if (hospitalAddressController.text.isEmpty) {
       CustomUi.snackBar(
-          message: '${S.current.please} ${type == 1 ? S.current.add : S.current.edit} ${S.current.hospitalAddress}',
+          message:
+              '${S.current.please} ${type == 1 ? S.current.add : S.current.edit} ${S.current.hospitalAddress}',
           iconData: Icons.local_hospital);
       return;
     }
@@ -65,7 +68,8 @@ class ServiceLocationScreenController extends GetxController {
     });
   }
 
-  void navigatePage({required int apiType, ServiceLocations? serviceLocations}) {
+  void navigatePage(
+      {required int apiType, ServiceLocations? serviceLocations}) {
     Get.to(() => AddServiceLocation(
           apiType: apiType,
           serviceLocations: serviceLocations,
@@ -94,9 +98,10 @@ class ServiceLocationScreenController extends GetxController {
                     data?.hospitalLat ?? '0',
                   )
                 : 1.0,
-            longitude: data?.hospitalLong != null || data?.hospitalLong != 'null'
-                ? double.parse(data?.hospitalLong ?? '0')
-                : 1.0),
+            longitude:
+                data?.hospitalLong != null || data?.hospitalLong != 'null'
+                    ? double.parse(data?.hospitalLong ?? '0')
+                    : 1.0),
       )?.then((value) {
         latitude = value?[0];
         longitude = value?[1];
