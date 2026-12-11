@@ -17,26 +17,27 @@ class ListOfCategory extends StatelessWidget {
       init: controller,
       builder: (c) {
         return Container(
-          height: 45,
-          margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 10),
+          height: 44,
+          margin: const EdgeInsets.symmetric(vertical: 14),
           child: ListView.builder(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
             scrollDirection: Axis.horizontal,
             itemCount: controller.faqData?.length ?? 0,
             itemBuilder: (context, index) {
               FaqCatData? data = controller.faqData?[index];
-              return InkWell(
+              return GestureDetector(
                 onTap: () {
                   controller.onCategoryChange(index);
                 },
                 child: Container(
-                  margin:
-                      const EdgeInsets.symmetric(horizontal: 1.5, vertical: 5),
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  margin: const EdgeInsets.symmetric(horizontal: 4),
+                  padding: const EdgeInsets.symmetric(horizontal: 18),
                   alignment: Alignment.center,
                   decoration: BoxDecoration(
-                    gradient: controller.selectedCategory == index
-                        ? StyleRes.linearGradient
-                        : StyleRes.linearGreyGradient,
+                    gradient: controller.selectedCategory == index ? StyleRes.linearGradient : null,
+                    color: controller.selectedCategory == index ? null : ColorRes.white,
+                    border: controller.selectedCategory == index ? null : Border.all(color: ColorRes.border),
+                    boxShadow: controller.selectedCategory == index ? StyleRes.primaryShadow : null,
                     borderRadius: BorderRadius.circular(30),
                   ),
                   child: Text(
@@ -46,7 +47,7 @@ class ListOfCategory extends StatelessWidget {
                       fontFamily: FontRes.semiBold,
                       color: controller.selectedCategory == index
                           ? ColorRes.white
-                          : ColorRes.starDust,
+                          : ColorRes.textSecondary,
                     ),
                   ),
                 ),

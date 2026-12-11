@@ -1,3 +1,5 @@
+import 'dart:ui';
+
 import 'package:doctor_flutter/screen/video_call_screen/video_call_screen_controller.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:doctor_flutter/utils/style_res.dart';
@@ -10,60 +12,88 @@ class BottomButtonArea extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 15),
-      color: ColorRes.darkJungleGreen.withValues(alpha: 0.2),
-      child: SafeArea(
-        top: false,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            InkWell(
-              onTap: controller.muteUnMute,
-              child: Container(
-                height: 50,
-                width: 50,
-                padding: const EdgeInsets.all(12),
-                decoration: const BoxDecoration(
-                    color: ColorRes.white, shape: BoxShape.circle),
-                child: Icon(
-                  controller.isMuted ? Icons.keyboard_voice : Icons.mic_off,
-                  color: ColorRes.davyGrey,
-                ),
+    return SafeArea(
+      top: false,
+      minimum: const EdgeInsets.only(bottom: 16),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(24, 0, 24, 4),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(40),
+          child: BackdropFilter(
+            filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+              decoration: BoxDecoration(
+                color: ColorRes.ink.withValues(alpha: 0.45),
+                borderRadius: BorderRadius.circular(40),
+                border: Border.all(color: ColorRes.white.withValues(alpha: 0.12)),
+              ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                children: [
+                  _CallButton(
+                    onTap: controller.muteUnMute,
+                    icon: controller.isMuted ? Icons.keyboard_voice_rounded : Icons.mic_off_rounded,
+                    background: ColorRes.white.withValues(alpha: 0.16),
+                    iconColor: ColorRes.white,
+                  ),
+                  _CallButton(
+                    onTap: controller.videoDisable,
+                    icon: controller.isVideo ? Icons.videocam_rounded : Icons.videocam_off_rounded,
+                    gradient: StyleRes.linearGradient,
+                    iconColor: ColorRes.white,
+                    size: 62,
+                  ),
+                  _CallButton(
+                    onTap: controller.leave,
+                    icon: Icons.call_end_rounded,
+                    background: ColorRes.danger,
+                    iconColor: ColorRes.white,
+                  ),
+                ],
               ),
             ),
-            InkWell(
-              onTap: controller.videoDisable,
-              child: Container(
-                height: 60,
-                width: 60,
-                padding: const EdgeInsets.all(15),
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: StyleRes.linearGradient,
-                  border: Border.all(color: ColorRes.white, width: 2.5),
-                ),
-                child: Icon(
-                  controller.isVideo ? Icons.videocam : Icons.videocam_off,
-                  color: ColorRes.white,
-                ),
-              ),
-            ),
-            InkWell(
-              onTap: controller.leave,
-              child: Container(
-                height: 50,
-                width: 50,
-                padding: const EdgeInsets.all(12),
-                decoration: const BoxDecoration(
-                    color: ColorRes.white, shape: BoxShape.circle),
-                child: const Icon(
-                  Icons.exit_to_app,
-                  color: ColorRes.ferrariRed,
-                ),
-              ),
-            ),
-          ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _CallButton extends StatelessWidget {
+  final VoidCallback onTap;
+  final IconData icon;
+  final Color? background;
+  final Gradient? gradient;
+  final Color iconColor;
+  final double size;
+
+  const _CallButton({
+    required this.onTap,
+    required this.icon,
+    this.background,
+    this.gradient,
+    required this.iconColor,
+    this.size = 52,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: Colors.transparent,
+      shape: const CircleBorder(),
+      child: InkWell(
+        customBorder: const CircleBorder(),
+        onTap: onTap,
+        child: Ink(
+          height: size,
+          width: size,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            color: background,
+            gradient: gradient,
+          ),
+          child: Icon(icon, color: iconColor, size: size * 0.44),
         ),
       ),
     );

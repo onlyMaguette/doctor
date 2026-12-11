@@ -23,6 +23,7 @@ class AddServiceLocation extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(ServiceLocationScreenController());
     return Scaffold(
+      backgroundColor: ColorRes.white,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -75,13 +76,13 @@ class AddServiceLocation extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
+                        padding: const EdgeInsets.symmetric(horizontal: 20),
                         child: Text(
                           S.current.location,
                           style: const TextStyle(
                               fontFamily: FontRes.semiBold,
-                              color: ColorRes.charcoalGrey,
-                              fontSize: 15),
+                              color: ColorRes.ink,
+                              fontSize: 14),
                         ),
                       ),
                       const SizedBox(
@@ -90,38 +91,44 @@ class AddServiceLocation extends StatelessWidget {
                       GetBuilder(
                         init: controller,
                         builder: (context) {
-                          return InkWell(
-                            onTap: () => controller.navigateMapScreen(
-                                serviceLocations, apiType),
-                            child: Container(
-                              height: 50,
-                              width: double.infinity,
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 10),
-                              color: (serviceLocations?.hospitalLong == null ||
-                                          serviceLocations?.hospitalLong ==
-                                              'null') &&
-                                      controller.longitude == null
-                                  ? ColorRes.whiteSmoke
-                                  : ColorRes.mediumGreen.withValues(alpha: 0.1),
-                              alignment: Alignment.centerLeft,
-                              child: Text(
-                                (serviceLocations?.hospitalLong == null ||
-                                            serviceLocations?.hospitalLong ==
-                                                'null') &&
-                                        controller.longitude == null
-                                    ? S.current.clickToFetchLocation
-                                    : S.current.locationFetched,
-                                style: TextStyle(
-                                  fontFamily: FontRes.medium,
-                                  fontSize: 15,
-                                  color: (serviceLocations?.hospitalLong ==
-                                                  null ||
-                                              serviceLocations?.hospitalLong ==
-                                                  'null') &&
-                                          controller.longitude == null
-                                      ? ColorRes.silverChalice
-                                      : ColorRes.irishGreen,
+                          final bool fetched = !((serviceLocations?.hospitalLong == null ||
+                                  serviceLocations?.hospitalLong == 'null') &&
+                              controller.longitude == null);
+                          return Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 20),
+                            child: Material(
+                              color: fetched ? ColorRes.successSoft : ColorRes.aquaHaze,
+                              borderRadius: BorderRadius.circular(14),
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(14),
+                                onTap: () => controller.navigateMapScreen(serviceLocations, apiType),
+                                child: Container(
+                                  height: 56,
+                                  width: double.infinity,
+                                  padding: const EdgeInsets.symmetric(horizontal: 14),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(14),
+                                    border: Border.all(
+                                        color: fetched ? ColorRes.success.withValues(alpha: 0.35) : ColorRes.border),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Icon(fetched ? Icons.check_circle_rounded : Icons.my_location_rounded,
+                                          size: 20, color: fetched ? ColorRes.success : ColorRes.primary),
+                                      const SizedBox(width: 10),
+                                      Expanded(
+                                        child: Text(
+                                          fetched ? S.current.locationFetched : S.current.clickToFetchLocation,
+                                          style: TextStyle(
+                                            fontFamily: FontRes.semiBold,
+                                            fontSize: 14,
+                                            color: fetched ? ColorRes.irishGreen : ColorRes.textSecondary,
+                                          ),
+                                        ),
+                                      ),
+                                      const Icon(Icons.chevron_right_rounded, color: ColorRes.textMuted),
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),

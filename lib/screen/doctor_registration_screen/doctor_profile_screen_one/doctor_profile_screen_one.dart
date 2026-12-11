@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:doctor_flutter/common/doctor_profile_text_filed.dart';
 import 'package:doctor_flutter/common/doctor_reg_button.dart';
 import 'package:doctor_flutter/common/top_bar_area.dart';
@@ -19,6 +20,7 @@ class DoctorProfileScreenOne extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(DoctorProfileScreenOneController());
     return Scaffold(
+      backgroundColor: ColorRes.white,
       body: GestureDetector(
         onTap: controller.unFocusFiled,
         child: Column(
@@ -30,136 +32,153 @@ class DoctorProfileScreenOne extends StatelessWidget {
                 child: Column(
                   children: [
                     Container(
-                      color: ColorRes.white,
-                      padding: const EdgeInsets.all(10),
+                      padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
                       child: Column(
                         children: [
-                          Row(
-                            children: [
-                              SizedBox(
-                                height: 120,
-                                width: 120,
-                                child: DottedBorder(
-                                  borderType: BorderType.RRect,
-                                  radius: const Radius.circular(30),
-                                  dashPattern: const [5, 2],
-                                  color: ColorRes.nobel,
-                                  child: InkWell(
-                                    onTap: controller.pickImage,
-                                    child: GetBuilder(
-                                      init: controller,
-                                      builder: (context) {
-                                        return ClipRRect(
-                                          borderRadius: const BorderRadius.all(
-                                            Radius.circular(30),
+                          const AppStepIndicator(step: 2),
+                          const SizedBox(height: 16),
+                          Container(
+                            padding: const EdgeInsets.all(14),
+                            decoration: BoxDecoration(
+                              color: ColorRes.primarySoft,
+                              borderRadius: BorderRadius.circular(22),
+                              border: Border.all(color: ColorRes.iceberg),
+                            ),
+                            child: Row(
+                              children: [
+                                SizedBox(
+                                  height: 104,
+                                  width: 104,
+                                  child: DottedBorder(
+                                    borderType: BorderType.RRect,
+                                    radius: const Radius.circular(26),
+                                    dashPattern: const [6, 3],
+                                    strokeWidth: 1.4,
+                                    color: ColorRes.primary.withValues(alpha: 0.6),
+                                    child: InkWell(
+                                      onTap: controller.pickImage,
+                                      child: GetBuilder(
+                                        init: controller,
+                                        builder: (context) {
+                                          return ClipRRect(
+                                            borderRadius: const BorderRadius.all(
+                                              Radius.circular(26),
+                                            ),
+                                            child: Stack(
+                                              children: [
+                                                controller.profileImage != null
+                                                    ? Image(
+                                                        image: FileImage(controller.profileImage!),
+                                                        width: double.infinity,
+                                                        height: double.infinity,
+                                                        fit: BoxFit.cover,
+                                                      )
+                                                    : controller.netWorkProfileImage != null
+                                                        ? CachedNetworkImage(
+                                                            imageUrl:
+                                                                '${ConstRes.itemBaseURL}${controller.netWorkProfileImage}',
+                                                            cacheKey:
+                                                                '${ConstRes.itemBaseURL}${controller.netWorkProfileImage}',
+                                                            width: double.infinity,
+                                                            height: double.infinity,
+                                                            fit: BoxFit.cover,
+                                                            errorWidget: (context, url, error) {
+                                                              return Container(
+                                                                color: ColorRes.white,
+                                                              );
+                                                            },
+                                                          )
+                                                        : Container(
+                                                            color: ColorRes.white,
+                                                          ),
+                                                Center(
+                                                  child: Container(
+                                                    height: 38,
+                                                    width: 38,
+                                                    decoration: BoxDecoration(
+                                                      color: ColorRes.ink.withValues(alpha: 0.35),
+                                                      shape: BoxShape.circle,
+                                                      border: Border.all(color: ColorRes.white, width: 1.5),
+                                                    ),
+                                                    child: const Icon(
+                                                      Icons.add_a_photo_rounded,
+                                                      color: ColorRes.white,
+                                                      size: 18,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ],
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 14,
+                                ),
+                                GetBuilder(
+                                  init: controller,
+                                  builder: (_) {
+                                    return Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            controller.userData?.name ?? S.current.unKnown,
+                                            style: const TextStyle(
+                                              fontFamily: FontRes.extraBold,
+                                              color: ColorRes.ink,
+                                              fontSize: 18,
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
                                           ),
-                                          child: Stack(
+                                          const SizedBox(
+                                            height: 8,
+                                          ),
+                                          Row(
                                             children: [
-                                              controller.profileImage != null
-                                                  ? Image(
-                                                      image: FileImage(controller.profileImage!),
-                                                      width: double.infinity,
-                                                      height: double.infinity,
-                                                      fit: BoxFit.cover,
-                                                    )
-                                                  : controller.netWorkProfileImage != null
-                                                      ? CachedNetworkImage(
-                                                          imageUrl:
-                                                              '${ConstRes.itemBaseURL}${controller.netWorkProfileImage}',
-                                                          cacheKey:
-                                                              '${ConstRes.itemBaseURL}${controller.netWorkProfileImage}',
-                                                          width: double.infinity,
-                                                          height: double.infinity,
-                                                          fit: BoxFit.cover,
-                                                          errorWidget: (context, url, error) {
-                                                            return Container(
-                                                              color: ColorRes.softPeach,
-                                                            );
-                                                          },
-                                                        )
-                                                      : Container(
-                                                          color: ColorRes.softPeach,
-                                                        ),
-                                              const Center(
-                                                child: Icon(
-                                                  Icons.add_circle,
-                                                  color: ColorRes.nobel,
-                                                  size: 35,
+                                              Image.asset(
+                                                AssetRes.stethoscope,
+                                                width: 20,
+                                              ),
+                                              const SizedBox(
+                                                width: 5,
+                                              ),
+                                              Expanded(
+                                                child: Text(
+                                                  controller.designationController.text.isNotEmpty
+                                                      ? controller.designationController.text
+                                                      : controller.userData?.designation ??
+                                                          S.current.addYourDesignation,
+                                                  style: const TextStyle(
+                                                    color: ColorRes.primaryDark,
+                                                    fontFamily: FontRes.semiBold,
+                                                    fontSize: 14,
+                                                  ),
                                                 ),
                                               ),
                                             ],
                                           ),
-                                        );
-                                      },
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(
-                                width: 10,
-                              ),
-                              GetBuilder(
-                                init: controller,
-                                builder: (_) {
-                                  return Expanded(
-                                    child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          controller.userData?.name ?? S.current.unKnown,
-                                          style: const TextStyle(
-                                            fontFamily: FontRes.extraBold,
-                                            fontSize: 19,
-                                            overflow: TextOverflow.ellipsis,
+                                          const SizedBox(
+                                            height: 8,
                                           ),
-                                        ),
-                                        const SizedBox(
-                                          height: 8,
-                                        ),
-                                        Row(
-                                          children: [
-                                            Image.asset(
-                                              AssetRes.stethoscope,
-                                              width: 25,
-                                            ),
-                                            const SizedBox(
-                                              width: 5,
-                                            ),
-                                            Expanded(
-                                              child: Text(
-                                                controller.designationController.text.isNotEmpty
-                                                    ? controller.designationController.text
-                                                    : controller.userData?.designation ?? S.current.addYourDesignation,
-                                                style: const TextStyle(
-                                                  color: ColorRes.havelockBlue,
-                                                  fontSize: 15,
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        ),
-                                        const SizedBox(
-                                          height: 8,
-                                        ),
-                                        Text(
-                                          controller.degreeController.text.isNotEmpty
-                                              ? controller.degreeController.text
-                                              : controller.userData?.degrees ?? S.current.addYourDegreesEtc,
-                                          style: const TextStyle(fontSize: 14.5, color: ColorRes.mediumGrey),
-                                        ),
-                                      ],
-                                    ),
-                                  );
-                                },
-                              )
-                            ],
-                          ),
-                          const SizedBox(
-                            height: 5,
-                          ),
-                          const Divider(
-                            color: ColorRes.mediumGrey,
-                            thickness: 0.3,
+                                          Text(
+                                            controller.degreeController.text.isNotEmpty
+                                                ? controller.degreeController.text
+                                                : controller.userData?.degrees ?? S.current.addYourDegreesEtc,
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: const TextStyle(fontSize: 13, color: ColorRes.textSecondary),
+                                          ),
+                                        ],
+                                      ),
+                                    );
+                                  },
+                                )
+                              ],
+                            ),
                           ),
                         ],
                       ),
@@ -238,12 +257,10 @@ class DoctorProfileScreenOne extends StatelessWidget {
                         );
                       },
                     ),
+                    const SizedBox(height: 20),
                   ],
                 ),
               ),
-            ),
-            const SizedBox(
-              height: 10,
             ),
             DoctorRegButton(
               onTap: controller.updateDoctor,

@@ -28,7 +28,7 @@ class CenterAreaChat extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
       child: Container(
-        margin: const EdgeInsets.all(10),
+        margin: const EdgeInsets.symmetric(horizontal: 16),
         child: ScrollConfiguration(
           behavior: MyBehavior(),
           child: ListView.builder(
@@ -62,30 +62,30 @@ class CenterAreaChat extends StatelessWidget {
         data.msgType == FirebaseRes.text
             ? ChatMsgTextCard(
                 msg: data.msg ?? '',
-                cardColor: ColorRes.whiteSmoke,
-                textColor: ColorRes.davyGrey)
+                cardColor: ColorRes.havelockBlue,
+                textColor: ColorRes.white)
             : data.msgType == FirebaseRes.image
                 ? ChatImageCard(
                     imageUrl: data.image,
                     time: data.id,
-                    imageCardColor: ColorRes.whiteSmoke,
+                    imageCardColor: ColorRes.havelockBlue,
                     margin: EdgeInsets.only(
                       left: Get.width / 2.3,
                     ),
                     msg: data.msg,
-                    imageTextColor: ColorRes.davyGrey,
+                    imageTextColor: ColorRes.white,
                   )
                 : data.msgType == FirebaseRes.video
                     ? ChatVideoCard(
                         imageUrl: data.image,
                         videoUrl: data.video,
                         time: data.id,
-                        imageCardColor: ColorRes.whiteSmoke,
+                        imageCardColor: ColorRes.havelockBlue,
                         margin: EdgeInsets.only(
                           left: Get.width / 2.3,
                         ),
                         msg: data.msg,
-                        imageTextColor: ColorRes.davyGrey)
+                        imageTextColor: ColorRes.white)
                     : data.msgType == FirebaseRes.videoCall
                         ? VideoCallCard(
                             data: data, onJoinMeeting: onJoinMeeting)
@@ -102,28 +102,28 @@ class CenterAreaChat extends StatelessWidget {
         data.msgType == FirebaseRes.text
             ? ChatMsgTextCard(
                 msg: data.msg ?? '',
-                cardColor: ColorRes.havelockBlue,
-                textColor: ColorRes.white)
+                cardColor: ColorRes.whiteSmoke,
+                textColor: ColorRes.textPrimary)
             : data.msgType == FirebaseRes.image
                 ? ChatImageCard(
                     imageUrl: data.image,
                     time: data.id,
                     msg: data.msg,
-                    imageCardColor: ColorRes.havelockBlue,
+                    imageCardColor: ColorRes.whiteSmoke,
                     margin: EdgeInsets.only(
                       right: Get.width / 2.3,
                     ),
-                    imageTextColor: ColorRes.white)
+                    imageTextColor: ColorRes.textPrimary)
                 : ChatVideoCard(
                     imageUrl: data.image,
                     videoUrl: data.video,
                     time: data.id,
                     msg: data.msg,
-                    imageCardColor: ColorRes.havelockBlue,
+                    imageCardColor: ColorRes.whiteSmoke,
                     margin: EdgeInsets.only(
                       right: Get.width / 2.3,
                     ),
-                    imageTextColor: ColorRes.white),
+                    imageTextColor: ColorRes.textPrimary),
         ChatDateFormat(time: data.id ?? '')
       ],
     );

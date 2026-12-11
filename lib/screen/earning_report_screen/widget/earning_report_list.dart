@@ -1,9 +1,11 @@
+import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:doctor_flutter/model/wallet/earning_history.dart';
 import 'package:doctor_flutter/screen/earning_report_screen/earning_report_screen_controller.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:doctor_flutter/utils/extention.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
 import 'package:doctor_flutter/utils/update_res.dart';
+import 'package:doctor_flutter/utils/style_res.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -18,20 +20,20 @@ class EarningReportList extends StatelessWidget {
     return Expanded(
       child: GetBuilder(
         init: controller,
-        builder: (context) {
-          return SafeArea(
-            top: false,
-            child: ListView.builder(
+        builder: (_) {
+          return ListView.builder(
               itemCount: controller.earningData?.length ?? 0,
-              padding: EdgeInsets.zero,
+              padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(context).bottom + 16),
               itemBuilder: (context, index) {
                 EarningHistoryData? data = controller.earningData?[index];
                 return Container(
-                  color: ColorRes.whiteSmoke,
-                  margin: const EdgeInsets.symmetric(vertical: 1.2),
-                  padding: const EdgeInsets.all(10),
+                  margin: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+                  padding: const EdgeInsets.all(14),
+                  decoration: SectionStyle.decoration,
                   child: Row(
                     children: [
+                      const AppIconBadge(icon: Icons.trending_up_rounded, color: ColorRes.success, size: 42),
+                      const SizedBox(width: 12),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -39,9 +41,9 @@ class EarningReportList extends StatelessWidget {
                             Text(
                               data?.earningNumber ?? '',
                               style: const TextStyle(
-                                  color: ColorRes.davyGrey,
-                                  fontSize: 14,
-                                  fontFamily: FontRes.semiBold),
+                                  color: ColorRes.ink,
+                                  fontSize: 13.5,
+                                  fontFamily: FontRes.bold),
                             ),
                             const SizedBox(
                               height: 2,
@@ -50,7 +52,7 @@ class EarningReportList extends StatelessWidget {
                               (data?.createdAt ?? createdDate)
                                   .dateParse(eeeDdMmmYyyyHhMmA),
                               style: const TextStyle(
-                                  color: ColorRes.davyGrey, fontSize: 13),
+                                  color: ColorRes.textMuted, fontSize: 12),
                             ),
                           ],
                         ),
@@ -61,16 +63,15 @@ class EarningReportList extends StatelessWidget {
                       Text(
                         "$dollar${data?.amount ?? 0}",
                         style: const TextStyle(
-                            fontFamily: FontRes.bold,
-                            fontSize: 20,
-                            color: ColorRes.davyGrey),
+                            fontFamily: FontRes.extraBold,
+                            fontSize: 16,
+                            color: ColorRes.success),
                       )
                     ],
                   ),
                 );
               },
-            ),
-          );
+            );
         },
       ),
     );

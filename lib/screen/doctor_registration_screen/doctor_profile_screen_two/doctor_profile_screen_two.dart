@@ -1,3 +1,4 @@
+import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:doctor_flutter/common/doctor_reg_button.dart';
 import 'package:doctor_flutter/common/top_bar_area.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
@@ -15,19 +16,22 @@ class DoctorProfileScreenTwo extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(DoctorProfileScreenTwoController());
     return Scaffold(
+      backgroundColor: ColorRes.white,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          TopBarArea(
-              title: Get.arguments == null
-                  ? S.current.doctorRegistration
-                  : S.current.aboutAndEducation),
+          TopBarArea(title: Get.arguments == null ? S.current.doctorRegistration : S.current.aboutAndEducation),
           Expanded(
             child: SingleChildScrollView(
               physics: const ClampingScrollPhysics(),
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
               child: Column(
                 children: [
+                  if (Get.arguments == null)
+                    const Padding(
+                      padding: EdgeInsets.fromLTRB(20, 12, 20, 0),
+                      child: AppStepIndicator(step: 3),
+                    ),
                   GetBuilder(
                       init: controller,
                       builder: (context) {
@@ -50,6 +54,7 @@ class DoctorProfileScreenTwo extends StatelessWidget {
                             onChange: controller.onEducationChange,
                             controller: controller);
                       }),
+                  const SizedBox(height: 20),
                 ],
               ),
             ),
@@ -70,92 +75,71 @@ class DoctorProfileScreenTwo extends StatelessWidget {
       required Function(String value) onChange,
       required DoctorProfileScreenTwoController controller,
       required FocusNode focusNode}) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Container(
-          margin: const EdgeInsets.symmetric(horizontal: 10),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(
-                height: 10,
-              ),
-              Text(
-                title,
-                style: const TextStyle(
-                  fontFamily: FontRes.semiBold,
-                  color: ColorRes.charcoalGrey,
-                  fontSize: 15,
-                ),
-              ),
-              const SizedBox(
-                height: 5,
-              ),
-              Text(
-                exampleTitle,
-                style: const TextStyle(
-                  fontFamily: FontRes.regular,
-                  color: ColorRes.battleshipGrey,
-                  fontSize: 13,
-                ),
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-            ],
-          ),
-        ),
-        Container(
-          height: 200,
-          color: ColorRes.whiteSmoke,
-          child: TextField(
-            controller: textController,
-            focusNode: focusNode,
-            expands: true,
-            minLines: null,
-            maxLines: null,
-            maxLength: 400,
-            decoration: InputDecoration(
-              border: InputBorder.none,
-              isDense: true,
-              contentPadding: const EdgeInsets.all(10),
-              hintText: S.current.enterHere,
-              hintStyle: const TextStyle(
-                fontFamily: FontRes.medium,
-                color: ColorRes.silverChalice,
-              ),
-              counterText: "",
-            ),
-            onChanged: onChange,
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
             style: const TextStyle(
-                fontFamily: FontRes.medium,
-                color: ColorRes.battleshipGrey,
-                fontSize: 15),
-            cursorHeight: 15,
-            cursorColor: ColorRes.charcoalGrey,
+              fontFamily: FontRes.semiBold,
+              color: ColorRes.textPrimary,
+              fontSize: 14,
+            ),
           ),
-        ),
-        const SizedBox(
-          height: 10,
-        ),
-        GetBuilder<DoctorProfileScreenTwoController>(
-            init: controller,
-            builder: (context) {
-              return Container(
-                margin: const EdgeInsets.symmetric(horizontal: 10),
-                alignment: Alignment.centerRight,
-                child: Text(
-                  "${textController.text.length}/$fourHundred",
-                  style:
-                      const TextStyle(fontSize: 17, color: ColorRes.davyGrey),
+          const SizedBox(height: 4),
+          Text(
+            exampleTitle,
+            style: const TextStyle(
+              fontFamily: FontRes.regular,
+              color: ColorRes.textMuted,
+              fontSize: 12.5,
+            ),
+          ),
+          const SizedBox(height: 10),
+          SizedBox(
+            height: 190,
+            child: TextField(
+              controller: textController,
+              focusNode: focusNode,
+              expands: true,
+              minLines: null,
+              maxLines: null,
+              maxLength: 400,
+              textAlignVertical: TextAlignVertical.top,
+              decoration: InputDecoration(
+                contentPadding: const EdgeInsets.all(14),
+                hintText: S.current.enterHere,
+                counterText: "",
+                enabledBorder: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(14),
+                  borderSide: const BorderSide(color: ColorRes.border),
                 ),
-              );
-            }),
-        const SizedBox(
-          height: 10,
-        ),
-      ],
+              ),
+              onChanged: onChange,
+              style:
+                  const TextStyle(fontFamily: FontRes.medium, color: ColorRes.textPrimary, height: 1.45, fontSize: 15),
+              cursorColor: ColorRes.primary,
+            ),
+          ),
+          const SizedBox(height: 6),
+          GetBuilder<DoctorProfileScreenTwoController>(
+              init: controller,
+              builder: (_) {
+                return Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: Text(
+                    "${textController.text.length}/$fourHundred",
+                    style: TextStyle(
+                        fontSize: 12.5,
+                        fontFamily: FontRes.semiBold,
+                        color: textController.text.length >= 400 ? ColorRes.danger : ColorRes.textMuted),
+                  ),
+                );
+              }),
+        ],
+      ),
     );
   }
 }

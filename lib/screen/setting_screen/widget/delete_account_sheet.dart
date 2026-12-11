@@ -1,4 +1,5 @@
-import 'package:doctor_flutter/common/text_button_custom.dart';
+import 'package:doctor_flutter/common/app_widgets.dart';
+import 'package:doctor_flutter/common/safe_area_res.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
@@ -19,76 +20,42 @@ class DeleteAccountSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      children: [
-        Container(
-          padding:
-              const EdgeInsets.only(left: 15, right: 15, top: 20, bottom: 10),
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(25),
-            ),
-          ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+    final bool destructive = title == S.current.deleteMyAccount;
+    final Color accent = destructive ? ColorRes.danger : ColorRes.primary;
+    return SheetSafeArea(
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppSheetHeader(title: title, onClose: () => Get.back()),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(16),
+              decoration: BoxDecoration(color: accent.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(16)),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  Icon(destructive ? Icons.warning_amber_rounded : Icons.logout_rounded, color: accent),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Text(
-                      title,
-                      style: const TextStyle(
-                          color: ColorRes.charcoalGrey,
-                          fontSize: 20,
-                          fontFamily: FontRes.extraBold),
+                      description,
+                      style: const TextStyle(fontFamily: FontRes.medium, fontSize: 14, height: 1.5, color: ColorRes.textPrimary),
                     ),
                   ),
-                  InkWell(
-                    onTap: () {
-                      Get.back();
-                    },
-                    child: Container(
-                      height: 37,
-                      width: 37,
-                      decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: ColorRes.havelockBlue.withValues(alpha: 0.1)),
-                      child: const Icon(
-                        Icons.close_rounded,
-                        color: ColorRes.charcoalGrey,
-                        size: 18,
-                      ),
-                    ),
-                  )
                 ],
               ),
-              const SizedBox(
-                height: 20,
-              ),
-              Text(
-                description,
-                style: const TextStyle(
-                    fontFamily: FontRes.light,
-                    fontSize: 16,
-                    color: ColorRes.davyGrey),
-              ),
-              const SizedBox(
-                height: 50,
-              ),
-              SafeArea(
-                top: false,
-                child: TextButtonCustom(
-                  onPressed: onDeleteContinueTap,
-                  title: S.current.continueText,
-                  titleColor: ColorRes.white,
-                  backgroundColor: ColorRes.darkSkyBlue,
-                ),
-              ),
-            ],
-          ),
-        )
-      ],
+            ),
+            const SizedBox(height: 24),
+            AppPrimaryButton(
+              onTap: onDeleteContinueTap,
+              title: S.current.continueText,
+              gradient: destructive ? const LinearGradient(colors: [ColorRes.bittersweet, ColorRes.danger]) : null,
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

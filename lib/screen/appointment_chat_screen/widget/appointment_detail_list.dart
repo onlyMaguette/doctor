@@ -17,22 +17,26 @@ class AppointmentDetailList extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Theme(
-      data: ThemeData(dividerColor: Colors.transparent),
+      data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
       child: ListTileTheme(
         dense: true,
         contentPadding: const EdgeInsets.all(0),
         child: ExpansionTile(
+          leading: const Icon(Icons.event_note_rounded, color: ColorRes.primary, size: 20),
           title: Text(
             S.current.appointmentDetails,
             style: const TextStyle(
-                color: ColorRes.charcoalGrey,
+                color: ColorRes.ink,
                 fontSize: 14,
-                fontFamily: FontRes.medium),
+                fontFamily: FontRes.semiBold),
           ),
-          collapsedBackgroundColor: ColorRes.whiteSmoke,
-          iconColor: ColorRes.davyGrey,
-          backgroundColor: ColorRes.white,
-          tilePadding: const EdgeInsets.symmetric(horizontal: 15, vertical: 0),
+          collapsedBackgroundColor: ColorRes.snowDrift,
+          iconColor: ColorRes.primary,
+          collapsedIconColor: ColorRes.textMuted,
+          backgroundColor: ColorRes.snowDrift,
+          shape: const Border(bottom: BorderSide(color: ColorRes.border)),
+          collapsedShape: const Border(bottom: BorderSide(color: ColorRes.border)),
+          tilePadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 0),
           children: [
             AnimatedExpansion(
               expand: true,
@@ -43,11 +47,12 @@ class AppointmentDetailList extends StatelessWidget {
                     appointmentData: appointmentData,
                   ),
                   Container(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    margin: const EdgeInsets.symmetric(horizontal: 10),
+                    padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 8),
+                    margin: const EdgeInsets.fromLTRB(20, 6, 20, 14),
                     decoration: BoxDecoration(
-                        color: ColorRes.whiteSmoke,
-                        borderRadius: BorderRadius.circular(10)),
+                        color: ColorRes.white,
+                        border: Border.all(color: ColorRes.border),
+                        borderRadius: BorderRadius.circular(18)),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [

@@ -18,67 +18,50 @@ class NoDataCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(10),
-      height: 200,
+      width: double.infinity,
+      margin: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+      padding: const EdgeInsets.all(16),
+      decoration: BoxDecoration(
+        color: ColorRes.snowDrift,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: ColorRes.border),
+      ),
       child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          RichText(
-            text: TextSpan(
-                text: S.current.thereIsNothingToShow,
-                style: const TextStyle(
-                    color: ColorRes.davyGrey,
-                    fontSize: 15,
-                    fontFamily: FontRes.regular),
-                children: [
-                  TextSpan(
-                    text: S.current.pleaseAddSome,
-                    style: const TextStyle(
-                        color: ColorRes.davyGrey,
-                        fontSize: 15,
-                        fontFamily: FontRes.regular),
-                  ),
-                  TextSpan(
-                    text: title,
-                    style: const TextStyle(
-                        color: ColorRes.davyGrey,
-                        fontSize: 15,
-                        fontFamily: FontRes.regular),
-                  ),
-                  TextSpan(
-                    text: S.current.toYourProfile,
-                    style: const TextStyle(
-                        color: ColorRes.davyGrey,
-                        fontSize: 15,
-                        fontFamily: FontRes.regular),
-                  ),
-                ]),
+          Text(
+            '${S.current.thereIsNothingToShow}${S.current.pleaseAddSome}$title${S.current.toYourProfile}',
+            style: const TextStyle(color: ColorRes.textPrimary, fontSize: 14, height: 1.45, fontFamily: FontRes.medium),
           ),
-          const SizedBox(
-            height: 10,
-          ),
+          const SizedBox(height: 6),
           Text(
             example,
-            style: const TextStyle(color: ColorRes.nobel, fontSize: 14),
+            style: const TextStyle(color: ColorRes.textMuted, fontSize: 13, height: 1.4),
           ),
-          const SizedBox(
-            height: 20,
-          ),
-          InkWell(
-            onTap: onTap,
-            child: Container(
-              decoration: BoxDecoration(
-                color: ColorRes.softPeach,
-                borderRadius: BorderRadius.circular(30),
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
-              child: Text(
-                '${S.current.add} $title',
-                style: const TextStyle(
-                    color: ColorRes.tuftsBlue,
-                    fontSize: 15,
-                    fontFamily: FontRes.semiBold),
+          const SizedBox(height: 14),
+          Material(
+            color: ColorRes.primarySoft,
+            borderRadius: BorderRadius.circular(30),
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(30),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    const Icon(Icons.add_rounded, size: 18, color: ColorRes.primary),
+                    const SizedBox(width: 6),
+                    Flexible(
+                      child: Text(
+                        '${S.current.add} $title',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: ColorRes.primary, fontSize: 14, fontFamily: FontRes.bold),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           )

@@ -1,4 +1,6 @@
+import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:doctor_flutter/common/custom_ui.dart';
+import 'package:doctor_flutter/common/safe_area_res.dart';
 import 'package:doctor_flutter/common/text_button_custom.dart';
 import 'package:doctor_flutter/common/top_bar_area.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
@@ -11,6 +13,7 @@ import 'package:doctor_flutter/screen/accept_reject_screen/widget/problem_card.d
 import 'package:doctor_flutter/screen/request_screen/widget/request_card.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
+import 'package:doctor_flutter/utils/style_res.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:get/get.dart';
@@ -22,27 +25,32 @@ class AcceptRejectScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = AcceptRejectScreenController();
     return Scaffold(
-      backgroundColor: ColorRes.white,
+      backgroundColor: ColorRes.background,
       body: GetBuilder(
         init: controller,
         tag: (Get.arguments ?? controller.appointmentData)?.appointmentNumber ?? '',
-        builder: (context) {
+        builder: (_) {
           AppointmentData? aData = Get.arguments ?? controller.appointmentData;
-          return SafeArea(
-            top: false,
-            child: Column(
+          return Column(
               children: [
                 TopBarArea(title: aData?.appointmentNumber ?? ''),
                 Expanded(
                   child: controller.isLoading
                       ? CustomUi.loaderWidget()
                       : controller.appointmentData == null
-                          ? const Center(child: Text('Data Not Found'))
+                          ? AppEmptyState(message: S.current.noData)
                           : SingleChildScrollView(
-                              child: Column(
+                              padding: EdgeInsets.only(
+                                  top: 8,
+                                  bottom: controller.appointmentData?.status == 0
+                                      ? 16
+                                      : MediaQuery.paddingOf(context).bottom + 16),
+                              child: FadeSlideIn(
+                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   UserCard(appointmentData: aData, onViewTap: () {}),
+                                  const SizedBox(height: 6),
                                   AppointmentDetailCard(
                                     data: aData,
                                     isExpand: controller.isExpanded,
@@ -55,7 +63,6 @@ class AcceptRejectScreen extends StatelessWidget {
                                       isDescription: true),
                                   ProblemCard(title: S.current.problem, description: aData?.problem ?? ''),
                                   AttachmentCard(doc: aData?.documents),
-                                  _acceptRejectButton(controller),
                                   _bottomButton(controller),
                                   Visibility(
                                     visible: aData?.status == 2,
@@ -71,58 +78,55 @@ class AcceptRejectScreen extends StatelessWidget {
                                       description: '',
                                     ),
                                   ),
-                                  const SizedBox(
-                                    height: 15,
-                                  ),
                                   _ratingBarWidget(controller)
                                 ],
                               ),
+                              ),
                             ),
                 ),
+                if (!controller.isLoading && controller.appointmentData != null)
+                  _acceptRejectButton(controller),
               ],
-            ),
           );
         },
       ),
     );
   }
 
+  /// Actions Accepter / Refuser, fixées en bas d'écran (zone de sécurité gérée).
   Widget _acceptRejectButton(AcceptRejectScreenController controller) {
     return Visibility(
       visible: controller.appointmentData?.status == 0,
-      child: Column(
-        children: [
-          const SizedBox(
-            height: 10,
-          ),
-          Container(
-            margin: const EdgeInsets.symmetric(horizontal: 15),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextButtonCustom(
-                      onPressed: () {
-                        controller.onDeclineBtnTap(controller.appointmentData);
-                      },
-                      title: S.current.decline,
-                      titleColor: ColorRes.lightRed,
-                      backgroundColor: ColorRes.pinkLace),
-                ),
-                const SizedBox(
-                  width: 10,
-                ),
-                Expanded(
-                  child: TextButtonCustom(
-                    onPressed: () => controller.onAcceptBtnTap(controller.appointmentData),
-                    title: S.current.accept,
-                    titleColor: ColorRes.irishGreen,
-                    backgroundColor: ColorRes.irishGreen.withValues(alpha: 0.12),
-                  ),
-                ),
-              ],
+      child: SafeBottomArea(
+        color: ColorRes.white,
+        showShadow: true,
+        child: Row(
+          children: [
+            Expanded(
+              child: TextButtonCustom(
+                  onPressed: () {
+                    controller.onDeclineBtnTap(controller.appointmentData);
+                  },
+                  icon: Icons.close_rounded,
+                  title: S.current.decline,
+                  titleColor: ColorRes.danger,
+                  backgroundColor: ColorRes.dangerSoft),
             ),
-          ),
-        ],
+            const SizedBox(width: 12),
+            Expanded(
+              child: AppPrimaryButton(
+                icon: Icons.check_rounded,
+                title: S.current.accept,
+                gradient: const LinearGradient(
+                  colors: [ColorRes.mediumGreen, ColorRes.irishGreen],
+                  begin: Alignment.topLeft,
+                  end: Alignment.bottomRight,
+                ),
+                onTap: () => controller.onAcceptBtnTap(controller.appointmentData),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -130,34 +134,38 @@ class AcceptRejectScreen extends StatelessWidget {
   Widget _bottomButton(AcceptRejectScreenController controller) {
     return Visibility(
       visible: controller.appointmentData?.status == 1,
-      child: Column(
-        children: [
-          const SizedBox(
-            height: 10,
-          ),
-          TextButtonCustom(
-              onPressed: controller.onMessageBtnTap,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 12),
+        child: Column(
+          children: [
+            AppPrimaryButton(
+              icon: Icons.chat_bubble_rounded,
               title: S.current.messages,
-              titleColor: ColorRes.white,
-              backgroundColor: ColorRes.darkSkyBlue),
-          const SizedBox(
-            height: 10,
-          ),
-          TextButtonCustom(
-              onPressed: controller.onMedicalPrescriptionTap,
-              title: S.current.medicalPrescription,
-              titleColor: ColorRes.tuftsBlue,
-              backgroundColor: ColorRes.whiteSmoke),
-          const SizedBox(
-            height: 10,
-          ),
-          TextButtonCustom(
-            onPressed: () => controller.onMarkCompleteTap(controller),
-            title: S.current.markCompleted,
-            titleColor: ColorRes.irishGreen,
-            backgroundColor: ColorRes.irishGreen.withValues(alpha: 0.12),
-          ),
-        ],
+              onTap: controller.onMessageBtnTap,
+            ),
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                Expanded(
+                  child: TextButtonCustom(
+                      onPressed: controller.onMedicalPrescriptionTap,
+                      icon: Icons.medication_rounded,
+                      title: S.current.medicalPrescription,
+                      titleColor: ColorRes.primary,
+                      backgroundColor: ColorRes.primarySoft),
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            TextButtonCustom(
+              onPressed: () => controller.onMarkCompleteTap(controller),
+              icon: Icons.task_alt_rounded,
+              title: S.current.markCompleted,
+              titleColor: ColorRes.success,
+              backgroundColor: ColorRes.successSoft,
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -167,15 +175,15 @@ class AcceptRejectScreen extends StatelessWidget {
       visible: controller.appointmentData?.isRated == 1,
       child: Container(
         width: double.infinity,
-        color: ColorRes.snowDrift,
-        margin: const EdgeInsets.only(bottom: 10),
-        padding: const EdgeInsets.all(15),
+        decoration: SectionStyle.decoration,
+        margin: SectionStyle.margin,
+        padding: const EdgeInsets.all(16),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
               controller.appointmentData?.user?.fullname ?? S.current.unKnown,
-              style: const TextStyle(color: ColorRes.charcoalGrey, fontSize: 16, fontFamily: FontRes.bold),
+              style: const TextStyle(color: ColorRes.ink, fontSize: 15, fontFamily: FontRes.bold),
             ),
             const SizedBox(
               height: 5,
@@ -198,9 +206,10 @@ class AcceptRejectScreen extends StatelessWidget {
             Text(
               controller.appointmentData?.rating?.comment ?? '',
               style: const TextStyle(
-                fontSize: 15,
-                color: ColorRes.battleshipGrey,
-                fontFamily: FontRes.medium,
+                fontSize: 14,
+                height: 1.5,
+                color: ColorRes.textSecondary,
+                fontFamily: FontRes.regular,
               ),
             )
           ],

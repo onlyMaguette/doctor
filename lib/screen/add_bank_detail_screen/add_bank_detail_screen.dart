@@ -6,10 +6,10 @@ import 'package:doctor_flutter/common/doctor_reg_button.dart';
 import 'package:doctor_flutter/common/top_bar_area.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/screen/add_bank_detail_screen/add_bank_detail_screen_controller.dart';
-import 'package:doctor_flutter/utils/asset_res.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:doctor_flutter/utils/const_res.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
+import 'package:doctor_flutter/utils/style_res.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -107,36 +107,34 @@ class AddBankDetailScreen extends StatelessWidget {
                               : S.current.enterHere,
                           controller: controller.swiftCodeController,
                         ),
-                        Container(
-                          padding: const EdgeInsets.all(10),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(22, 18, 20, 8),
                           child: Text(
                             S.current.cancelledChequePhoto,
                             style: const TextStyle(
                               fontFamily: FontRes.semiBold,
-                              color: ColorRes.charcoalGrey,
-                              fontSize: 15,
+                              color: ColorRes.textPrimary,
+                              fontSize: 14,
                             ),
                           ),
                         ),
                         Container(
-                          height: 100,
-                          width: 100,
-                          margin: const EdgeInsets.symmetric(horizontal: 10),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
+                          height: 120,
+                          width: 120,
+                          margin: const EdgeInsets.fromLTRB(20, 0, 20, 24),
                           child: InkWell(
                             onTap: controller.onChequePhotoTap,
-                            child: Card(
-                              elevation: 3,
-                              shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(18),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(18),
+                                border: Border.all(color: ColorRes.primary.withValues(alpha: 0.35), width: 1.5),
                               ),
                               child: Stack(
                                 alignment: Alignment.center,
                                 children: [
                                   ClipRRect(
-                                    borderRadius: BorderRadius.circular(10),
+                                    borderRadius: BorderRadius.circular(17),
                                     child: controller.chequePhoto != null
                                         ? Image.file(
                                             File(controller.chequePhoto!.path),
@@ -146,16 +144,16 @@ class AddBankDetailScreen extends StatelessWidget {
                                                 color: ColorRes.whiteSmoke,
                                               );
                                             },
-                                            height: 100,
-                                            width: 100,
+                                            height: 120,
+                                            width: 120,
                                             fit: BoxFit.cover,
                                           )
                                         : controller.networkChequeImage != null
                                             ? CachedNetworkImage(
                                                 imageUrl:
                                                     '${ConstRes.itemBaseURL}${controller.networkChequeImage}',
-                                                height: 100,
-                                                width: 100,
+                                                height: 120,
+                                                width: 120,
                                                 fit: BoxFit.cover,
                                                 errorWidget: (context, error,
                                                     stackTrace) {
@@ -165,13 +163,20 @@ class AddBankDetailScreen extends StatelessWidget {
                                                 },
                                               )
                                             : Container(
-                                                color: ColorRes.whiteSmoke,
+                                                height: 120,
+                                                width: 120,
+                                                color: ColorRes.primarySoft.withValues(alpha: 0.5),
                                               ),
                                   ),
-                                  Image.asset(
-                                    AssetRes.messageAddBox,
-                                    color: ColorRes.darkJungleGreen,
-                                    width: 20,
+                                  Container(
+                                    height: 40,
+                                    width: 40,
+                                    decoration: BoxDecoration(
+                                      color: ColorRes.white,
+                                      shape: BoxShape.circle,
+                                      boxShadow: StyleRes.cardShadow,
+                                    ),
+                                    child: const Icon(Icons.add_a_photo_rounded, color: ColorRes.primary, size: 20),
                                   )
                                 ],
                               ),

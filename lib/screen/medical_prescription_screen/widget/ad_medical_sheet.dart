@@ -1,5 +1,7 @@
+import 'package:doctor_flutter/utils/style_res.dart';
+import 'package:doctor_flutter/common/safe_area_res.dart';
+import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:doctor_flutter/common/doctor_profile_text_filed.dart';
-import 'package:doctor_flutter/common/text_button_custom.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/screen/medical_prescription_screen/medical_prescription_screen_controller.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
@@ -16,50 +18,16 @@ class AdMedicalSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(top: AppBar().preferredSize.height),
-      decoration: const BoxDecoration(
-        color: ColorRes.white,
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(20),
-        ),
-      ),
+    return SheetSafeArea(
+      padding: EdgeInsets.zero,
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            padding:
-                const EdgeInsets.only(top: 20, left: 10, right: 10, bottom: 10),
-            child: Row(
-              children: [
-                Text(
-                  S.current.addMedicine,
-                  style: const TextStyle(
-                    fontFamily: FontRes.extraBold,
-                    color: ColorRes.charcoalGrey,
-                    fontSize: 20,
-                  ),
-                ),
-                const Spacer(),
-                InkWell(
-                  onTap: () {
-                    Get.back();
-                  },
-                  child: Container(
-                    height: 37,
-                    width: 37,
-                    decoration: const BoxDecoration(
-                        color: ColorRes.iceberg, shape: BoxShape.circle),
-                    child: const Icon(
-                      Icons.close_rounded,
-                      color: ColorRes.darkSkyBlue,
-                      size: 22,
-                    ),
-                  ),
-                )
-              ],
-            ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: AppSheetHeader(title: S.current.addMedicine, onClose: () => Get.back()),
           ),
-          Expanded(
+          Flexible(
             child: SingleChildScrollView(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -120,7 +88,7 @@ class AdMedicalSheet extends StatelessWidget {
                     height: 5,
                   ),
                   Container(
-                    margin: const EdgeInsets.all(10),
+                    margin: const EdgeInsets.fromLTRB(20, 16, 20, 8),
                     child: GetBuilder(
                       init: controller,
                       builder: (controller) {
@@ -133,14 +101,17 @@ class AdMedicalSheet extends StatelessWidget {
                                 child: FittedBox(
                                   child: Container(
                                     height: 40,
-                                    margin: const EdgeInsets.only(
-                                        right: 5, bottom: 5),
+                                    margin: const EdgeInsetsDirectional.only(
+                                        end: 8, bottom: 8),
                                     padding: const EdgeInsets.symmetric(
-                                        horizontal: 20),
+                                        horizontal: 18),
                                     decoration: BoxDecoration(
+                                      gradient: index == controller.selectedMeal
+                                          ? StyleRes.linearGradient
+                                          : null,
                                       color: index == controller.selectedMeal
-                                          ? ColorRes.tuftsBlue
-                                          : ColorRes.softPeach,
+                                          ? null
+                                          : ColorRes.whiteSmoke,
                                       borderRadius: BorderRadius.circular(30),
                                     ),
                                     alignment: Alignment.center,
@@ -149,9 +120,9 @@ class AdMedicalSheet extends StatelessWidget {
                                       style: TextStyle(
                                         color: index == controller.selectedMeal
                                             ? ColorRes.white
-                                            : ColorRes.charcoalGrey,
+                                            : ColorRes.textSecondary,
                                         fontFamily: FontRes.semiBold,
-                                        fontSize: 15,
+                                        fontSize: 14,
                                       ),
                                     ),
                                   ),
@@ -170,17 +141,29 @@ class AdMedicalSheet extends StatelessWidget {
                       init: controller,
                       builder: (context) {
                         return Container(
-                          height: 100,
-                          color: controller.isExtraNotesError
-                              ? ColorRes.bittersweet.withValues(alpha: 0.2)
-                              : ColorRes.snowDrift,
+                          height: 110,
+                          margin: const EdgeInsets.symmetric(horizontal: 20),
+                          clipBehavior: Clip.antiAlias,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(14),
+                            color: controller.isExtraNotesError
+                                ? ColorRes.dangerSoft
+                                : ColorRes.aquaHaze,
+                            border: Border.all(
+                                color: controller.isExtraNotesError
+                                    ? ColorRes.danger.withValues(alpha: 0.6)
+                                    : Colors.transparent),
+                          ),
                           child: TextField(
                             controller: controller.noteController,
                             decoration: InputDecoration(
                               border: InputBorder.none,
+                              enabledBorder: InputBorder.none,
+                              focusedBorder: InputBorder.none,
+                              filled: false,
                               isDense: true,
                               contentPadding: const EdgeInsets.symmetric(
-                                  horizontal: 10, vertical: 5),
+                                  horizontal: 16, vertical: 14),
                               hintText: S.current.extraNotes,
                               hintStyle: TextStyle(
                                 fontFamily: FontRes.medium,
@@ -203,16 +186,9 @@ class AdMedicalSheet extends StatelessWidget {
               ),
             ),
           ),
-          SafeArea(
-            top: false,
-            child: TextButtonCustom(
-                onPressed: () => controller.onSubmitClick(type),
-                title: S.current.submit,
-                titleColor: ColorRes.white,
-                backgroundColor: ColorRes.darkSkyBlue),
-          ),
-          const SizedBox(
-            height: 10,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+            child: AppPrimaryButton(onTap: () => controller.onSubmitClick(type), title: S.current.submit),
           ),
         ],
       ),

@@ -1,4 +1,5 @@
-import 'package:doctor_flutter/common/text_button_custom.dart';
+import 'package:doctor_flutter/common/app_widgets.dart';
+import 'package:doctor_flutter/common/safe_area_res.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/screen/doctor_registration_screen/select_category_screen/select_category_screen_controller.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
@@ -13,103 +14,45 @@ class SuggestUsSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(top: 70),
-      padding: const EdgeInsets.only(left: 15, right: 15, top: 20),
-      decoration: const BoxDecoration(
-        color: ColorRes.white,
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(20),
-        ),
-      ),
+    return SheetSafeArea(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Text(
-                S.current.suggestCategory,
-                style: const TextStyle(
-                    fontFamily: FontRes.extraBold, fontSize: 20),
-              ),
-              const Spacer(),
-              InkWell(
-                onTap: () {
-                  Get.back();
-                },
-                child: Container(
-                  height: 35,
-                  width: 35,
-                  decoration: BoxDecoration(
-                    color: ColorRes.iceberg,
-                    borderRadius: BorderRadius.circular(30),
-                  ),
-                  child: const Icon(
-                    Icons.close_rounded,
-                    color: ColorRes.charcoalGrey,
-                    size: 20,
-                  ),
-                ),
-              )
-            ],
-          ),
-          Text(
-            S.current.enterTheCategoryEtc,
-            style: const TextStyle(fontFamily: FontRes.light, fontSize: 16),
-          ),
-          const SizedBox(
-            height: 20,
-          ),
-          Expanded(
+          AppSheetHeader(
+              title: S.current.suggestCategory, subtitle: S.current.enterTheCategoryEtc, onClose: () => Get.back()),
+          Flexible(
             child: SingleChildScrollView(
               child: GetBuilder<SelectCategoryScreenController>(
                 init: controller,
                 builder: (context) => Column(
                   children: [
-                    _textField(
-                        controller: controller.titleController,
-                        focusNode: controller.titleFocusNode),
+                    _textField(controller: controller.titleController, focusNode: controller.titleFocusNode),
                     const SizedBox(
                       height: 20,
                     ),
                     _textField(
-                        expand: true,
-                        controller: controller.aboutController,
-                        focusNode: controller.aboutFocusNode),
+                        expand: true, controller: controller.aboutController, focusNode: controller.aboutFocusNode),
                   ],
                 ),
               ),
             ),
           ),
           const SizedBox(
-            height: 10,
+            height: 20,
           ),
-          SafeArea(
-            top: false,
-            child: TextButtonCustom(
-                onPressed: controller.suggestDoctorCategoryApiCall,
-                title: S.current.submit,
-                titleColor: ColorRes.white,
-                backgroundColor: ColorRes.darkSkyBlue),
-          ),
-          const SizedBox(
-            height: 10,
-          ),
+          AppPrimaryButton(onTap: controller.suggestDoctorCategoryApiCall, title: S.current.submit),
         ],
       ),
     );
   }
 
-  Widget _textField(
-      {bool expand = false,
-      required TextEditingController controller,
-      required FocusNode focusNode}) {
+  Widget _textField({bool expand = false, required TextEditingController controller, required FocusNode focusNode}) {
     return Container(
-      height: expand ? 200 : 50,
+      height: expand ? 160 : 52,
       decoration: BoxDecoration(
-        color: ColorRes.whiteSmoke,
-        borderRadius: BorderRadius.circular(10),
+        color: ColorRes.aquaHaze,
+        borderRadius: BorderRadius.circular(14),
       ),
       alignment: Alignment.center,
       child: TextField(
@@ -119,17 +62,16 @@ class SuggestUsSheet extends StatelessWidget {
         minLines: expand ? null : 1,
         maxLines: expand ? null : 1,
         textCapitalization: TextCapitalization.sentences,
-        textAlignVertical:
-            expand ? TextAlignVertical.top : TextAlignVertical.center,
+        textAlignVertical: expand ? TextAlignVertical.top : TextAlignVertical.center,
         decoration: InputDecoration(
           isDense: true,
-          contentPadding:
-              EdgeInsets.symmetric(horizontal: 20, vertical: expand ? 15 : 0),
+          contentPadding: EdgeInsets.symmetric(horizontal: 20, vertical: expand ? 15 : 0),
           border: InputBorder.none,
-          hintText:
-              expand ? S.current.explainUsAboutIt : S.current.enterCategoryName,
-          hintStyle: const TextStyle(
-              fontFamily: FontRes.semiBold, color: ColorRes.silverChalice),
+          enabledBorder: InputBorder.none,
+          focusedBorder: InputBorder.none,
+          filled: false,
+          hintText: expand ? S.current.explainUsAboutIt : S.current.enterCategoryName,
+          hintStyle: const TextStyle(fontFamily: FontRes.regular, color: ColorRes.textMuted),
         ),
         style: TextStyle(
           fontFamily: expand ? FontRes.medium : FontRes.semiBold,

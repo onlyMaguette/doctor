@@ -1,12 +1,11 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:doctor_flutter/common/brand.dart';
 import 'package:doctor_flutter/common/common_fun.dart';
-import 'package:doctor_flutter/common/custom_ui.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/model/doctorProfile/registration/registration.dart';
 import 'package:doctor_flutter/model/review/review.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
-import 'package:doctor_flutter/utils/const_res.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
+import 'package:doctor_flutter/utils/style_res.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 
@@ -27,14 +26,22 @@ class ReviewPage extends StatelessWidget {
     return Column(
       children: [
         Container(
-          color: ColorRes.snowDrift,
           width: double.infinity,
-          padding: const EdgeInsets.all(15),
+          margin: const EdgeInsets.fromLTRB(20, 4, 20, 0),
+          padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(20),
+            gradient: LinearGradient(
+              colors: [ColorRes.warningSoft, ColorRes.warningSoft.withValues(alpha: 0.4)],
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+            ),
+          ),
           child: Column(
             children: [
               Text(
                 '${doctorData?.rating?.toStringAsFixed(1).toString().replaceAll('0.0', '0')}',
-                style: const TextStyle(fontSize: 29, color: ColorRes.davyGrey, fontFamily: FontRes.light),
+                style: const TextStyle(fontSize: 38, color: ColorRes.ink, fontFamily: FontRes.extraBold, height: 1.1),
               ),
               const SizedBox(
                 height: 5,
@@ -46,7 +53,7 @@ class ReviewPage extends StatelessWidget {
                   color: ColorRes.fadedOrange,
                 ),
                 itemCount: 5,
-                itemSize: 25,
+                itemSize: 26,
                 direction: Axis.horizontal,
               ),
               const SizedBox(
@@ -54,13 +61,13 @@ class ReviewPage extends StatelessWidget {
               ),
               Text(
                 '${reviewData?.length ?? 0} ${S.current.ratings}',
-                style: const TextStyle(fontSize: 14, color: ColorRes.davyGrey, fontFamily: FontRes.light),
+                style: const TextStyle(fontSize: 13, color: ColorRes.textSecondary, fontFamily: FontRes.medium),
               ),
             ],
           ),
         ),
         const SizedBox(
-          height: 10,
+          height: 12,
         ),
         ListView.builder(
           controller: reviewScrollController,
@@ -71,23 +78,15 @@ class ReviewPage extends StatelessWidget {
           itemBuilder: (context, index) {
             ReviewData? data = reviewData?[index];
             return Container(
-              padding: const EdgeInsets.only(left: 15, right: 15, top: 7),
+              margin: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+              padding: const EdgeInsets.fromLTRB(14, 14, 14, 4),
+              decoration: SectionStyle.decoration,
               child: Column(
                 children: [
                   Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      ClipOval(
-                        child: CachedNetworkImage(
-                          imageUrl: '${ConstRes.itemBaseURL}${data?.user?.profileImage}',
-                          width: 55,
-                          height: 55,
-                          fit: BoxFit.cover,
-                          errorWidget: (context, error, stackTrace) {
-                            return CustomUi.userPlaceHolder(height: 55, male: data?.user?.gender ?? 0);
-                          },
-                        ),
-                      ),
+                      AppAvatar(name: data?.user?.fullname, image: data?.user?.profileImage, size: 46, radius: 15),
                       const SizedBox(
                         width: 10,
                       ),
@@ -103,16 +102,16 @@ class ReviewPage extends StatelessWidget {
                                     maxLines: 1,
                                     overflow: TextOverflow.ellipsis,
                                     style: const TextStyle(
-                                      fontSize: 16,
+                                      fontSize: 15,
                                       fontFamily: FontRes.bold,
-                                      color: ColorRes.davyGrey,
+                                      color: ColorRes.ink,
                                     ),
                                   ),
                                 ),
                                 Text(
                                   CommonFun.timeAgo(DateTime.parse(data?.createdAt ?? '2023-03-01').toLocal()),
                                   style: const TextStyle(
-                                      fontSize: 13, color: ColorRes.silverChalice, fontFamily: FontRes.medium),
+                                      fontSize: 11.5, color: ColorRes.textMuted, fontFamily: FontRes.medium),
                                 )
                               ],
                             ),
@@ -126,7 +125,7 @@ class ReviewPage extends StatelessWidget {
                                 color: ColorRes.fadedOrange,
                               ),
                               itemCount: 5,
-                              itemSize: 20,
+                              itemSize: 16,
                               direction: Axis.horizontal,
                             ),
                             const SizedBox(
@@ -135,7 +134,7 @@ class ReviewPage extends StatelessWidget {
                             Text(
                               data?.comment ?? '',
                               style: const TextStyle(
-                                  fontSize: 14, color: ColorRes.mediumGrey, fontFamily: FontRes.regular),
+                                  fontSize: 13.5, color: ColorRes.textSecondary, height: 1.45, fontFamily: FontRes.regular),
                             )
                           ],
                         ),
@@ -145,9 +144,7 @@ class ReviewPage extends StatelessWidget {
                   const SizedBox(
                     height: 10,
                   ),
-                  const Divider(
-                    thickness: 1,
-                  )
+                  const SizedBox.shrink()
                 ],
               ),
             );

@@ -1,3 +1,5 @@
+import 'package:doctor_flutter/common/app_widgets.dart';
+import 'package:doctor_flutter/common/safe_area_res.dart';
 import 'dart:io';
 
 import 'package:doctor_flutter/generated/l10n.dart';
@@ -20,138 +22,65 @@ class ImageSendSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Wrap(
-      children: [
-        Container(
-          margin: EdgeInsets.only(top: AppBar().preferredSize.height),
-          padding: const EdgeInsets.only(top: 15, left: 10, right: 10),
-          decoration: const BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.vertical(
-              top: Radius.circular(30),
-            ),
-          ),
-          child: SafeArea(
-            top: false,
-            child: Column(
+    return SheetSafeArea(
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            AppSheetHeader(title: S.current.sendMedia, onClose: () => Get.back()),
+            Row(
               children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
-                  child: Stack(
-                    alignment: Alignment.centerLeft,
-                    children: [
-                      Text(
-                        S.current.sendMedia,
-                        style: const TextStyle(
-                            color: ColorRes.charcoalGrey,
-                            fontSize: 19,
-                            fontFamily: FontRes.extraBold),
-                      ),
-                      Align(
-                        alignment: Alignment.centerRight,
-                        child: InkWell(
-                          onTap: () {
-                            Get.back();
-                          },
-                          child: Container(
-                            height: 38,
-                            width: 38,
-                            margin: const EdgeInsets.only(left: 10),
-                            decoration: const BoxDecoration(
-                                color: ColorRes.iceberg,
-                                shape: BoxShape.circle),
-                            child: const Icon(
-                              Icons.close_rounded,
-                              color: ColorRes.charcoalGrey,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const Divider(thickness: 1),
-                const SizedBox(
-                  height: 10,
-                ),
-                Row(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(15),
-                      child: Image.file(
-                        File(image),
-                        height: Get.width / 2,
-                        width: Get.width / 2.6,
-                        fit: BoxFit.cover,
-                        filterQuality: FilterQuality.medium,
-                        errorBuilder: (context, error, stackTrace) => Container(
-                          color: ColorRes.grey,
-                          height: Get.width / 2,
-                          width: Get.width / 2.6,
-                        ),
-                      ),
-                    ),
-                    Expanded(
-                      child: Container(
-                        height: Get.width / 2,
-                        decoration: BoxDecoration(
-                            color: ColorRes.snowDrift,
-                            borderRadius: BorderRadius.circular(15)),
-                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                        margin: const EdgeInsets.symmetric(horizontal: 5),
-                        child: TextField(
-                          controller: sendMediaController,
-                          expands: true,
-                          maxLines: null,
-                          minLines: null,
-                          cursorColor: ColorRes.charcoalGrey,
-                          cursorHeight: 15,
-                          style: const TextStyle(
-                              color: ColorRes.charcoalGrey,
-                              fontFamily: FontRes.medium,
-                              fontSize: 15),
-                          keyboardType: TextInputType.text,
-                          textInputAction: TextInputAction.done,
-                          decoration: const InputDecoration(
-                            border: InputBorder.none,
-                          ),
-                        ),
-                      ),
-                    )
-                  ],
-                ),
-                SizedBox(
-                  height: AppBar().preferredSize.height / 2,
-                ),
-                SafeArea(
-                  top: false,
-                  child: InkWell(
-                    onTap: () => onSendMediaTap(''),
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 15),
-                      alignment: Alignment.center,
-                      decoration: BoxDecoration(
-                          color: ColorRes.darkSkyBlue,
-                          borderRadius: BorderRadius.circular(10)),
-                      child: Text(
-                        S.current.send,
-                        style: const TextStyle(
-                          color: ColorRes.white,
-                          fontFamily: FontRes.semiBold,
-                          fontSize: 18,
-                        ),
-                      ),
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(18),
+                  child: Image.file(
+                    File(image),
+                    height: Get.width / 2,
+                    width: Get.width / 2.6,
+                    fit: BoxFit.cover,
+                    filterQuality: FilterQuality.medium,
+                    errorBuilder: (context, error, stackTrace) => Container(
+                      color: ColorRes.whiteSmoke,
+                      height: Get.width / 2,
+                      width: Get.width / 2.6,
                     ),
                   ),
                 ),
-                SizedBox(
-                  height: AppBar().preferredSize.height,
-                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Container(
+                    height: Get.width / 2,
+                    clipBehavior: Clip.antiAlias,
+                    decoration: BoxDecoration(color: ColorRes.aquaHaze, borderRadius: BorderRadius.circular(18)),
+                    child: TextField(
+                      controller: sendMediaController,
+                      expands: true,
+                      maxLines: null,
+                      minLines: null,
+                      textAlignVertical: TextAlignVertical.top,
+                      style: const TextStyle(color: ColorRes.textPrimary, fontFamily: FontRes.medium, fontSize: 14.5),
+                      keyboardType: TextInputType.text,
+                      textInputAction: TextInputAction.done,
+                      decoration: const InputDecoration(
+                        filled: false,
+                        border: InputBorder.none,
+                        enabledBorder: InputBorder.none,
+                        focusedBorder: InputBorder.none,
+                        contentPadding: EdgeInsets.all(14),
+                      ),
+                    ),
+                  ),
+                )
               ],
             ),
-          ),
-        )
-      ],
+            const SizedBox(height: 20),
+            AppPrimaryButton(
+              title: S.current.send,
+              icon: Icons.send_rounded,
+              onTap: () => onSendMediaTap(''),
+            ),
+          ],
+        ),
+      ),
     );
   }
 }

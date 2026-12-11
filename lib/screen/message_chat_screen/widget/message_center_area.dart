@@ -58,7 +58,7 @@ class MessageCenterArea extends StatelessWidget {
                 ? ChatMsgTextCard(
                     msg: data.msg ?? '',
                     cardColor: isMe ? ColorRes.havelockBlue : ColorRes.whiteSmoke,
-                    textColor: isMe ? ColorRes.white : ColorRes.davyGrey)
+                    textColor: isMe ? ColorRes.white : ColorRes.textPrimary)
                 : data.msgType == FirebaseRes.image
                     ? ChatImageCard(
                         imageUrl: data.image,
@@ -67,7 +67,7 @@ class MessageCenterArea extends StatelessWidget {
                         imageCardColor: isMe ? ColorRes.havelockBlue : ColorRes.whiteSmoke,
                         margin:
                             EdgeInsets.only(left: isMe ? Get.width / 2.3 : 0, right: isMe ? 0 : Get.width / 2.3),
-                        imageTextColor: isMe ? ColorRes.white : ColorRes.davyGrey)
+                        imageTextColor: isMe ? ColorRes.white : ColorRes.textPrimary)
                     : ChatVideoCard(
                         imageUrl: data.image,
                         time: data.id,
@@ -76,7 +76,7 @@ class MessageCenterArea extends StatelessWidget {
                         margin:
                             EdgeInsets.only(left: isMe ? Get.width / 2.3 : 0, right: isMe ? 0 : Get.width / 2.3),
                         imageCardColor: isMe ? ColorRes.havelockBlue : ColorRes.whiteSmoke,
-                        imageTextColor: isMe ? ColorRes.white : ColorRes.davyGrey),
+                        imageTextColor: isMe ? ColorRes.white : ColorRes.textPrimary),
             ChatDateFormat(time: data.id ?? '')
           ],
         ),

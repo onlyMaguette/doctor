@@ -24,8 +24,15 @@ class DashboardScreen extends StatelessWidget {
       builder: (context) {
         return Scaffold(
           backgroundColor: ColorRes.white,
+          extendBody: false,
           bottomNavigationBar: _buildBottomBar(controller),
-          body: controller.currentIndex == 0
+          body: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 260),
+            switchInCurve: Curves.easeOutCubic,
+            switchOutCurve: Curves.easeInCubic,
+            child: KeyedSubtree(
+              key: ValueKey(controller.currentIndex),
+              child: controller.currentIndex == 0
               ? const AppointmentScreen()
               : controller.currentIndex == 1
                   ? const RequestScreen()
@@ -34,6 +41,8 @@ class DashboardScreen extends StatelessWidget {
                       : controller.currentIndex == 3
                           ? const NotificationScreen()
                           : const ProfileScreen(),
+            ),
+          ),
         );
       },
     );
@@ -41,19 +50,19 @@ class DashboardScreen extends StatelessWidget {
 
   Widget _buildBottomBar(DashboardScreenController controller) {
     return CustomAnimatedBottomBar(
-      containerHeight: 60,
+      containerHeight: 56,
       selectedIndex: controller.currentIndex,
       showElevation: true,
-      curve: Curves.easeIn,
+      curve: Curves.easeOutCubic,
       onItemSelected: controller.onItemSelected,
       items: [
         BottomNavyBarItem(
           image: Icon(
-            Icons.playlist_add_check_rounded,
-            size: 28,
+            Icons.event_available_rounded,
+            size: 25,
             color: controller.currentIndex == 0
-                ? ColorRes.white
-                : ColorRes.starDust,
+                ? ColorRes.primary
+                : ColorRes.textMuted,
           ),
           title: Text(
             S.current.appointments,
@@ -63,10 +72,10 @@ class DashboardScreen extends StatelessWidget {
         BottomNavyBarItem(
           image: Image.asset(
             AssetRes.listMinus,
-            width: 25,
+            width: 23,
             color: controller.currentIndex == 1
-                ? ColorRes.white
-                : ColorRes.starDust,
+                ? ColorRes.primary
+                : ColorRes.textMuted,
           ),
           title: Text(S.current.requests, style: bottomSheetStyle),
         ),
@@ -75,27 +84,28 @@ class DashboardScreen extends StatelessWidget {
             AssetRes.chatQuote,
             width: 22,
             color: controller.currentIndex == 2
-                ? ColorRes.white
-                : ColorRes.starDust,
+                ? ColorRes.primary
+                : ColorRes.textMuted,
           ),
           title: Text(S.current.message, style: bottomSheetStyle),
         ),
         BottomNavyBarItem(
           image: Icon(
-            Icons.notifications,
+            Icons.notifications_rounded,
+            size: 25,
             color: controller.currentIndex == 3
-                ? ColorRes.white
-                : ColorRes.starDust,
+                ? ColorRes.primary
+                : ColorRes.textMuted,
           ),
           title: Text(S.current.notifications, style: bottomSheetStyle),
         ),
         BottomNavyBarItem(
           image: Icon(
             Icons.medical_services_rounded,
-            size: 28,
+            size: 24,
             color: controller.currentIndex == 4
-                ? ColorRes.white
-                : ColorRes.starDust,
+                ? ColorRes.primary
+                : ColorRes.textMuted,
           ),
           title: Text(S.current.profile, style: bottomSheetStyle),
         ),

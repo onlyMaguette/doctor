@@ -1,6 +1,7 @@
 import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 class CustomAnimatedBottomBar extends StatelessWidget {
   const CustomAnimatedBottomBar({
@@ -29,30 +30,40 @@ class CustomAnimatedBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // La barre gère elle-même la zone de sécurité basse (Home Indicator /
+    // barre de navigation Android). Le Scaffold retire alors cette marge du
+    // contenu, ce qui évite tout double espacement.
     return Container(
       decoration: BoxDecoration(
-        color: ColorRes.white,
+        color: backgroundColor ?? ColorRes.white,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(26)),
         boxShadow: [
           if (showElevation)
-            const BoxShadow(
-              color: Colors.black12,
-              blurRadius: 2,
+            BoxShadow(
+              color: const Color(0xff1E3A66).withValues(alpha: 0.08),
+              blurRadius: 24,
+              offset: const Offset(0, -6),
             ),
         ],
       ),
       child: SafeArea(
         top: false,
+        minimum: const EdgeInsets.only(bottom: 6),
         child: Container(
           width: double.infinity,
-          height: containerHeight,
-          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+          height: containerHeight + 12,
+          padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 10),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
             crossAxisAlignment: CrossAxisAlignment.center,
             children: items.map((item) {
               var index = items.indexOf(item);
               return GestureDetector(
-                onTap: () => onItemSelected(index),
+                behavior: HitTestBehavior.opaque,
+                onTap: () {
+                  if (index != selectedIndex) HapticFeedback.selectionClick();
+                  onItemSelected(index);
+                },
                 child: _ItemWidget(
                   item: item,
                   isSelected: index == selectedIndex,
@@ -91,50 +102,45 @@ class _ItemWidget extends StatelessWidget {
       container: true,
       selected: isSelected,
       child: AnimatedContainer(
-        width: isSelected ? 140 : 40,
         height: double.maxFinite,
         duration: animationDuration,
-        curve: curve,
+        curve: Curves.easeOutCubic,
+        padding: EdgeInsets.symmetric(horizontal: isSelected ? 14 : 12),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(30),
-          gradient: isSelected
-              ? const LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [
-                    ColorRes.crystalBlue,
-                    ColorRes.tuftsBlue100,
-                  ],
-                )
-              : null,
+          color: isSelected ? ColorRes.primarySoft : ColorRes.transparent,
         ),
-        child: SingleChildScrollView(
-          scrollDirection: Axis.horizontal,
-          physics: const NeverScrollableScrollPhysics(),
-          child: Container(
-            width: isSelected ? 140 : 40,
-            alignment: Alignment.center,
-            child: Row(
-              mainAxisSize: MainAxisSize.max,
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: <Widget>[
-                const Spacer(flex: 2),
-                item.image,
-                const Spacer(),
-                if (isSelected)
-                  Container(
-                    child: DefaultTextStyle.merge(
-                      style: const TextStyle(color: ColorRes.white, fontFamily: FontRes.semiBold, fontSize: 14),
-                      maxLines: 1,
-                      textAlign: item.textAlign,
-                      child: item.title,
-                    ),
-                  ),
-                const Spacer(flex: 2),
-              ],
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: <Widget>[
+            AnimatedScale(
+              scale: isSelected ? 1.0 : 0.92,
+              duration: animationDuration,
+              curve: Curves.easeOutBack,
+              child: SizedBox(height: 26, child: Center(child: item.image)),
             ),
-          ),
+            AnimatedSize(
+              duration: animationDuration,
+              curve: Curves.easeOutCubic,
+              child: isSelected
+                  ? Padding(
+                      padding: const EdgeInsetsDirectional.only(start: 8),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(maxWidth: 96),
+                        child: DefaultTextStyle.merge(
+                          style: const TextStyle(
+                              color: ColorRes.primary, fontFamily: FontRes.bold, fontSize: 13),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          textAlign: item.textAlign,
+                          child: item.title,
+                        ),
+                      ),
+                    )
+                  : const SizedBox.shrink(),
+            ),
+          ],
         ),
       ),
     );

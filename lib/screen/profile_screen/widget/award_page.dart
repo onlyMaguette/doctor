@@ -16,31 +16,35 @@ class AwardPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return doctorData?.awards == null || doctorData!.awards!.isEmpty
-        ? CustomUi.noDataImage()
+        ? CustomUi.noDataImage(icon: Icons.emoji_events_rounded, size: 100)
         : ListView.builder(
-            padding: EdgeInsets.zero,
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
             shrinkWrap: true,
             primary: false,
             itemCount: doctorData?.awards?.length,
             itemBuilder: (context, index) => Container(
-              color: index % 2 != 0 ? ColorRes.white : ColorRes.whiteSmoke,
-              padding: const EdgeInsets.all(15),
+              margin: const EdgeInsets.only(bottom: 10),
+              padding: const EdgeInsets.all(14),
+              decoration: BoxDecoration(
+                color: ColorRes.warningSoft.withValues(alpha: 0.6),
+                borderRadius: BorderRadius.circular(16),
+              ),
               child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  Image.asset(
-                    AssetRes.award,
-                    width: 20,
-                    height: 20,
+                  Container(
+                    height: 34,
+                    width: 34,
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(color: ColorRes.white, borderRadius: BorderRadius.circular(11)),
+                    child: Image.asset(AssetRes.award),
                   ),
-                  const SizedBox(
-                    width: 10,
-                  ),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: Text(
                       doctorData?.awards?[index].title ?? S.current.noData,
                       style: const TextStyle(
-                          color: ColorRes.davyGrey, fontSize: 16),
+                          color: ColorRes.textPrimary, fontSize: 14, height: 1.45, fontFamily: 'medium'),
                     ),
                   ),
                 ],

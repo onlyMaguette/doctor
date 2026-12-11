@@ -19,46 +19,50 @@ class ProfileDetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     Get.put(ProfileDetailScreenController());
     return Scaffold(
-      backgroundColor: ColorRes.white,
+      backgroundColor: ColorRes.background,
       body: Column(
         children: [
           TopBarArea(title: S.current.profileDetails),
-          const SizedBox(
-            height: 5,
-          ),
           Expanded(
             child: SingleChildScrollView(
-              child: Column(
+              padding: EdgeInsets.only(top: 16, bottom: MediaQuery.paddingOf(context).bottom + 8),
+              child: ListTilesGroup(
                 children: [
                   ListTiles(
                       onTap: () {
                         Get.to(() => const PersonalInformationScreen());
                       },
+                      leading: Icons.badge_rounded,
                       title: S.current.personalInformation),
                   ListTiles(
                       onTap: () {
                         Get.to(() => const SelectCategoryScreen(screenType: 1));
                       },
+                      leading: Icons.category_rounded,
                       title: S.of(context).myCategory),
                   ListTiles(
                       onTap: () {
                         Get.to(() => const DoctorProfileScreenTwo(), arguments: S.current.aboutYourselfEducation);
                       },
+                      leading: Icons.school_rounded,
                       title: S.current.aboutYourselfEducation),
                   ListTiles(
                       onTap: () {
                         Get.to(() => const DoctorProfileScreenThree(), arguments: S.current.consultationType);
                       },
+                      leading: Icons.video_chat_rounded,
                       title: S.current.consultationType),
                   ListTiles(
                       onTap: () {
                         Get.to(() => const ServicesScreen(type: 0));
                       },
+                      leading: Icons.medical_services_rounded,
                       title: S.current.services),
                   ListTiles(
                       onTap: () {
                         Get.to(() => const ServicesScreen(type: 1));
                       },
+                      leading: Icons.psychology_rounded,
                       title: S.current.expertise),
                   ListTiles(
                       onTap: () {
@@ -66,6 +70,7 @@ class ProfileDetailScreen extends StatelessWidget {
                           () => const ServicesScreen(type: 2),
                         );
                       },
+                      leading: Icons.work_rounded,
                       title: S.current.experience),
                   ListTiles(
                       onTap: () {
@@ -73,11 +78,13 @@ class ProfileDetailScreen extends StatelessWidget {
                           () => const ServicesScreen(type: 3),
                         );
                       },
+                      leading: Icons.emoji_events_rounded,
                       title: S.current.awards),
                   ListTiles(
                       onTap: () {
                         Get.to(() => const ServiceLocationScreen());
                       },
+                      leading: Icons.location_on_rounded,
                       title: S.current.serviceLocations),
                 ],
               ),

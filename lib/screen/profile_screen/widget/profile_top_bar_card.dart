@@ -1,11 +1,12 @@
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/model/doctorProfile/registration/registration.dart';
-import 'package:doctor_flutter/utils/asset_res.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:doctor_flutter/utils/extention.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
 import 'package:flutter/material.dart';
 
+/// Bandeau de chiffres clés + diplômes et adresse du cabinet
+/// (même composition que la fiche médecin de l'application Patient).
 class ProfileTopBarCard extends StatelessWidget {
   final DoctorData? doctorData;
 
@@ -13,160 +14,133 @@ class ProfileTopBarCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: const BoxDecoration(
-        color: ColorRes.white,
-        boxShadow: [
-          BoxShadow(
-            color: ColorRes.softPeach,
-            blurRadius: 5.0, // soften the shadow
-            spreadRadius: 1.0, //extend the shadow
-            offset: Offset(
-              5.0, // Move to right 5  horizontally
-              5.0, // Move to bottom 5 Vertically
+    final bool hasRating =
+        !(doctorData?.rating == null || doctorData?.rating == 0);
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 4),
+      child: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.symmetric(vertical: 16),
+            decoration: BoxDecoration(
+              color: ColorRes.white,
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: ColorRes.border),
             ),
-          )
-        ],
-      ),
-      child: Column(
-        children: [
-          _profileCard(),
-          const SizedBox(
-            height: 10,
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _profileCard() {
-    return Container(
-      margin: const EdgeInsets.symmetric(horizontal: 10),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Image.asset(
-                AssetRes.stethoscope,
-                width: 20,
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-              Expanded(
-                child: Text(
-                  doctorData?.designation ?? S.current.addYourDesignation,
-                  style: const TextStyle(
-                      color: ColorRes.havelockBlue, fontSize: 15),
-                ),
-              )
-            ],
-          ),
-          const SizedBox(
-            height: 10,
-          ),
-          Text(
-            doctorData?.degrees ?? S.current.addYourDegreesEtc,
-            style: const TextStyle(fontSize: 14, color: ColorRes.mediumGrey),
-          ),
-          const Divider(),
-          Row(
-            children: [
-              const Icon(
-                Icons.location_on,
-                color: ColorRes.havelockBlue,
-                size: 20,
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-              Expanded(
-                child: Text(
-                  doctorData?.clinicAddress ?? S.current.noAddressFound,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    color: ColorRes.mediumGrey,
-                  ),
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(
-            height: 10,
-          ),
-          Row(
-            children: [
-              _portfolioCard(
-                title1: "${doctorData?.experienceYear ?? '0'}",
-                title2: S.current.years,
-                category: S.current.experience,
-              ),
-              const SizedBox(
-                width: 10,
-              ),
-              _portfolioCard(
-                title1: doctorData?.totalPatientsCured?.number ?? '0',
-                title2: "",
-                category: S.current.happyPatients,
-              )
-            ],
-          )
-        ],
-      ),
-    );
-  }
-
-  Widget _portfolioCard(
-      {required String title1,
-      required String title2,
-      required String category}) {
-    return Expanded(
-      child: Container(
-        margin: const EdgeInsets.symmetric(
-          horizontal: 2,
-        ),
-        padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 10),
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(10),
-            color: ColorRes.whiteSmoke.withValues(alpha: 0.7)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            RichText(
-              text: TextSpan(
-                text: title1,
-                style: const TextStyle(
-                    color: ColorRes.charcoalGrey,
-                    fontFamily: FontRes.bold,
-                    fontSize: 17),
+            child: IntrinsicHeight(
+              child: Row(
                 children: [
-                  TextSpan(
-                    text: " $title2",
-                    style: const TextStyle(
-                      color: ColorRes.charcoalGrey,
-                      fontSize: 13,
-                      fontFamily: FontRes.regular,
-                    ),
-                  )
+                  _stat(
+                      Icons.workspace_premium_rounded,
+                      ColorRes.primary,
+                      "${doctorData?.experienceYear ?? 0} ${S.current.years}",
+                      S.current.experience),
+                  const VerticalDivider(
+                      width: 1, color: ColorRes.border, indent: 4, endIndent: 4),
+                  _stat(
+                      Icons.favorite_rounded,
+                      ColorRes.danger,
+                      doctorData?.totalPatientsCured?.number ?? '0',
+                      S.current.happyPatients),
+                  if (hasRating) ...[
+                    const VerticalDivider(
+                        width: 1,
+                        color: ColorRes.border,
+                        indent: 4,
+                        endIndent: 4),
+                    _stat(Icons.star_rounded, ColorRes.warning,
+                        '${doctorData?.rating ?? ''}', S.current.ratings),
+                  ],
                 ],
               ),
             ),
-            const SizedBox(
-              height: 5,
+          ),
+          const SizedBox(height: 12),
+          Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(
+              color: ColorRes.white,
+              borderRadius: BorderRadius.circular(22),
+              border: Border.all(color: ColorRes.border),
             ),
-            Text(
-              category.toUpperCase(),
-              style: const TextStyle(
-                  color: ColorRes.havelockBlue,
-                  fontSize: 12,
-                  fontFamily: FontRes.medium,
-                  overflow: TextOverflow.ellipsis,
-                  letterSpacing: 0.5),
-            )
+            child: Column(
+              children: [
+                _line(Icons.school_rounded, ColorRes.violet,
+                    doctorData?.degrees ?? S.current.addYourDegreesEtc),
+                const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 10),
+                  child: Divider(height: 1, color: ColorRes.border),
+                ),
+                _line(Icons.place_rounded, ColorRes.mint,
+                    doctorData?.clinicAddress ?? S.current.noAddressFound),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _stat(IconData icon, Color color, String value, String label) {
+    return Expanded(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 6),
+        child: Column(
+          children: [
+            Icon(icon, size: 20, color: color),
+            const SizedBox(height: 6),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(value,
+                  style: const TextStyle(
+                      fontFamily: FontRes.extraBold,
+                      fontSize: 17,
+                      color: ColorRes.ink,
+                      letterSpacing: -0.3)),
+            ),
+            const SizedBox(height: 2),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                label,
+                maxLines: 1,
+                style: const TextStyle(
+                    fontFamily: FontRes.medium,
+                    fontSize: 11.5,
+                    color: ColorRes.textMuted),
+              ),
+            ),
           ],
         ),
       ),
+    );
+  }
+
+  Widget _line(IconData icon, Color color, String text) {
+    return Row(
+      children: [
+        Container(
+          height: 34,
+          width: 34,
+          decoration: BoxDecoration(
+              color: color.withValues(alpha: 0.11),
+              borderRadius: BorderRadius.circular(11)),
+          child: Icon(icon, size: 18, color: color),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: Text(
+            text,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+            style: const TextStyle(
+                fontFamily: FontRes.medium,
+                fontSize: 13.5,
+                height: 1.35,
+                color: ColorRes.textPrimary),
+          ),
+        ),
+      ],
     );
   }
 }

@@ -2,6 +2,7 @@ import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/screen/profile_screen/profile_screen_controller.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
+import 'package:doctor_flutter/utils/style_res.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -13,24 +14,18 @@ class Languages extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: ColorRes.snowDrift,
+      decoration: SectionStyle.decoration,
+      clipBehavior: Clip.antiAlias,
       width: double.infinity,
-      padding: const EdgeInsets.all(10),
-      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(16),
+      margin: SectionStyle.margin,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(
             height: 5,
           ),
-          Text(
-            S.current.languages.toUpperCase(),
-            style: const TextStyle(
-                fontSize: 14,
-                fontFamily: FontRes.semiBold,
-                color: ColorRes.charcoalGrey,
-                letterSpacing: 1),
-          ),
+          Text(S.current.languages, style: SectionStyle.title),
           const SizedBox(
             height: 10,
           ),
@@ -43,11 +38,11 @@ class Languages extends StatelessWidget {
                       0,
                   (index) {
                     return Container(
-                      margin: const EdgeInsets.all(3),
+                      margin: const EdgeInsetsDirectional.only(end: 8, bottom: 8),
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 20, vertical: 7),
+                          horizontal: 14, vertical: 7),
                       decoration: BoxDecoration(
-                          color: ColorRes.softPeach,
+                          color: ColorRes.primarySoft,
                           borderRadius: BorderRadius.circular(30)),
                       child: Text(
                         controller.doctorData?.languagesSpoken
@@ -55,7 +50,8 @@ class Languages extends StatelessWidget {
                                 .toString() ??
                             '',
                         style: const TextStyle(
-                            color: ColorRes.tuftsBlue,
+                            color: ColorRes.primary,
+                            fontSize: 13,
                             fontFamily: FontRes.semiBold),
                       ),
                     );

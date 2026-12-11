@@ -161,6 +161,7 @@ class LoginScreenController extends GetxController {
         },
         forgotController: forgotController,
       ),
+      isScrollControlled: true,
     );
   }
 

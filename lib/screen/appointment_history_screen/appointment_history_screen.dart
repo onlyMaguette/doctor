@@ -1,14 +1,15 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:doctor_flutter/common/brand.dart';
 import 'package:doctor_flutter/common/common_fun.dart';
+import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:doctor_flutter/common/custom_ui.dart';
 import 'package:doctor_flutter/common/top_bar_area.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/model/appointment/appointment_request.dart';
 import 'package:doctor_flutter/screen/appointment_history_screen/appointment_history_screen_controller.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
-import 'package:doctor_flutter/utils/const_res.dart';
 import 'package:doctor_flutter/utils/extention.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
+import 'package:doctor_flutter/utils/style_res.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -19,213 +20,114 @@ class AppointmentHistoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(AppointmentHistoryScreenController());
     return Scaffold(
+      backgroundColor: ColorRes.background,
       body: Column(
         children: [
           TopBarArea(title: S.current.appointmentHistory),
           Expanded(
-            child: SafeArea(
-              top: false,
-              child: GetBuilder(
-                init: controller,
-                builder: (context) {
-                  return controller.isLoading
-                      ? CustomUi.loaderWidget()
-                      : controller.appointmentData == null ||
-                              controller.appointmentData!.isEmpty
-                          ? CustomUi.noData(
-                              message:
-                                  '${S.current.no} ${S.current.appointmentHistory}')
-                          : ListView.builder(
-                              controller: controller.scrollController,
-                              itemCount:
-                                  controller.appointmentData?.length ?? 0,
-                              padding: EdgeInsets.zero,
-                              itemBuilder: (context, index) {
-                                AppointmentData? appointmentData =
-                                    controller.appointmentData?[index];
-                                return Column(
-                                  children: [
-                                    InkWell(
-                                      onTap: () =>
-                                          controller.onAppointmentCardTap(
-                                              appointmentData),
-                                      child: Container(
-                                        padding: const EdgeInsets.all(7),
-                                        margin: const EdgeInsets.only(
-                                          top: 5,
-                                          left: 15,
-                                          right: 15,
-                                        ),
-                                        decoration: const BoxDecoration(
-                                          color: ColorRes.whiteSmoke,
-                                          borderRadius: BorderRadius.vertical(
-                                            top: Radius.circular(15),
-                                          ),
-                                        ),
+            child: GetBuilder(
+              init: controller,
+              builder: (_) {
+                return controller.isLoading
+                    ? CustomUi.loaderWidget()
+                    : controller.appointmentData == null || controller.appointmentData!.isEmpty
+                        ? CustomUi.noData(message: '${S.current.no} ${S.current.appointmentHistory}', icon: Icons.history_rounded)
+                        : ListView.builder(
+                            controller: controller.scrollController,
+                            itemCount: controller.appointmentData?.length ?? 0,
+                            padding: EdgeInsets.only(top: 16, bottom: MediaQuery.paddingOf(context).bottom + 16),
+                            itemBuilder: (context, index) {
+                              AppointmentData? appointmentData = controller.appointmentData?[index];
+                              final int? status = appointmentData?.status;
+                              final Color statusColor = status == 0
+                                  ? ColorRes.primary
+                                  : status == 1
+                                      ? ColorRes.mangoOrange
+                                      : status == 2
+                                          ? ColorRes.success
+                                          : status == 3
+                                              ? ColorRes.textSecondary
+                                              : ColorRes.danger;
+                              final String statusLabel = status == 0
+                                  ? S.current.waitingForConfirmation
+                                  : status == 1
+                                      ? S.current.accepted
+                                      : status == 2
+                                          ? S.current.completed
+                                          : status == 3
+                                              ? S.current.declined
+                                              : S.current.cancelled;
+                              return FadeSlideIn(
+                                delayMs: index.clamp(0, 8) * 40,
+                                child: Container(
+                                  margin: const EdgeInsets.fromLTRB(20, 0, 20, 12),
+                                  decoration: StyleRes.card(radius: 20),
+                                  clipBehavior: Clip.antiAlias,
+                                  child: Material(
+                                    color: Colors.transparent,
+                                    child: InkWell(
+                                      onTap: () => controller.onAppointmentCardTap(appointmentData),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(12),
                                         child: Row(
                                           children: [
-                                            ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(15),
-                                              child: appointmentData?.user
-                                                              ?.profileImage ==
-                                                          null ||
-                                                      appointmentData!.user!
-                                                          .profileImage!.isEmpty
-                                                  ? CustomUi.userPlaceHolder(
-                                                      height: 70,
-                                                      male: appointmentData
-                                                              ?.user?.gender ??
-                                                          0,
-                                                    )
-                                                  : CachedNetworkImage(
-                                                      imageUrl:
-                                                          '${ConstRes.itemBaseURL}${appointmentData.user?.profileImage}',
-                                                      height: 70,
-                                                      width: 70,
-                                                      fit: BoxFit.cover,
-                                                      errorWidget: (context,
-                                                          error, stackTrace) {
-                                                        return CustomUi
-                                                            .userPlaceHolder(
-                                                          height: 70,
-                                                          male: appointmentData
-                                                                  .user
-                                                                  ?.gender ??
-                                                              0,
-                                                        );
-                                                      },
-                                                    ),
-                                            ),
-                                            const SizedBox(
-                                              width: 10,
-                                            ),
+                                            AppAvatar(name: appointmentData?.user?.fullname, image: appointmentData?.user?.profileImage, size: 60, radius: 19),
+                                            const SizedBox(width: 14),
                                             Expanded(
                                               child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
+                                                crossAxisAlignment: CrossAxisAlignment.start,
+                                                mainAxisAlignment: MainAxisAlignment.center,
                                                 children: [
                                                   Text(
-                                                    appointmentData
-                                                            ?.user?.fullname ??
-                                                        S.current.unKnown,
+                                                    appointmentData?.user?.fullname ?? S.current.unKnown,
+                                                    maxLines: 1,
                                                     style: const TextStyle(
-                                                        color: ColorRes
-                                                            .charcoalGrey,
-                                                        fontFamily:
-                                                            FontRes.extraBold,
-                                                        fontSize: 18,
-                                                        overflow: TextOverflow
-                                                            .ellipsis),
+                                                        color: ColorRes.ink,
+                                                        fontFamily: FontRes.bold,
+                                                        fontSize: 15.5,
+                                                        overflow: TextOverflow.ellipsis),
                                                   ),
-                                                  const SizedBox(
-                                                    height: 5,
-                                                  ),
+                                                  const SizedBox(height: 3),
                                                   Text(
-                                                    "${appointmentData?.user?.dob == null ? '0' : CommonFun.calculateAge(appointmentData?.user?.dob ?? '')} ${S.current.years}: ${appointmentData?.user?.gender == 1 ? S.current.male : S.current.feMale}",
+                                                    "${appointmentData?.user?.dob == null ? '0' : CommonFun.calculateAge(appointmentData?.user?.dob ?? '')} ${S.current.years} · ${appointmentData?.user?.gender == 1 ? S.current.male : S.current.feMale}",
+                                                    maxLines: 1,
                                                     style: const TextStyle(
-                                                        fontFamily:
-                                                            FontRes.medium,
-                                                        color: ColorRes
-                                                            .battleshipGrey,
-                                                        fontSize: 13,
-                                                        overflow: TextOverflow
-                                                            .ellipsis),
+                                                        fontFamily: FontRes.medium,
+                                                        color: ColorRes.textSecondary,
+                                                        fontSize: 12.5,
+                                                        overflow: TextOverflow.ellipsis),
                                                   ),
-                                                  const SizedBox(
-                                                    height: 5,
-                                                  ),
+                                                  const SizedBox(height: 2),
                                                   Text(
-                                                    // (appointmentData
-                                                    //             ?.createdAt ??
-                                                    //         createdDate)
-                                                    //     .dateParse(
-                                                    //         ddMmmYyyyEeeHhMmA),
-
                                                     '${(appointmentData?.date ?? '').appointmentDate} ${(appointmentData?.time ?? '').appointmentTime}',
+                                                    maxLines: 1,
                                                     style: const TextStyle(
-                                                        fontFamily:
-                                                            FontRes.medium,
-                                                        color: ColorRes
-                                                            .battleshipGrey,
-                                                        fontSize: 13,
-                                                        overflow: TextOverflow
-                                                            .ellipsis),
-                                                  )
+                                                        fontFamily: FontRes.medium,
+                                                        color: ColorRes.textSecondary,
+                                                        fontSize: 12.5,
+                                                        overflow: TextOverflow.ellipsis),
+                                                  ),
+                                                  const SizedBox(height: 8),
+                                                  AppStatusChip(label: statusLabel, color: statusColor),
                                                 ],
                                               ),
+                                            ),
+                                            Icon(
+                                              Directionality.of(context) == TextDirection.rtl
+                                                  ? Icons.chevron_left_rounded
+                                                  : Icons.chevron_right_rounded,
+                                              color: ColorRes.textMuted,
                                             ),
                                           ],
                                         ),
                                       ),
                                     ),
-                                    Container(
-                                      height: 40,
-                                      width: double.infinity,
-                                      decoration: BoxDecoration(
-                                        color: (appointmentData?.status == 0
-                                                ? ColorRes.havelockBlue
-                                                : appointmentData?.status == 1
-                                                    ? ColorRes.mangoOrange
-                                                    : appointmentData?.status ==
-                                                            2
-                                                        ? ColorRes.mediumGreen
-                                                        : appointmentData
-                                                                    ?.status ==
-                                                                3
-                                                            ? ColorRes
-                                                                .charcoalGrey
-                                                            : ColorRes.lightRed)
-                                            .withValues(alpha: 0.2),
-                                        borderRadius:
-                                            const BorderRadius.vertical(
-                                          bottom: Radius.circular(15),
-                                        ),
-                                      ),
-                                      padding: const EdgeInsets.only(right: 15),
-                                      margin: const EdgeInsets.only(
-                                        bottom: 5,
-                                        left: 15,
-                                        right: 15,
-                                      ),
-                                      alignment: Alignment.centerRight,
-                                      child: Text(
-                                        appointmentData?.status == 0
-                                            ? S.current.waitingForConfirmation
-                                            : appointmentData?.status == 1
-                                                ? S.current.accepted
-                                                : appointmentData?.status == 2
-                                                    ? S.current.completed
-                                                    : appointmentData?.status ==
-                                                            3
-                                                        ? S.current.declined
-                                                        : S.current.cancelled,
-                                        style: TextStyle(
-                                          color: appointmentData?.status == 0
-                                              ? ColorRes.havelockBlue
-                                              : appointmentData?.status == 1
-                                                  ? ColorRes.mangoOrange
-                                                  : appointmentData?.status == 2
-                                                      ? ColorRes.mediumGreen
-                                                      : appointmentData
-                                                                  ?.status ==
-                                                              3
-                                                          ? ColorRes
-                                                              .charcoalGrey
-                                                          : ColorRes.lightRed,
-                                          fontSize: 15,
-                                          fontFamily: FontRes.medium,
-                                        ),
-                                      ),
-                                    )
-                                  ],
-                                );
-                              },
-                            );
-                },
-              ),
+                                  ),
+                                ),
+                              );
+                            },
+                          );
+              },
             ),
           )
         ],

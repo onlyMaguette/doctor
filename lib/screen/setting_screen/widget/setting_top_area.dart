@@ -22,9 +22,14 @@ class SettingTopArea extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: ColorRes.whiteSmoke,
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
+      margin: const EdgeInsets.symmetric(horizontal: 20),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+      decoration: BoxDecoration(
+        color: ColorRes.white,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: ColorRes.border),
+      ),
       child: Row(
         children: [
           Expanded(
@@ -34,45 +39,48 @@ class SettingTopArea extends StatelessWidget {
                 Text(
                   title,
                   style: const TextStyle(
-                      fontFamily: FontRes.medium,
-                      fontSize: 15,
-                      color: ColorRes.charcoalGrey),
+                      fontFamily: FontRes.bold,
+                      fontSize: 14.5,
+                      color: ColorRes.ink),
                 ),
                 const SizedBox(
                   height: 5,
                 ),
                 Text(
-                  title2,
+                  title2.replaceAll('\n', ' '),
                   style: const TextStyle(
-                      fontSize: 12.5, color: ColorRes.mediumGrey),
+                      fontSize: 12.5, height: 1.4, color: ColorRes.textSecondary),
                 )
               ],
             ),
           ),
+          const SizedBox(width: 12),
           InkWell(
             borderRadius: BorderRadius.circular(30),
             onTap: onTap,
             child: AnimatedContainer(
-              height: 25,
-              width: 40,
-              padding: const EdgeInsets.symmetric(horizontal: 3.5),
+              height: 30,
+              width: 52,
+              padding: const EdgeInsets.symmetric(horizontal: 3),
               alignment: alignment,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(30),
                 gradient: enable
                     ? StyleRes.linearGradient
                     : const LinearGradient(
-                        colors: [ColorRes.grey, ColorRes.grey],
+                        colors: [ColorRes.lightGrey, ColorRes.lightGrey],
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter),
               ),
               duration: const Duration(milliseconds: 250),
+              curve: Curves.easeOutCubic,
               child: Container(
-                height: 19,
-                width: 19,
-                decoration: const BoxDecoration(
+                height: 24,
+                width: 24,
+                decoration: BoxDecoration(
                   color: ColorRes.white,
                   shape: BoxShape.circle,
+                  boxShadow: [BoxShadow(color: ColorRes.ink.withValues(alpha: 0.15), blurRadius: 4, offset: const Offset(0, 1))],
                 ),
               ),
             ),

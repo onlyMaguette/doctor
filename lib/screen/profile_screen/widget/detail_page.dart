@@ -1,3 +1,4 @@
+import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/model/doctorProfile/registration/registration.dart';
 import 'package:doctor_flutter/screen/profile_screen/profile_screen_controller.dart';
@@ -7,6 +8,7 @@ import 'package:doctor_flutter/screen/profile_screen/widget/service_text.dart';
 import 'package:doctor_flutter/screen/service_location_screen/widget/add_service_location.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
+import 'package:doctor_flutter/utils/style_res.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -37,24 +39,18 @@ class AboutDr extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: ColorRes.snowDrift,
+      decoration: SectionStyle.decoration,
+      clipBehavior: Clip.antiAlias,
       width: double.infinity,
-      padding: const EdgeInsets.all(10),
-      margin: const EdgeInsets.only(bottom: 10),
+      padding: const EdgeInsets.all(16),
+      margin: SectionStyle.margin,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const SizedBox(
             height: 5,
           ),
-          Text(
-            S.current.aboutDr.toUpperCase(),
-            style: const TextStyle(
-                fontSize: 14,
-                fontFamily: FontRes.semiBold,
-                color: ColorRes.charcoalGrey,
-                letterSpacing: 1),
-          ),
+          Text(S.current.aboutDr, style: SectionStyle.title),
           const SizedBox(
             height: 10,
           ),
@@ -63,8 +59,7 @@ class AboutDr extends StatelessWidget {
             builder: (context) {
               return Text(
                 controller.doctorData?.aboutYouself ?? S.current.noData,
-                style:
-                    const TextStyle(color: ColorRes.mediumGrey, fontSize: 15),
+                style: const TextStyle(color: ColorRes.textSecondary, fontSize: 14, height: 1.55),
               );
             },
           ),
@@ -85,13 +80,14 @@ class Service extends StatelessWidget {
       init: controller,
       builder: (context) {
         return Container(
-          color: ColorRes.snowDrift,
-          margin: const EdgeInsets.only(bottom: 10),
+          decoration: SectionStyle.decoration,
+          clipBehavior: Clip.antiAlias,
+          margin: SectionStyle.margin,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ServiceHeading(
-                heading: S.current.services.toUpperCase(),
+                heading: S.current.services,
                 onManageTap: () {
                   controller.navigateServiceScreen(type: 0);
                 },
@@ -121,7 +117,7 @@ class Service extends StatelessWidget {
                     ? true
                     : false,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: InkWell(
                     onTap: () {
                       controller.onShowMoreTap();
@@ -165,13 +161,14 @@ class Expertise extends StatelessWidget {
       init: controller,
       builder: (context) {
         return Container(
-          color: ColorRes.snowDrift,
-          margin: const EdgeInsets.only(bottom: 10),
+          decoration: SectionStyle.decoration,
+          clipBehavior: Clip.antiAlias,
+          margin: SectionStyle.margin,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ServiceHeading(
-                heading: S.current.expertise.toUpperCase(),
+                heading: S.current.expertise,
                 onManageTap: () {
                   controller.navigateServiceScreen(type: 1);
                 },
@@ -203,7 +200,7 @@ class Expertise extends StatelessWidget {
                     ? true
                     : false,
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
                   child: InkWell(
                     onTap: () {
                       controller.onShowMoreTap();
@@ -244,8 +241,9 @@ class ServiceLocation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: ColorRes.snowDrift,
-      margin: const EdgeInsets.only(bottom: 10),
+      decoration: SectionStyle.decoration,
+      clipBehavior: Clip.antiAlias,
+      margin: SectionStyle.margin,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -253,7 +251,7 @@ class ServiceLocation extends StatelessWidget {
               init: controller,
               builder: (context) {
                 return ServiceHeading(
-                  heading: S.current.servicesLocation.toUpperCase(),
+                  heading: S.current.servicesLocation,
                   onManageTap: controller.navigateServiceLocationScreen,
                   isManageVisible:
                       controller.doctorData?.serviceLocations == null ||
@@ -301,23 +299,24 @@ class ServiceLocation extends StatelessWidget {
                       );
                     },
                     child: Container(
-                      color: index % 2 == 0
-                          ? ColorRes.whiteSmoke
-                          : ColorRes.snowDrift,
+                      decoration: const BoxDecoration(
+                          border: Border(top: BorderSide(color: ColorRes.border))),
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 10, vertical: 10),
+                          horizontal: 16, vertical: 12),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Row(
                             children: [
+                              const AppIconBadge(icon: Icons.local_hospital_rounded, size: 34),
+                              const SizedBox(width: 12),
                               Expanded(
                                 child: Text(
                                   serviceLocations?.hospitalTitle ?? '',
                                   style: const TextStyle(
                                       fontSize: 15,
                                       fontFamily: FontRes.bold,
-                                      color: ColorRes.davyGrey,
+                                      color: ColorRes.ink,
                                       overflow: TextOverflow.ellipsis),
                                 ),
                               ),
@@ -325,8 +324,8 @@ class ServiceLocation extends StatelessWidget {
                                 Directionality.of(context) == TextDirection.rtl
                                     ? Icons.keyboard_arrow_left_rounded
                                     : Icons.keyboard_arrow_right_rounded,
-                                color: ColorRes.tuftsBlue,
-                                size: 30,
+                                color: ColorRes.textMuted,
+                                size: 26,
                               )
                             ],
                           ),
@@ -334,8 +333,9 @@ class ServiceLocation extends StatelessWidget {
                             serviceLocations?.hospitalAddress ??
                                 S.current.noAddressFound,
                             style: const TextStyle(
-                              fontSize: 14,
-                              color: ColorRes.davyGrey,
+                              fontSize: 13,
+                              color: ColorRes.textSecondary,
+                              height: 1.4,
                               overflow: TextOverflow.ellipsis,
                             ),
                             maxLines: 2,

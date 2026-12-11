@@ -22,13 +22,14 @@ class ShimmerScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Shimmer.fromColors(
-      baseColor: ColorRes.mercury,
-      highlightColor: ColorRes.blueLagoon,
+      baseColor: ColorRes.softPeach,
+      highlightColor: ColorRes.white,
+      period: const Duration(milliseconds: 1300),
       child: Container(
         width: width,
         height: height,
         decoration: ShapeDecoration(
-          color: ColorRes.mercury,
+          color: ColorRes.softPeach,
           shape: shapeBorder,
         ),
       ),

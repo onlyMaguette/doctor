@@ -1,3 +1,4 @@
+import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:doctor_flutter/common/common_fun.dart';
 import 'package:doctor_flutter/common/custom_ui.dart';
 import 'package:doctor_flutter/common/text_button_custom.dart';
@@ -5,7 +6,6 @@ import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/model/appointment_slot/appointment_slot.dart';
 import 'package:doctor_flutter/model/doctorProfile/registration/registration.dart';
 import 'package:doctor_flutter/service/api_service.dart';
-import 'package:doctor_flutter/utils/asset_res.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
 import 'package:flutter/material.dart';
@@ -31,32 +31,31 @@ class _AddSlotDialogState extends State<AddSlotDialog> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      backgroundColor: ColorRes.white,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-      child: AspectRatio(
-        aspectRatio: 0.9,
+      insetPadding: const EdgeInsets.symmetric(horizontal: 32),
+      child: SingleChildScrollView(
         child: Container(
-          padding: const EdgeInsets.all(15),
+          padding: const EdgeInsets.fromLTRB(22, 24, 22, 20),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              const SizedBox(
-                height: 10,
-              ),
+              const AppIconBadge(icon: Icons.more_time_rounded, size: 56),
+              const SizedBox(height: 14),
               Text(
-                '${S.current.addSlot} ( ${CommonFun.getDays(widget.daysIndex)} )',
+                '${S.current.addSlot} (${CommonFun.getDays(widget.daysIndex)})',
+                textAlign: TextAlign.center,
                 style: const TextStyle(
                   fontFamily: FontRes.bold,
                   fontSize: 18,
-                  color: ColorRes.tuftsBlue,
+                  color: ColorRes.ink,
                 ),
               ),
-              const Spacer(),
+              const SizedBox(height: 22),
               Text(
                 S.of(context).selectTime,
                 style: const TextStyle(
-                  fontFamily: FontRes.medium,
-                  fontSize: 15,
-                  color: ColorRes.davyGrey,
+                  fontFamily: FontRes.semiBold,
+                  fontSize: 13.5,
+                  color: ColorRes.textSecondary,
                 ),
               ),
               const SizedBox(
@@ -92,38 +91,34 @@ class _AddSlotDialogState extends State<AddSlotDialog> {
                   width: 150,
                   decoration: BoxDecoration(
                       color: ColorRes.silverChalice.withValues(alpha: 0.2),
-                      borderRadius: BorderRadius.circular(5)),
+                      borderRadius: BorderRadius.circular(8)),
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Row(
                       children: [
-                        Image.asset(
-                          AssetRes.icCalender,
-                          height: 25,
-                          width: 25,
-                        ),
+                        const Icon(Icons.schedule_rounded, color: ColorRes.primary, size: 22),
                         const SizedBox(
                           width: 15,
                         ),
                         Text(
                           time,
                           style: const TextStyle(
-                              fontFamily: FontRes.semiBold,
-                              fontSize: 15,
-                              color: ColorRes.smokeyGrey),
+                              fontFamily: FontRes.bold,
+                              fontSize: 16,
+                              color: ColorRes.ink),
                         )
                       ],
                     ),
                   ),
                 ),
               ),
-              const Spacer(),
+              const SizedBox(height: 18),
               Text(
                 S.of(context).slotLimit,
                 style: const TextStyle(
-                  fontFamily: FontRes.medium,
-                  fontSize: 15,
-                  color: ColorRes.davyGrey,
+                  fontFamily: FontRes.semiBold,
+                  fontSize: 13.5,
+                  color: ColorRes.textSecondary,
                 ),
               ),
               const SizedBox(
@@ -134,21 +129,22 @@ class _AddSlotDialogState extends State<AddSlotDialog> {
                 width: 150,
                 decoration: BoxDecoration(
                     color: ColorRes.silverChalice.withValues(alpha: 0.2),
-                    borderRadius: BorderRadius.circular(5)),
+                    borderRadius: BorderRadius.circular(8)),
                 padding: const EdgeInsets.symmetric(horizontal: 15),
                 alignment: Alignment.center,
                 child: DropdownButton<String>(
                   isExpanded: true,
                   menuMaxHeight: 150,
                   value: slotLimit,
-                  icon: const SizedBox(),
+                  icon: const Icon(Icons.keyboard_arrow_down_rounded, color: ColorRes.primary),
                   elevation: 16,
-                  borderRadius: BorderRadius.circular(10),
+                  borderRadius: BorderRadius.circular(14),
                   alignment: Alignment.center,
                   style: const TextStyle(
-                      fontFamily: FontRes.semiBold,
-                      fontSize: 15,
-                      color: ColorRes.smokeyGrey),
+                      fontFamily: FontRes.bold,
+                      fontSize: 16,
+                      color: ColorRes.ink),
+                  dropdownColor: ColorRes.white,
                   underline: const SizedBox(),
                   onChanged: (String? value) {
                     slotLimit = value ?? '1';
@@ -171,7 +167,7 @@ class _AddSlotDialogState extends State<AddSlotDialog> {
                   }).toList(),
                 ),
               ),
-              const Spacer(),
+              const SizedBox(height: 24),
               TextButtonCustom(
                 onPressed: () {
                   CustomUi.loader();

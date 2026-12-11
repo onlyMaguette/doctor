@@ -8,6 +8,7 @@ import 'package:doctor_flutter/screen/appointment_slots_screen/appointment_slots
 import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
 import 'package:doctor_flutter/utils/update_res.dart';
+import 'package:doctor_flutter/utils/style_res.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -18,7 +19,7 @@ class AppointmentSlotsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(AppointmentSlotsScreenController());
     return Scaffold(
-      backgroundColor: ColorRes.white,
+      backgroundColor: ColorRes.background,
       body: Column(
         children: [
           TopBarArea(title: S.current.appointmentSlots),
@@ -47,17 +48,18 @@ class AppointmentSlotsScreen extends StatelessWidget {
             ? CustomUi.loaderWidget()
             : SafeArea(
                 top: false,
+                minimum: const EdgeInsets.only(bottom: 16),
                 child: ListView.builder(
                   itemCount: controller.appointmentSlot.length,
                   primary: false,
                   shrinkWrap: true,
-                  padding: EdgeInsets.zero,
+                  padding: const EdgeInsets.only(top: 4),
                   itemBuilder: (context, weekIndex) {
                     return Container(
-                      color: ColorRes.snowDrift,
-                      margin: const EdgeInsets.symmetric(vertical: 7),
+                      decoration: SectionStyle.decoration,
+                      margin: SectionStyle.margin,
                       width: double.infinity,
-                      padding: const EdgeInsets.all(10),
+                      padding: const EdgeInsets.fromLTRB(16, 10, 10, 12),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -70,22 +72,27 @@ class AppointmentSlotsScreen extends StatelessWidget {
                               Text(
                                 controller.appointmentSlot[weekIndex].name,
                                 style: const TextStyle(
-                                  fontFamily: FontRes.semiBold,
-                                  fontSize: 14,
-                                  letterSpacing: 0.5,
-                                  color: ColorRes.charcoalGrey,
+                                  fontFamily: FontRes.bold,
+                                  fontSize: 15,
+                                  color: ColorRes.ink,
                                 ),
                               ),
                               const Spacer(),
-                              InkWell(
-                                onTap: () =>
+                              TextButton.icon(
+                                onPressed: () =>
                                     controller.addBtnTap(weekIndex + 1),
-                                child: Text(
+                                style: TextButton.styleFrom(
+                                  visualDensity: VisualDensity.compact,
+                                  backgroundColor: ColorRes.primarySoft,
+                                  shape: const StadiumBorder(),
+                                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                                ),
+                                icon: const Icon(Icons.add_rounded, size: 18),
+                                label: Text(
                                   S.current.add,
                                   style: const TextStyle(
-                                    fontFamily: FontRes.semiBold,
-                                    fontSize: 15,
-                                    color: ColorRes.tuftsBlue,
+                                    fontFamily: FontRes.bold,
+                                    fontSize: 13.5,
                                   ),
                                 ),
                               ),
@@ -113,20 +120,20 @@ class AppointmentSlotsScreen extends StatelessWidget {
                                   time.length,
                                   (index) {
                                     return SizedBox(
-                                      height: 60,
-                                      width: 123,
+                                      height: 64,
+                                      width: 126,
                                       child: Stack(
                                         alignment: Alignment.topRight,
                                         children: [
                                           Container(
                                             width: double.infinity,
-                                            margin: const EdgeInsets.all(7),
+                                            margin: const EdgeInsets.all(6),
                                             padding: const EdgeInsets.symmetric(
-                                                horizontal: 10),
+                                                horizontal: 12),
                                             decoration: BoxDecoration(
-                                              color: ColorRes.seashell,
+                                              color: ColorRes.primarySoft,
                                               borderRadius:
-                                                  BorderRadius.circular(7),
+                                                  BorderRadius.circular(10),
                                             ),
                                             child: Column(
                                               crossAxisAlignment:
@@ -139,9 +146,9 @@ class AppointmentSlotsScreen extends StatelessWidget {
                                                       .convert24HoursInto12Hours(
                                                           time[index]?.time),
                                                   style: const TextStyle(
-                                                    color: ColorRes.tuftsBlue,
+                                                    color: ColorRes.primaryDark,
                                                     fontFamily: FontRes.bold,
-                                                    fontSize: 15,
+                                                    fontSize: 14,
                                                   ),
                                                 ),
                                                 const SizedBox(
@@ -162,15 +169,16 @@ class AppointmentSlotsScreen extends StatelessWidget {
                                             onTap: () => controller
                                                 .deleteSlot(time[index]),
                                             child: Container(
-                                              width: 25,
-                                              height: 25,
-                                              decoration: const BoxDecoration(
-                                                  color: ColorRes.charcoalGrey,
+                                              width: 24,
+                                              height: 24,
+                                              decoration: BoxDecoration(
+                                                  color: ColorRes.white,
+                                                  border: Border.all(color: ColorRes.border),
                                                   shape: BoxShape.circle),
                                               child: const Icon(
                                                 Icons.close_rounded,
-                                                color: ColorRes.white,
-                                                size: 17,
+                                                color: ColorRes.danger,
+                                                size: 15,
                                               ),
                                             ),
                                           )

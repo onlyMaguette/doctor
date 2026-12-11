@@ -1,3 +1,4 @@
+import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:doctor_flutter/common/doctor_reg_button.dart';
 import 'package:doctor_flutter/common/mobile_number_box.dart';
 import 'package:doctor_flutter/common/top_bar_area.dart';
@@ -21,6 +22,7 @@ class StartingProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(StartingProfileScreenController(doctorData));
     return Scaffold(
+      backgroundColor: ColorRes.white,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -36,108 +38,100 @@ class StartingProfileScreen extends StatelessWidget {
     );
   }
 
+  Widget _label(String text) {
+    return Padding(
+      padding: const EdgeInsetsDirectional.only(start: 2, bottom: 8, top: 18),
+      child: Text(
+        text,
+        style: const TextStyle(fontFamily: FontRes.semiBold, fontSize: 14, color: ColorRes.textPrimary),
+      ),
+    );
+  }
+
   Widget _yourName(StartingProfileScreenController controller) {
     return Expanded(
       child: SingleChildScrollView(
-        child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 15),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(height: 10),
-              Text(
-                S.current.mobileNumber,
-                style: const TextStyle(fontFamily: FontRes.regular, fontSize: 15, color: ColorRes.battleshipGrey),
+        keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+        padding: const EdgeInsets.fromLTRB(20, 8, 20, 20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SizedBox(height: 8),
+            const AppStepIndicator(step: 0),
+            _label(S.current.mobileNumber),
+            Container(
+              height: 54,
+              clipBehavior: Clip.antiAlias,
+              decoration: BoxDecoration(
+                color: ColorRes.aquaHaze,
+                borderRadius: BorderRadius.circular(14),
+                border: Border.all(color: ColorRes.border),
               ),
-              const SizedBox(height: 10),
-              Container(
-                height: 48,
-                decoration: BoxDecoration(
-                  color: ColorRes.aquaHaze,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: TextField(
-                  controller: controller.phoneController,
-                  decoration: InputDecoration(
-                    border: InputBorder.none,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 10),
-                    prefixIcon: MobileNumberBox(
-                      onSelectedCountry: controller.onSelectedCountry,
-                      selectedCountry: controller.selectCountry,
-                    ),
+              child: TextField(
+                controller: controller.phoneController,
+                decoration: InputDecoration(
+                  border: InputBorder.none,
+                  enabledBorder: InputBorder.none,
+                  focusedBorder: InputBorder.none,
+                  filled: false,
+                  contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+                  prefixIcon: MobileNumberBox(
+                    onSelectedCountry: controller.onSelectedCountry,
+                    selectedCountry: controller.selectCountry,
                   ),
-                  textAlignVertical: TextAlignVertical.center,
-                  cursorColor: ColorRes.darkJungleGreen,
-                  keyboardType: TextInputType.number,
-                  onTapOutside: (event) {
-                    return FocusManager.instance.primaryFocus?.unfocus();
-                  },
-                  style: const TextStyle(fontFamily: FontRes.bold, fontSize: 15, color: ColorRes.charcoalGrey),
                 ),
+                textAlignVertical: TextAlignVertical.center,
+                cursorColor: ColorRes.primary,
+                keyboardType: TextInputType.number,
+                onTapOutside: (event) {
+                  return FocusManager.instance.primaryFocus?.unfocus();
+                },
+                style: const TextStyle(fontFamily: FontRes.bold, fontSize: 15, color: ColorRes.textPrimary),
               ),
-              const SizedBox(
-                height: 15,
-              ),
-              Text(
-                S.current.selectCountry,
-                style: const TextStyle(
-                  fontFamily: FontRes.regular,
-                  fontSize: 15,
-                ),
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              InkWell(
+            ),
+            _label(S.current.selectCountry),
+            Material(
+              color: ColorRes.aquaHaze,
+              borderRadius: BorderRadius.circular(14),
+              child: InkWell(
+                borderRadius: BorderRadius.circular(14),
                 onTap: () => controller.countryBottomSheet(controller),
                 child: Container(
-                  height: 45,
+                  height: 54,
                   width: double.infinity,
-                  alignment: Alignment.centerLeft,
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  padding: const EdgeInsets.symmetric(horizontal: 14),
                   decoration: BoxDecoration(
-                    color: ColorRes.whiteSmoke,
-                    borderRadius: BorderRadius.circular(10),
+                    borderRadius: BorderRadius.circular(14),
+                    border: Border.all(color: ColorRes.border),
                   ),
                   child: Row(
                     children: [
-                      Text(
-                        controller.selectCountry?.countryName ?? '',
-                        style: const TextStyle(fontFamily: FontRes.bold, fontSize: 15, color: ColorRes.charcoalGrey),
+                      const Icon(Icons.public_rounded, size: 20, color: ColorRes.primary),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Text(
+                          controller.selectCountry?.countryName ?? '',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(fontFamily: FontRes.bold, fontSize: 15, color: ColorRes.textPrimary),
+                        ),
                       ),
-                      const Spacer(),
-                      const Icon(
-                        Icons.arrow_drop_down,
-                        color: ColorRes.charcoalGrey,
-                        size: 30,
-                      )
+                      const Icon(Icons.keyboard_arrow_down_rounded, color: ColorRes.textMuted, size: 26)
                     ],
                   ),
                 ),
               ),
-              const SizedBox(
-                height: 25,
-              ),
-              Text(
-                S.current.selectGender,
-                style: const TextStyle(
-                  fontFamily: FontRes.regular,
-                  fontSize: 16,
-                ),
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-              GetBuilder<StartingProfileScreenController>(
-                id: kSelectGender,
-                init: controller,
-                builder: (controller) => DropDownMenu(
-                    items: controller.genders,
-                    initialValue: controller.selectGender,
-                    onChange: controller.onGenderChange),
-              ),
-            ],
-          ),
+            ),
+            _label(S.current.selectGender),
+            GetBuilder<StartingProfileScreenController>(
+              id: kSelectGender,
+              init: controller,
+              builder: (controller) => DropDownMenu(
+                  items: controller.genders,
+                  initialValue: controller.selectGender,
+                  onChange: controller.onGenderChange),
+            ),
+          ],
         ),
       ),
     );

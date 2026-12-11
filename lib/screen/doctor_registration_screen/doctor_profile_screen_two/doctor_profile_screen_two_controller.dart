@@ -47,17 +47,14 @@ class DoctorProfileScreenTwoController extends GetxController {
     unFocusFiled();
     CustomUi.loader();
     ApiService.instance
-        .updateDoctorDetails(
-            aboutYourself: aboutController.text,
-            educationalJourney: educationController.text)
+        .updateDoctorDetails(aboutYourself: aboutController.text, educationalJourney: educationController.text)
         .then((value) {
       if (value.status == true) {
         Get.back();
         if (Get.arguments == null) {
           navigateRoot();
         }
-        CustomUi.snackBar(
-            iconData: Icons.person, message: value.message, positive: true);
+        CustomUi.snackBar(iconData: Icons.person, message: value.message, positive: true);
       } else {
         Get.back();
         CustomUi.snackBar(iconData: Icons.person, message: value.message);
@@ -66,8 +63,7 @@ class DoctorProfileScreenTwoController extends GetxController {
   }
 
   void navigateRoot() {
-    if (userData?.onlineConsultation == 0 &&
-        userData?.clinicConsultation == 0) {
+    if (userData?.onlineConsultation == 0 && userData?.clinicConsultation == 0) {
       Get.off(() => const DoctorProfileScreenThree());
     } else {
       Get.offAll(() => const RegistrationSuccessfulScreen());
@@ -78,8 +74,7 @@ class DoctorProfileScreenTwoController extends GetxController {
     await prefService.init();
     userData = prefService.getRegistrationData();
     aboutController = TextEditingController(text: userData?.aboutYouself ?? '');
-    educationController =
-        TextEditingController(text: userData?.educationalJourney ?? '');
+    educationController = TextEditingController(text: userData?.educationalJourney ?? '');
     update();
   }
 }

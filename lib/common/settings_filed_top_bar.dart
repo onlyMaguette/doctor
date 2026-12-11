@@ -13,23 +13,23 @@ class SettingsFiledTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(10.0),
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 14),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title1,
             style: const TextStyle(
-                fontFamily: FontRes.semiBold,
-                color: ColorRes.charcoalGrey,
-                fontSize: 15),
+                fontFamily: FontRes.bold,
+                color: ColorRes.ink,
+                fontSize: 15.5),
           ),
           const SizedBox(
-            height: 10,
+            height: 6,
           ),
           Text(
             title2,
-            style: const TextStyle(color: ColorRes.mediumGrey, fontSize: 14),
+            style: const TextStyle(color: ColorRes.textSecondary, fontSize: 13.5, height: 1.45),
           ),
         ],
       ),

@@ -3,6 +3,7 @@ import 'package:doctor_flutter/common/top_bar_tab.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/screen/message_screen/message_screen_controller.dart';
 import 'package:doctor_flutter/screen/message_screen/widget/message_card.dart';
+import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -12,10 +13,11 @@ class MessageScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(MessageScreenController());
-    return Column(
+    return ColoredBox(
+      color: ColorRes.white,
+      child: Column(
       children: [
         TopBarTab(title: S.current.message),
-        const SizedBox(height: 5),
         GetBuilder(
           init: controller,
           builder: (context) {
@@ -28,6 +30,7 @@ class MessageScreen extends StatelessWidget {
           },
         ),
       ],
+    ),
     );
   }
 }

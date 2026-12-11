@@ -1,15 +1,16 @@
 import 'dart:convert';
 
 import 'package:doctor_flutter/common/animate_expansion.dart';
+import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:doctor_flutter/common/common_fun.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/model/appointment/appointment_request.dart';
 import 'package:doctor_flutter/model/custom/order_summary.dart';
 import 'package:doctor_flutter/model/global/taxes.dart';
-import 'package:doctor_flutter/utils/asset_res.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
 import 'package:doctor_flutter/utils/update_res.dart';
+import 'package:doctor_flutter/utils/style_res.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -29,32 +30,40 @@ class AppointmentDetailCard extends StatelessWidget {
   Widget build(BuildContext context) {
     OrderSummary? summary = OrderSummary.fromJson(jsonDecode(data?.orderSummary ?? ''));
     return Container(
-      margin: const EdgeInsets.all(10),
-      decoration: BoxDecoration(
-        color: ColorRes.snowDrift,
-        borderRadius: BorderRadius.circular(15),
-      ),
+      margin: SectionStyle.margin,
+      clipBehavior: Clip.antiAlias,
+      decoration: SectionStyle.decoration,
       child: Column(
         children: [
-          const SizedBox(
-            height: 10,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(10, 14, 10, 14),
+            child: Row(
+              children: [
+                Expanded(
+                    child: AppointmentCardFiled(
+                        icon: Icons.event_rounded,
+                        title: S.current.date,
+                        desc: CommonFun.dateFormat(data?.date, 2))),
+                Expanded(
+                    child: AppointmentCardFiled(
+                        icon: Icons.schedule_rounded,
+                        title: S.current.time,
+                        desc: CommonFun.convert24HoursInto12Hours(data?.time))),
+                Expanded(
+                    child: AppointmentCardFiled(
+                        icon: data?.type == 0 ? Icons.videocam_rounded : Icons.local_hospital_rounded,
+                        title: S.current.type,
+                        desc: data?.type == 0 ? S.current.online : S.current.atClinic)),
+              ],
+            ),
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: [
-              AppointmentCardFiled(title: S.current.date, desc: CommonFun.dateFormat(data?.date, 2)),
-              AppointmentCardFiled(title: S.current.time, desc: CommonFun.convert24HoursInto12Hours(data?.time)),
-              AppointmentCardFiled(
-                  title: S.current.type, desc: data?.type == 0 ? S.current.online : S.current.atClinic),
-            ],
-          ),
-          const SizedBox(
-            height: 10,
-          ),
+          const Divider(height: 1),
           AnimatedExpansion(
             expand: data?.status == 2 ? (isExpand ?? false) : true,
             child: Column(
               children: [
+                const SizedBox(height: 6),
+
                 /// Service change amount
                 _paymentFiled(title: S.current.consultationCharge, amount: summary.serviceAmount ?? 0),
                 const SizedBox(
@@ -76,7 +85,7 @@ class AppointmentDetailCard extends StatelessWidget {
                 ),
 
                 /// Taxable Amount
-                _paymentFiled(title: S.current.subTotal, amount: summary.subtotal ?? 0, color: ColorRes.softPeach),
+                _paymentFiled(title: S.current.subTotal, amount: summary.subtotal ?? 0),
                 const SizedBox(
                   height: 3,
                 ),
@@ -92,9 +101,7 @@ class AppointmentDetailCard extends StatelessWidget {
                     itemBuilder: (context, index) {
                       Taxes? tax = summary.taxes?[index];
                       return Container(
-                        color: ColorRes.aquaHaze,
-                        margin: const EdgeInsets.only(bottom: 3),
-                        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
@@ -104,12 +111,12 @@ class AppointmentDetailCard extends StatelessWidget {
                                   text: TextSpan(
                                     text: '${tax?.taxTitle} ',
                                     style: const TextStyle(
-                                        fontFamily: FontRes.medium, color: ColorRes.davyGrey, fontSize: 16),
+                                        fontFamily: FontRes.medium, color: ColorRes.textSecondary, fontSize: 14),
                                     children: <TextSpan>[
                                       TextSpan(
                                           text: tax?.type == 0 ? '(${tax?.value ?? ''}$percentage)' : '',
                                           style: const TextStyle(
-                                              fontFamily: FontRes.bold, color: ColorRes.tuftsBlue, fontSize: 13)),
+                                              fontFamily: FontRes.bold, color: ColorRes.primary, fontSize: 12)),
                                     ],
                                   ),
                                 ),
@@ -117,7 +124,7 @@ class AppointmentDetailCard extends StatelessWidget {
                                 Text(
                                   '$dollar${NumberFormat(numberFormat).format(tax?.taxAmount ?? 0)}',
                                   style: const TextStyle(
-                                      fontFamily: FontRes.bold, fontSize: 17, color: ColorRes.tuftsBlue),
+                                      fontFamily: FontRes.semiBold, fontSize: 14.5, color: ColorRes.textPrimary),
                                 )
                               ],
                             ),
@@ -129,9 +136,13 @@ class AppointmentDetailCard extends StatelessWidget {
                 ),
 
                 /// payable amount
-                _paymentFiled(title: S.current.payableAmount, amount: summary.payableAmount ?? 0),
-                const SizedBox(
-                  height: 20,
+                Container(
+                  margin: const EdgeInsets.fromLTRB(12, 6, 12, 12),
+                  decoration: BoxDecoration(
+                    color: ColorRes.primarySoft,
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: _paymentFiled(title: S.current.payableAmount, amount: summary.payableAmount ?? 0, total: true),
                 ),
               ],
             ),
@@ -139,7 +150,7 @@ class AppointmentDetailCard extends StatelessWidget {
           Visibility(
             visible: data?.status == 2,
             child: Theme(
-              data: ThemeData(
+              data: Theme.of(context).copyWith(
                 dividerColor: Colors.transparent,
                 splashColor: Colors.transparent,
                 highlightColor: Colors.transparent,
@@ -160,15 +171,15 @@ class AppointmentDetailCard extends StatelessWidget {
                     maintainState: false,
                     onExpansionChanged: onExpandTap,
                     title: Center(
-                      child: Image.asset(
-                        AssetRes.icMore,
-                        width: 20,
-                        height: 20,
-                        alignment: Alignment.center,
+                      child: AnimatedRotation(
+                        turns: (isExpand ?? false) ? 0.5 : 0,
+                        duration: const Duration(milliseconds: 250),
+                        child: const Icon(Icons.keyboard_arrow_down_rounded, color: ColorRes.primary, size: 26),
                       ),
                     ),
                     tilePadding: EdgeInsets.zero,
-                    collapsedBackgroundColor: ColorRes.whiteSmoke,
+                    collapsedBackgroundColor: ColorRes.snowDrift,
+                    backgroundColor: ColorRes.snowDrift,
                     iconColor: ColorRes.davyGrey,
                     childrenPadding: EdgeInsets.zero,
                     leading: const SizedBox(),
@@ -188,27 +199,30 @@ class AppointmentDetailCard extends StatelessWidget {
       String? couponCode,
       bool isCouponCodeVisible = false,
       bool isCloseBtnVisible = false,
-      Color color = ColorRes.aquaHaze}) {
+      bool total = false}) {
     return Container(
-      color: color,
-      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+      padding: EdgeInsets.symmetric(horizontal: 16, vertical: total ? 14 : 10),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Text(
-                title,
-                style: const TextStyle(
-                  fontFamily: FontRes.medium,
-                  fontSize: 16,
-                  color: ColorRes.davyGrey,
+              Expanded(
+                child: Text(
+                  title,
+                  style: TextStyle(
+                    fontFamily: total ? FontRes.bold : FontRes.medium,
+                    fontSize: total ? 15 : 14,
+                    color: total ? ColorRes.ink : ColorRes.textSecondary,
+                  ),
                 ),
               ),
-              const Spacer(),
               Text(
                 '${isCouponCodeVisible == true ? '-' : ''}$dollar${NumberFormat(numberFormat).format(amount)}',
-                style: const TextStyle(fontFamily: FontRes.bold, fontSize: 17, color: ColorRes.tuftsBlue),
+                style: TextStyle(
+                    fontFamily: total ? FontRes.extraBold : FontRes.semiBold,
+                    fontSize: total ? 18 : 14.5,
+                    color: total ? ColorRes.primary : (isCouponCodeVisible ? ColorRes.success : ColorRes.textPrimary)),
               )
             ],
           ),
@@ -222,7 +236,10 @@ class AppointmentDetailCard extends StatelessWidget {
             visible: isCouponCodeVisible,
             child: FittedBox(
               child: Container(
-                decoration: BoxDecoration(color: ColorRes.dawnPink, borderRadius: BorderRadius.circular(6)),
+                decoration: BoxDecoration(
+                    color: ColorRes.successSoft,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: ColorRes.success.withValues(alpha: 0.3))),
                 child: Row(
                   children: [
                     Container(
@@ -231,7 +248,8 @@ class AppointmentDetailCard extends StatelessWidget {
                       alignment: Alignment.center,
                       child: Text(
                         '$couponCode'.toUpperCase(),
-                        style: const TextStyle(color: ColorRes.tuftsBlue, fontFamily: FontRes.bold, fontSize: 13),
+                        style: const TextStyle(
+                            color: ColorRes.success, fontFamily: FontRes.bold, fontSize: 12.5, letterSpacing: 0.8),
                       ),
                     ),
                   ],
@@ -248,24 +266,31 @@ class AppointmentDetailCard extends StatelessWidget {
 class AppointmentCardFiled extends StatelessWidget {
   final String title;
   final String desc;
+  final IconData? icon;
 
-  const AppointmentCardFiled({Key? key, required this.title, required this.desc}) : super(key: key);
+  const AppointmentCardFiled({Key? key, required this.title, required this.desc, this.icon}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        if (icon != null) ...[
+          AppIconBadge(icon: icon!, size: 38),
+          const SizedBox(height: 8),
+        ],
         Text(
           title,
-          style: const TextStyle(fontSize: 15, color: ColorRes.battleshipGrey),
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(fontSize: 12, color: ColorRes.textMuted, fontFamily: FontRes.medium),
         ),
-        const SizedBox(
-          height: 5,
-        ),
+        const SizedBox(height: 3),
         Text(
           desc,
-          style: const TextStyle(fontSize: 16, color: ColorRes.tuftsBlue, fontFamily: FontRes.semiBold),
+          maxLines: 1,
+          textAlign: TextAlign.center,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(fontSize: 13.5, color: ColorRes.ink, fontFamily: FontRes.bold),
         ),
       ],
     );

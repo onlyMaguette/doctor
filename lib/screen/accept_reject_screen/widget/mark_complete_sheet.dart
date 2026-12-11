@@ -1,9 +1,9 @@
+import 'package:doctor_flutter/common/safe_area_res.dart';
+import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:doctor_flutter/common/doctor_profile_text_filed.dart';
-import 'package:doctor_flutter/common/text_button_custom.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/screen/accept_reject_screen/accept_reject_screen_controller.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
-import 'package:doctor_flutter/utils/font_res.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -15,48 +15,16 @@ class MarkCompleteSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: EdgeInsets.only(top: AppBar().preferredSize.height * 2),
-      decoration: const BoxDecoration(
-        color: ColorRes.white,
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(20),
-        ),
-      ),
+    return SheetSafeArea(
+      padding: EdgeInsets.zero,
       child: Column(
+        mainAxisSize: MainAxisSize.min,
         children: [
-          Container(
-            padding: const EdgeInsets.only(top: 20, left: 10, right: 10, bottom: 10),
-            child: Row(
-              children: [
-                Text(
-                  S.current.summary,
-                  style: const TextStyle(
-                    fontFamily: FontRes.extraBold,
-                    color: ColorRes.charcoalGrey,
-                    fontSize: 20,
-                  ),
-                ),
-                const Spacer(),
-                InkWell(
-                  onTap: () {
-                    Get.back();
-                  },
-                  child: Container(
-                    height: 37,
-                    width: 37,
-                    decoration: const BoxDecoration(color: ColorRes.iceberg, shape: BoxShape.circle),
-                    child: const Icon(
-                      Icons.close_rounded,
-                      color: ColorRes.charcoalGrey,
-                      size: 22,
-                    ),
-                  ),
-                )
-              ],
-            ),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: AppSheetHeader(title: S.current.summary, onClose: () => Get.back()),
           ),
-          Expanded(
+          Flexible(
               child: SingleChildScrollView(
             child: Column(
               children: [
@@ -94,16 +62,14 @@ class MarkCompleteSheet extends StatelessWidget {
                       );
                     }),
                 const SizedBox(
-                  height: 50,
+                  height: 12,
                 ),
               ],
             ),
           )),
-          TextButtonCustom(
-            onPressed: onTap,
-            title: S.current.submit,
-            titleColor: ColorRes.white,
-            backgroundColor: ColorRes.darkSkyBlue,
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+            child: AppPrimaryButton(onTap: onTap, title: S.current.submit),
           )
         ],
       ),

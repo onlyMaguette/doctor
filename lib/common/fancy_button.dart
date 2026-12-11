@@ -28,7 +28,7 @@ class FancyButtonState extends State<FancyButton> with SingleTickerProviderState
   // late Animation<Color?> _buttonColor;
   // late Animation<double> _animateIcon;
   late Animation<double> _translateButton;
-  final Curve _curve = Curves.linear;
+  final Curve _curve = Curves.easeOutBack;
   final double _fabHeight = 38.0;
   bool isOpened = false;
 
@@ -36,7 +36,7 @@ class FancyButtonState extends State<FancyButton> with SingleTickerProviderState
   initState() {
     isOpened = widget.isOpen;
     setState(() {});
-    _animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 500))
+    _animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 380))
       ..addListener(() {
         setState(() {});
       });
@@ -88,9 +88,7 @@ class FancyButtonState extends State<FancyButton> with SingleTickerProviderState
           decoration: BoxDecoration(
             gradient: StyleRes.linearGradient,
             shape: BoxShape.circle,
-            boxShadow: [
-              BoxShadow(color: isOpened ? ColorRes.grey : ColorRes.transparent, blurRadius: 5, spreadRadius: 2),
-            ],
+            boxShadow: isOpened ? StyleRes.primaryShadow : null,
           ),
           margin: EdgeInsets.only(bottom: isOpened ? 10 : 0),
           child: Icon(
@@ -108,8 +106,8 @@ class FancyButtonState extends State<FancyButton> with SingleTickerProviderState
       child: Container(
         height: 38,
         width: 38,
-        decoration: const BoxDecoration(
-          gradient: StyleRes.linearGradient,
+        decoration: BoxDecoration(
+          color: isOpened ? ColorRes.ink : ColorRes.primarySoft,
           shape: BoxShape.circle,
         ),
         child: AnimatedSwitcher(
@@ -124,8 +122,8 @@ class FancyButtonState extends State<FancyButton> with SingleTickerProviderState
           },
           child: !isOpened
               ? const Icon(
-                  Icons.attachment_rounded,
-                  color: ColorRes.white,
+                  Icons.add_rounded,
+                  color: ColorRes.primary,
                   key: ValueKey('icon1'),
                 )
               : const Icon(

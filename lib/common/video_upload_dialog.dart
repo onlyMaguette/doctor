@@ -1,9 +1,9 @@
+import 'package:doctor_flutter/common/app_widgets.dart';
 import 'dart:ui';
 
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
-import 'package:doctor_flutter/utils/style_res.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -18,86 +18,36 @@ class VideoUploadDialog extends StatelessWidget {
     return BackdropFilter(
       filter: ImageFilter.blur(sigmaY: 2, sigmaX: 2),
       child: Dialog(
-        insetPadding: const EdgeInsets.symmetric(horizontal: 65),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15)),
-        child: AspectRatio(
-          aspectRatio: 1,
+        insetPadding: const EdgeInsets.symmetric(horizontal: 36),
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(24, 26, 24, 16),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             children: [
-              const Spacer(flex: 2),
-              RichText(
-                text: TextSpan(
-                  style: const TextStyle(
-                      fontFamily: FontRes.semiBold, fontSize: 18),
-                  children: [
-                    TextSpan(
-                      text: S.current.tooLarge,
-                      style: const TextStyle(color: ColorRes.davyGrey),
-                    ),
-                    TextSpan(
-                      text: ' ${S.current.video}?',
-                      style: const TextStyle(color: ColorRes.davyGrey),
-                    ),
-                  ],
-                ),
+              const AppIconBadge(icon: Icons.video_file_rounded, color: ColorRes.warning, size: 60),
+              const SizedBox(height: 16),
+              Text(
+                '${S.current.tooLarge} ${S.current.video}?',
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontFamily: FontRes.bold, fontSize: 18, color: ColorRes.ink),
               ),
-              const Spacer(
-                flex: 2,
+              const SizedBox(height: 8),
+              Text(
+                S.current.thisVideoIsGreaterThan15MbEtc,
+                style: const TextStyle(fontSize: 14, height: 1.45, color: ColorRes.textSecondary),
+                textAlign: TextAlign.center,
               ),
-              Container(
-                margin: const EdgeInsets.symmetric(horizontal: 16),
-                child: Text(
-                  S.current.thisVideoIsGreaterThan15MbEtc,
-                  style: const TextStyle(
-                      fontFamily: FontRes.semiBold,
-                      color: ColorRes.charcoalGrey),
-                  textAlign: TextAlign.center,
-                ),
-              ),
-              const Spacer(),
-              InkWell(
-                highlightColor: ColorRes.transparent,
-                splashColor: ColorRes.transparent,
-                onTap: selectAnother,
-                child: Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 15),
-                  height: 50,
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    gradient: StyleRes.linearGradient,
-                    borderRadius: BorderRadius.circular(7),
-                  ),
-                  child: Text(
-                    S.current.selectAnother,
-                    style: const TextStyle(
-                        color: ColorRes.white, fontFamily: FontRes.semiBold),
-                  ),
-                ),
-              ),
-              const Spacer(),
-              InkWell(
-                highlightColor: ColorRes.transparent,
-                splashColor: ColorRes.transparent,
-                onTap: () {
+              const SizedBox(height: 22),
+              AppPrimaryButton(title: S.current.selectAnother, onTap: selectAnother),
+              const SizedBox(height: 6),
+              TextButton(
+                onPressed: () {
                   Get.back();
                 },
-                child: Container(
-                  height: 40,
-                  margin: const EdgeInsets.symmetric(horizontal: 15),
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(7),
-                  ),
-                  child: Text(
-                    S.current.cancel,
-                    style: const TextStyle(
-                        color: ColorRes.charcoalGrey,
-                        fontFamily: FontRes.semiBold),
-                  ),
+                child: Text(
+                  S.current.cancel,
+                  style: const TextStyle(color: ColorRes.textSecondary, fontFamily: FontRes.semiBold),
                 ),
-              ),
-              const Spacer(
-                flex: 2,
               ),
             ],
           ),

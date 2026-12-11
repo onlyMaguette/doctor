@@ -16,23 +16,60 @@ class ExperiencePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return doctorData?.experience == null || doctorData!.experience!.isEmpty
-        ? CustomUi.noDataImage(message: S.current.nothingToShow)
+        ? CustomUi.noDataImage(message: S.current.nothingToShow, icon: Icons.work_history_rounded, size: 100)
         : ListView.builder(
-            padding: EdgeInsets.zero,
+            padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
             shrinkWrap: true,
             primary: false,
             itemCount: doctorData?.experience?.length,
-            itemBuilder: (context, index) => Container(
-              color: index % 2 != 0 ? ColorRes.white : ColorRes.whiteSmoke,
-              padding: const EdgeInsets.all(15),
-              child: Text(
-                doctorData?.experience?[index].title ?? S.current.noData,
-                style: const TextStyle(
-                    color: ColorRes.davyGrey,
-                    fontSize: 14,
-                    fontFamily: FontRes.regular),
-              ),
+            itemBuilder: (context, index) => _TimelineTile(
+              text: doctorData?.experience?[index].title ?? S.current.noData,
+              icon: Icons.work_rounded,
+              isLast: index == (doctorData?.experience?.length ?? 1) - 1,
             ),
           );
+  }
+}
+
+/// Élément de frise chronologique (expérience, distinctions).
+class _TimelineTile extends StatelessWidget {
+  final String text;
+  final IconData icon;
+  final bool isLast;
+
+  const _TimelineTile({required this.text, required this.icon, required this.isLast});
+
+  @override
+  Widget build(BuildContext context) {
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Column(
+            children: [
+              Container(
+                height: 34,
+                width: 34,
+                decoration: BoxDecoration(color: ColorRes.primarySoft, borderRadius: BorderRadius.circular(11)),
+                child: Icon(icon, size: 17, color: ColorRes.primary),
+              ),
+              if (!isLast)
+                Expanded(child: Container(width: 2, margin: const EdgeInsets.symmetric(vertical: 4), color: ColorRes.border)),
+            ],
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.only(top: 7, bottom: 20),
+              child: Text(
+                text,
+                style: const TextStyle(
+                    color: ColorRes.textPrimary, fontSize: 14, height: 1.45, fontFamily: FontRes.medium),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

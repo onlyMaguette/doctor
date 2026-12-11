@@ -1,3 +1,4 @@
+import 'package:doctor_flutter/common/custom_ui.dart';
 import 'package:doctor_flutter/common/list_tile_with_more_button.dart';
 import 'package:doctor_flutter/common/settings_filed_top_bar.dart';
 import 'package:doctor_flutter/common/top_bar_area.dart';
@@ -15,6 +16,7 @@ class ServicesScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(ServicesScreenController());
     return Scaffold(
+      backgroundColor: ColorRes.background,
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -29,8 +31,7 @@ class ServicesScreen extends StatelessWidget {
           ),
           SettingsFiledTopBar(
               title1:
-                  '${S.current.manage} ${type == 0 ? S.current.services : type == 1 ? S.current.expertise : type == 2 ? S.current.experience : S.current.awards}'
-                      .toUpperCase(),
+                  '${S.current.manage} ${type == 0 ? S.current.services : type == 1 ? S.current.expertise : type == 2 ? S.current.experience : S.current.awards}',
               title2: type == 0
                   ? S.current.exampleHypertensionEtc
                   : type == 1
@@ -42,9 +43,7 @@ class ServicesScreen extends StatelessWidget {
             init: controller,
             builder: (context) {
               return controller.isLoading
-                  ? const Center(
-                      child: CircularProgressIndicator(),
-                    )
+                  ? Expanded(child: CustomUi.loaderWidget())
                   : ListTileWithMoreButton(
                       data: type == 0
                           ? controller.registrationData?.services
@@ -68,7 +67,8 @@ class ServicesScreen extends StatelessWidget {
       ),
       floatingActionButton: FloatingActionButton(
         onPressed: () => controller.onServiceSheetOpen(screenType: type, apiType: 1, isAdd: true),
-        backgroundColor: ColorRes.tuftsBlue,
+        backgroundColor: ColorRes.primary,
+        elevation: 4,
         child: const Icon(
           Icons.add_rounded,
           color: ColorRes.white,

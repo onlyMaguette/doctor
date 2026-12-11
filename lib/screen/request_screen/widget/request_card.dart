@@ -1,12 +1,11 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:doctor_flutter/common/brand.dart';
 import 'package:doctor_flutter/common/common_fun.dart';
-import 'package:doctor_flutter/common/custom_ui.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/model/appointment/appointment_request.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
-import 'package:doctor_flutter/utils/const_res.dart';
 import 'package:doctor_flutter/utils/extention.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
+import 'package:doctor_flutter/utils/style_res.dart';
 import 'package:flutter/material.dart';
 
 class UserCard extends StatelessWidget {
@@ -24,98 +23,100 @@ class UserCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(8),
-      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-      decoration: BoxDecoration(
-          color: ColorRes.whiteSmoke, borderRadius: BorderRadius.circular(16)),
-      child: Row(
+      padding: const EdgeInsets.all(12),
+      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+      decoration: StyleRes.card(radius: 20),
+      child: Column(
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(15),
-            child: appointmentData?.user?.profileImage == null ||
-                    appointmentData!.user!.profileImage!.isEmpty
-                ? CustomUi.userPlaceHolder(
-                    height: 70,
-                    male: appointmentData?.user?.gender ?? 0,
-                  )
-                : CachedNetworkImage(
-                    imageUrl:
-                        '${ConstRes.itemBaseURL}${appointmentData?.user?.profileImage}',
-                    height: 70,
-                    width: 70,
-                    fit: BoxFit.cover,
-                    errorWidget: (context, error, stackTrace) {
-                      return CustomUi.userPlaceHolder(
-                        height: 70,
-                        male: appointmentData?.user?.gender ?? 0,
-                      );
-                    },
+          Row(
+            children: [
+              AppAvatar(
+                  name: appointmentData?.user?.fullname,
+                  image: appointmentData?.user?.profileImage,
+                  size: 52,
+                  radius: 17),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      appointmentData?.user?.fullname ?? S.current.unKnown,
+                      maxLines: 1,
+                      style: const TextStyle(
+                          color: ColorRes.ink,
+                          fontFamily: FontRes.bold,
+                          fontSize: 16,
+                          overflow: TextOverflow.ellipsis),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      "${appointmentData?.user?.dob == null ? '0' : CommonFun.calculateAge(appointmentData?.user?.dob ?? '')} ${S.current.years} · ${appointmentData?.user?.gender == 1 ? S.current.male : S.current.feMale}",
+                      maxLines: 1,
+                      style: const TextStyle(
+                          fontFamily: FontRes.medium,
+                          color: ColorRes.textSecondary,
+                          fontSize: 13,
+                          overflow: TextOverflow.ellipsis),
+                    ),
+                  ],
+                ),
+              ),
+              Visibility(
+                visible: isViewVisible,
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 8),
+                  child: Material(
+                    color: ColorRes.primarySoft,
+                    borderRadius: BorderRadius.circular(30),
+                    child: InkWell(
+                      onTap: onViewTap,
+                      borderRadius: BorderRadius.circular(30),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 9, horizontal: 16),
+                        child: Text(
+                          S.current.view,
+                          style: const TextStyle(
+                            color: ColorRes.primary,
+                            fontFamily: FontRes.bold,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ),
+                    ),
                   ),
+                ),
+              )
+            ],
           ),
-          const SizedBox(
-            width: 10,
-          ),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
+          const SizedBox(height: 12),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+            decoration: BoxDecoration(
+                color: ColorRes.background,
+                borderRadius: BorderRadius.circular(12)),
+            child: Row(
               children: [
-                Text(
-                  appointmentData?.user?.fullname ?? S.current.unKnown,
-                  style: const TextStyle(
-                      color: ColorRes.charcoalGrey,
-                      fontFamily: FontRes.extraBold,
-                      fontSize: 18,
-                      overflow: TextOverflow.ellipsis),
+                const Icon(Icons.event_rounded,
+                    size: 15, color: ColorRes.primary),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    '${(appointmentData?.date ?? '').appointmentDate} ${(appointmentData?.time ?? '').appointmentTime}',
+                    maxLines: 1,
+                    style: const TextStyle(
+                        fontFamily: FontRes.semiBold,
+                        color: ColorRes.textPrimary,
+                        fontSize: 13,
+                        overflow: TextOverflow.ellipsis),
+                  ),
                 ),
-                const SizedBox(
-                  height: 5,
-                ),
-                Text(
-                  "${appointmentData?.user?.dob == null ? '0' : CommonFun.calculateAge(appointmentData?.user?.dob ?? '')} ${S.current.years}: ${appointmentData?.user?.gender == 1 ? S.current.male : S.current.feMale}",
-                  style: const TextStyle(
-                      fontFamily: FontRes.medium,
-                      color: ColorRes.battleshipGrey,
-                      fontSize: 13,
-                      overflow: TextOverflow.ellipsis),
-                ),
-                const SizedBox(
-                  height: 5,
-                ),
-                Text(
-                  // (appointmentData?.createdAt ?? createdDate)
-                  //     .dateParse(ddMmmYyyyEeeHhMmA),
-                  '${(appointmentData?.date ?? '').appointmentDate} ${(appointmentData?.time ?? '').appointmentTime}',
-                  style: const TextStyle(
-                      fontFamily: FontRes.medium,
-                      color: ColorRes.battleshipGrey,
-                      fontSize: 13,
-                      overflow: TextOverflow.ellipsis),
-                )
               ],
             ),
           ),
-          Visibility(
-            visible: isViewVisible,
-            child: InkWell(
-              onTap: onViewTap,
-              child: Container(
-                padding:
-                    const EdgeInsets.symmetric(vertical: 7, horizontal: 20),
-                decoration: BoxDecoration(
-                    color: ColorRes.greenWhite,
-                    borderRadius: BorderRadius.circular(30)),
-                child: Text(
-                  S.current.view,
-                  style: const TextStyle(
-                    color: ColorRes.tuftsBlue,
-                    fontFamily: FontRes.semiBold,
-                    fontSize: 13,
-                  ),
-                ),
-              ),
-            ),
-          )
         ],
       ),
     );

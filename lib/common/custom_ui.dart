@@ -1,7 +1,7 @@
+import 'package:doctor_flutter/common/brand.dart';
+import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
-import 'package:doctor_flutter/utils/asset_res.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
-import 'package:doctor_flutter/utils/extention.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -14,15 +14,45 @@ class CustomUi {
   }) {
     if (Get.isSnackbarOpen) return;
     Get.rawSnackbar(
+      icon: Container(
+        margin: const EdgeInsets.only(left: 6),
+        height: 32,
+        width: 32,
+        decoration: BoxDecoration(
+          color: (positive ? ColorRes.mediumGreen : ColorRes.primaryLight)
+              .withValues(alpha: 0.22),
+          shape: BoxShape.circle,
+        ),
+        child: Icon(
+          iconData ??
+              (positive ? Icons.check_rounded : Icons.info_outline_rounded),
+          color: positive ? ColorRes.mediumGreen : ColorRes.primaryLight,
+          size: 18,
+        ),
+      ),
+      shouldIconPulse: false,
       messageText: Text(
         (message?.capitalize ?? '').capitalizeFirst ?? '',
-        style: const TextStyle(color: ColorRes.white, fontFamily: FontRes.medium, fontSize: 14),
+        style: const TextStyle(
+            color: ColorRes.white,
+            fontFamily: FontRes.medium,
+            fontSize: 14,
+            height: 1.35),
       ),
       snackPosition: SnackPosition.BOTTOM,
-      borderRadius: 10,
-      margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-      backgroundColor: ColorRes.havelockBlue,
-      forwardAnimationCurve: Curves.fastLinearToSlowEaseIn,
+      borderRadius: 16,
+      margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
+      backgroundColor: ColorRes.ink,
+      boxShadows: [
+        BoxShadow(
+            color: ColorRes.ink.withValues(alpha: 0.25),
+            blurRadius: 20,
+            offset: const Offset(0, 8))
+      ],
+      forwardAnimationCurve: Curves.easeOutCubic,
+      reverseAnimationCurve: Curves.easeInCubic,
+      animationDuration: const Duration(milliseconds: 350),
     );
   }
 
@@ -32,13 +62,18 @@ class CustomUi {
           SnackBar(
             content: Text(
               (titleName ?? '').capitalizeFirst ?? '',
-              style: const TextStyle(color: ColorRes.white, fontFamily: FontRes.medium, fontSize: 14),
+              style: const TextStyle(
+                  color: ColorRes.white,
+                  fontFamily: FontRes.medium,
+                  fontSize: 14),
               maxLines: 2,
             ),
-            backgroundColor: ColorRes.havelockBlue,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-            elevation: 5,
+            backgroundColor: ColorRes.ink,
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            elevation: 0,
             behavior: SnackBarBehavior.floating,
+            margin: const EdgeInsets.fromLTRB(16, 0, 16, 12),
             duration: const Duration(milliseconds: 2500),
           ),
         )
@@ -57,83 +92,94 @@ class CustomUi {
       context: Get.context!,
       barrierDismissible: true,
       builder: (context) {
-        return const Center(
-          child: CircularProgressIndicator(
-            color: ColorRes.havelockBlue,
-          ),
-        );
+        return const _LoaderCard();
       },
     );
   }
 
   static Future getLoader() {
     return Get.dialog(
-      const Center(
-        child: CircularProgressIndicator(
-          color: ColorRes.havelockBlue,
-        ),
-      ),
+      const _LoaderCard(),
     );
   }
 
   static Widget loaderWidget() {
     return const Center(
-      child: CircularProgressIndicator(color: ColorRes.havelockBlue),
-    );
-  }
-
-  static Widget userPlaceHolder({required num male, double height = 100}) {
-    return Container(
-      color: ColorRes.battleshipGrey.withValues(alpha: 0.2),
-      height: height,
-      width: height,
-      padding: const EdgeInsets.all(5),
-      child: Image.asset(
-        male.genderParse == 1 ? AssetRes.male : AssetRes.feMale,
-        height: height,
-        width: height,
-        color: ColorRes.grey,
+      child: SizedBox(
+        height: 34,
+        width: 34,
+        child: CircularProgressIndicator(
+            color: ColorRes.primary,
+            strokeWidth: 3,
+            strokeCap: StrokeCap.round),
       ),
     );
   }
 
-  static Widget doctorPlaceHolder({int? male = 1, double height = 100}) {
+  /// Avatar neutre (aucune silhouette générique) : monogramme si le nom est
+  /// connu, sinon pictogramme sur fond teinté.
+  static Widget userPlaceHolder(
+      {num? male, double height = 100, String? name}) {
+    if (name != null && name.trim().isNotEmpty) {
+      return AppAvatar(name: name, size: height, radius: height * 0.3);
+    }
     return Container(
-      color: ColorRes.lightGrey,
       height: height,
       width: height,
-      padding: const EdgeInsets.all(5),
-      child: Image.asset(
-        male == 1 ? AssetRes.p1 : AssetRes.p2,
-        height: height,
-        width: height,
-      ),
+      decoration: BoxDecoration(gradient: Brand.tint(ColorRes.primary)),
+      child: Icon(Icons.person_rounded,
+          size: height * 0.5, color: ColorRes.white.withValues(alpha: 0.9)),
     );
   }
 
-  static Widget noData({String? message}) {
+  static Widget doctorPlaceHolder(
+      {int? male = 1, double height = 100, String? name}) {
+    if (name != null && name.trim().isNotEmpty) {
+      return AppAvatar(name: name, size: height, radius: 0);
+    }
+    return Container(
+      height: height,
+      width: height,
+      decoration: BoxDecoration(gradient: Brand.tint(ColorRes.primary)),
+      child: Icon(Icons.medical_services_rounded,
+          size: height * 0.42, color: ColorRes.white.withValues(alpha: 0.9)),
+    );
+  }
+
+  static Widget noData({String? message, IconData icon = Icons.inbox_rounded, double size = 150}) {
+    return AppEmptyState(message: message ?? S.current.noData, icon: icon, illustrationSize: size);
+  }
+
+  static Widget noDataImage({double? size, String? message, IconData icon = Icons.event_note_rounded}) {
+    return AppEmptyState(message: message ?? S.current.noData, icon: icon, illustrationSize: size ?? 150);
+  }
+}
+
+class _LoaderCard extends StatelessWidget {
+  const _LoaderCard();
+
+  @override
+  Widget build(BuildContext context) {
     return Center(
-      child: Text(
-        message ?? S.current.noData,
-        style: const TextStyle(color: ColorRes.battleshipGrey, fontFamily: FontRes.semiBold),
+      child: Container(
+        height: 84,
+        width: 84,
+        decoration: BoxDecoration(
+          color: ColorRes.white,
+          borderRadius: BorderRadius.circular(24),
+          boxShadow: [
+            BoxShadow(
+                color: ColorRes.ink.withValues(alpha: 0.12),
+                blurRadius: 30,
+                offset: const Offset(0, 10))
+          ],
+        ),
+        padding: const EdgeInsets.all(26),
+        child: const CircularProgressIndicator(
+            color: ColorRes.primary,
+            strokeWidth: 3,
+            strokeCap: StrokeCap.round),
       ),
-    );
-  }
-
-  static Widget noDataImage({double? size, String? message}) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Image.asset(
-          AssetRes.noAppointment,
-          width: size ?? Get.width / 1.5,
-          height: size ?? Get.width / 1.5,
-        ),
-        Text(
-          message ?? S.current.noData,
-          style: const TextStyle(color: ColorRes.battleshipGrey, fontFamily: FontRes.semiBold),
-        ),
-      ],
     );
   }
 }

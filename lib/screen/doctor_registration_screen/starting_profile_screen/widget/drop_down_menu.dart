@@ -17,36 +17,35 @@ class DropDownMenu extends StatelessWidget {
       required this.onChange,
       this.fontFamily = FontRes.bold,
       this.textColor = ColorRes.charcoalGrey,
-      this.radius = 10})
+      this.radius = 14})
       : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: const EdgeInsets.symmetric(
-        horizontal: 20,
-      ),
+      height: 54,
+      padding: const EdgeInsetsDirectional.only(start: 16, end: 10),
       decoration: BoxDecoration(
-          color: ColorRes.whiteSmoke,
+          color: ColorRes.aquaHaze,
+          border: Border.all(color: ColorRes.border),
           borderRadius: BorderRadius.circular(radius)),
       child: DropdownButton<String>(
         value: initialValue,
         isExpanded: true,
-        alignment: Alignment.center,
+        alignment: AlignmentDirectional.centerStart,
+        borderRadius: BorderRadius.circular(16),
+        dropdownColor: ColorRes.white,
+        icon: const Icon(Icons.keyboard_arrow_down_rounded, color: ColorRes.textMuted, size: 26),
         onChanged: onChange,
         items: items
-            .map<DropdownMenuItem<String>>(
-                (String value) => DropdownMenuItem<String>(
-                      value: value,
-                      child: Text(
-                        value,
-                        style: TextStyle(
-                            fontFamily: fontFamily,
-                            color: textColor,
-                            fontSize: 15),
-                      ),
-                    ))
+            .map<DropdownMenuItem<String>>((String value) => DropdownMenuItem<String>(
+                  value: value,
+                  child: Text(
+                    value,
+                    style: TextStyle(fontFamily: fontFamily, color: textColor, fontSize: 15),
+                  ),
+                ))
             .toList(),
         underline: const SizedBox(),
       ),

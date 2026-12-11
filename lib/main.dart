@@ -2,6 +2,7 @@ import 'package:doctor_flutter/screen/languages_screen/languages_screen_controll
 import 'package:doctor_flutter/screen/my_app/my_app.dart';
 import 'package:doctor_flutter/screen/my_app/my_app_controller.dart';
 import 'package:doctor_flutter/service/pref_service.dart';
+import 'package:doctor_flutter/utils/app_theme.dart';
 import 'package:doctor_flutter/utils/const_res.dart';
 import 'package:doctor_flutter/utils/update_res.dart';
 import 'package:firebase_core/firebase_core.dart';
@@ -31,6 +32,7 @@ Future<void> main() async {
   await Firebase.initializeApp();
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
+  await AppTheme.applySystemUi();
   initializeTimeZones();
   PrefService prefService = PrefService();
   await prefService.init();

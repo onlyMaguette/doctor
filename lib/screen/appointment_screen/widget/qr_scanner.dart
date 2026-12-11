@@ -42,7 +42,8 @@ class _QRViewExampleState extends State<QRViewExample> {
           const Row(),
           Text(
             S.current.scanTheBookingQREtc,
-            style: const TextStyle(fontSize: 15, color: ColorRes.darkJungleGreen),
+            style:
+                const TextStyle(fontSize: 15, color: ColorRes.darkJungleGreen),
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 20),
@@ -72,7 +73,10 @@ class _QRViewExampleState extends State<QRViewExample> {
     this.controller = controller;
     controller.scannedDataStream.listen((scanData) {
       result = scanData;
-      ApiService.instance.fetchAppointmentDetails(appointmentId: int.parse(result?.code ?? '-1')).then((value) {
+      ApiService.instance
+          .fetchAppointmentDetails(
+              appointmentId: int.parse(result?.code ?? '-1'))
+          .then((value) {
         Get.off(() => const AcceptRejectScreen(), arguments: value.data);
       });
     });

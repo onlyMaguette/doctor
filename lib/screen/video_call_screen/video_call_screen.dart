@@ -96,6 +96,7 @@ class VideoCallScreen extends StatelessWidget {
                           widget: BlurTextCard(name: 'Waiting for ${appointmentChat.videoCall?.patientName ?? ''}')),
                 ),
                 SafeArea(
+                  bottom: false,
                   child: Column(
                     children: [
                       TopBarNameCard(controller: controller),
@@ -105,16 +106,20 @@ class VideoCallScreen extends StatelessWidget {
                           width: 105,
                           height: 138,
                           margin: const EdgeInsets.symmetric(
-                            horizontal: 15,
+                            horizontal: 16,
                           ),
                           decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(10),
+                            borderRadius: BorderRadius.circular(18),
+                            border: Border.all(color: ColorRes.white.withValues(alpha: 0.7), width: 1.5),
+                            boxShadow: [
+                              BoxShadow(color: ColorRes.black.withValues(alpha: 0.3), blurRadius: 16),
+                            ],
                           ),
                           child: controller.isJoined
 
                               /// I am enter the meeting ///
                               ? ClipRRect(
-                                  borderRadius: BorderRadius.circular(10),
+                                  borderRadius: BorderRadius.circular(16.5),
                                   child: controller.isVideo
                                       ? AgoraVideoView(
                                           controller: VideoViewController(
@@ -180,11 +185,11 @@ class BlurTextCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ClipRRect(
-      borderRadius: BorderRadius.circular(20),
+      borderRadius: BorderRadius.circular(30),
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 8),
-        decoration: BoxDecoration(color: ColorRes.grey.withValues(alpha: 0.9)),
-        child: Text(name, style: const TextStyle(fontFamily: FontRes.light, color: ColorRes.white, fontSize: 12)),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
+        decoration: BoxDecoration(color: ColorRes.ink.withValues(alpha: 0.6)),
+        child: Text(name, style: const TextStyle(fontFamily: FontRes.medium, color: ColorRes.white, fontSize: 13)),
       ),
     );
   }

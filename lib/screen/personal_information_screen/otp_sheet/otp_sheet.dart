@@ -1,4 +1,5 @@
-import 'package:doctor_flutter/common/text_button_custom.dart';
+import 'package:doctor_flutter/common/app_widgets.dart';
+import 'package:doctor_flutter/common/safe_area_res.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/screen/personal_information_screen/otp_sheet/otp_sheet_controller.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
@@ -17,23 +18,21 @@ class OtpSheet extends StatelessWidget {
     final controller = Get.put(OtpSheetController());
     return PopScope(
       canPop: false,
-      child: Wrap(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(15),
-            decoration: const BoxDecoration(
-                color: ColorRes.white, borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-            child: Column(
+      child: SheetSafeArea(
+            child: SingleChildScrollView(
+             child: Column(
+              mainAxisSize: MainAxisSize.min,
               children: [
-                const SizedBox(
-                  height: 20,
-                ),
+                const SizedBox(height: 8),
+                const AppIconBadge(icon: Icons.sms_rounded, size: 60),
+                const SizedBox(height: 16),
                 Text(
                   S.current.weHaveSentOtpEtc,
-                  style: const TextStyle(fontSize: 16, color: ColorRes.battleshipGrey),
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontSize: 15, height: 1.45, color: ColorRes.textSecondary),
                 ),
                 const SizedBox(
-                  height: 40,
+                  height: 8,
                 ),
                 GetBuilder(
                     init: controller,
@@ -45,12 +44,11 @@ class OtpSheet extends StatelessWidget {
                       );
                     }),
                 const SizedBox(
-                  height: 40,
+                  height: 16,
                 ),
                 Container(
-                  height: 50,
-                  margin: const EdgeInsets.symmetric(horizontal: 5),
-                  decoration: BoxDecoration(color: ColorRes.whiteSmoke, borderRadius: BorderRadius.circular(10)),
+                  height: 60,
+                  decoration: BoxDecoration(color: ColorRes.aquaHaze, borderRadius: BorderRadius.circular(16)),
                   alignment: Alignment.center,
                   child: TextField(
                     controller: controller.otpController,
@@ -60,34 +58,32 @@ class OtpSheet extends StatelessWidget {
                       isDense: true,
                       counterText: '',
                       contentPadding: EdgeInsets.zero,
+                      filled: false,
                       border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
                       hintText: S.current.enterYourOtp,
                       hintStyle: const TextStyle(fontFamily: FontRes.semiBold, color: ColorRes.silverChalice),
                     ),
                     keyboardType: TextInputType.number,
                     style: const TextStyle(
-                      color: ColorRes.charcoalGrey,
-                      fontFamily: FontRes.bold,
-                      fontSize: 16,
+                      color: ColorRes.ink,
+                      fontFamily: FontRes.extraBold,
+                      fontSize: 22,
+                      letterSpacing: 8,
                     ),
                   ),
                 ),
                 const SizedBox(
-                  height: 40,
+                  height: 24,
                 ),
-                TextButtonCustom(
-                  onPressed: controller.verifyOtp,
-                  backgroundColor: ColorRes.darkSkyBlue,
-                  titleColor: ColorRes.white,
-                  title: S.current.submit,
-                ),
+                AppPrimaryButton(onTap: controller.verifyOtp, title: S.current.submit),
                 const SizedBox(
-                  height: 10,
+                  height: 14,
                 ),
-                SafeArea(
-                  top: false,
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 10),
                     child: Row(
                       children: [
                         GetBuilder(
@@ -98,7 +94,7 @@ class OtpSheet extends StatelessWidget {
                             return Text(
                               "00:${strDigits(controller.timerCount)}",
                               style: const TextStyle(
-                                  color: ColorRes.battleshipGrey, fontFamily: FontRes.semiBold, fontSize: 15),
+                                  color: ColorRes.textSecondary, fontFamily: FontRes.semiBold, fontSize: 14),
                             );
                           },
                         ),
@@ -116,9 +112,9 @@ class OtpSheet extends StatelessWidget {
                               return Text(
                                 S.current.reSend,
                                 style: TextStyle(
-                                  color: controller.timerCount == 0 ? ColorRes.battleshipGrey : ColorRes.nobel,
-                                  fontFamily: FontRes.semiBold,
-                                  fontSize: 15,
+                                  color: controller.timerCount == 0 ? ColorRes.primary : ColorRes.textMuted,
+                                  fontFamily: FontRes.bold,
+                                  fontSize: 14,
                                 ),
                               );
                             },
@@ -131,7 +127,6 @@ class OtpSheet extends StatelessWidget {
               ],
             ),
           ),
-        ],
       ),
     );
   }

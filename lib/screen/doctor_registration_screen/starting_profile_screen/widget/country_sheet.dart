@@ -1,3 +1,5 @@
+import 'package:doctor_flutter/common/app_widgets.dart';
+import 'package:doctor_flutter/common/safe_area_res.dart';
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/model/countries/countries.dart';
 import 'package:doctor_flutter/screen/doctor_registration_screen/starting_profile_screen/starting_profile_screen_controller.dart';
@@ -26,72 +28,47 @@ class CountrySheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder(
       init: screenController,
-      builder: (c) => AspectRatio(
-        aspectRatio: 0.8,
-        child: Container(
-          margin: EdgeInsets.only(top: AppBar().preferredSize.height),
-          decoration: const BoxDecoration(
-              color: ColorRes.white,
-              borderRadius: BorderRadius.vertical(top: Radius.circular(30))),
-          padding: const EdgeInsets.all(15),
+      builder: (c) => SizedBox(
+        height: MediaQuery.sizeOf(context).height * 0.75,
+        child: SheetSafeArea(
+          padding: EdgeInsets.zero,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text(
-                S.current.selectCountry,
-                style: const TextStyle(
-                    color: ColorRes.charcoalGrey,
-                    fontSize: 19,
-                    fontFamily: FontRes.bold),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 20),
+                child: AppSheetHeader(title: S.current.selectCountry, onClose: () => Get.back()),
               ),
-              const SizedBox(
-                height: 10,
-              ),
-              Container(
-                decoration: BoxDecoration(
-                  color: ColorRes.whiteSmoke,
-                  borderRadius: BorderRadius.circular(10),
-                ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
                 child: TextField(
                   controller: controller,
                   textCapitalization: TextCapitalization.sentences,
                   decoration: InputDecoration(
-                      border: InputBorder.none,
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 20,
-                      ),
-                      hintText: S.of(context).searchCountryName,
-                      hintStyle: const TextStyle(
-                          fontSize: 14,
-                          color: ColorRes.nobel,
-                          fontFamily: FontRes.semiBold)),
-                  style: const TextStyle(
-                      fontSize: 14,
-                      color: ColorRes.charcoalGrey,
-                      fontFamily: FontRes.medium),
+                    hintText: S.of(context).searchCountryName,
+                    prefixIcon: const Icon(Icons.search_rounded, size: 22),
+                  ),
+                  style: const TextStyle(fontSize: 14.5, color: ColorRes.textPrimary, fontFamily: FontRes.medium),
                   onChanged: onCountryChange,
                 ),
               ),
-              const SizedBox(
-                height: 10,
-              ),
               Expanded(
-                child: ListView.builder(
-                  primary: false,
-                  shrinkWrap: true,
+                child: ListView.separated(
                   itemCount: country.length,
-                  padding: EdgeInsets.zero,
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  separatorBuilder: (context, index) => const Divider(height: 1, indent: 8, endIndent: 8),
                   itemBuilder: (context, index) {
                     Country c = country[index];
                     return InkWell(
+                      borderRadius: BorderRadius.circular(12),
                       onTap: () => onCountryTap(c),
                       child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                            horizontal: 8.0, vertical: 10),
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 14),
                         child: Text(
                           c.countryName ?? '',
                           style: const TextStyle(
-                            color: ColorRes.charcoalGrey,
+                            color: ColorRes.textPrimary,
+                            fontSize: 14.5,
                             fontFamily: FontRes.semiBold,
                           ),
                         ),

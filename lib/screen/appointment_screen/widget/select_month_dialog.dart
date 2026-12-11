@@ -1,6 +1,7 @@
 import 'package:doctor_flutter/generated/l10n.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
+import 'package:doctor_flutter/utils/style_res.dart';
 import 'package:flutter/material.dart';
 import 'package:get/route_manager.dart';
 
@@ -56,23 +57,25 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
             Container(
               decoration: BoxDecoration(
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(10),
+                borderRadius: BorderRadius.circular(24),
               ),
-              margin: const EdgeInsets.symmetric(horizontal: 10),
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+              margin: const EdgeInsets.symmetric(horizontal: 20),
+              padding: const EdgeInsets.fromLTRB(18, 20, 18, 18),
               child: Column(
                 children: [
                   Row(
                     children: [
-                      Text(
-                        S.of(context).selectMonth,
-                        style: const TextStyle(
-                            color: ColorRes.tuftsBlue,
-                            fontSize: 18,
-                            fontFamily: FontRes.semiBold),
+                      Expanded(
+                        child: Text(
+                          S.of(context).selectMonth,
+                          style: const TextStyle(
+                              color: ColorRes.ink,
+                              fontSize: 18,
+                              fontFamily: FontRes.bold),
+                        ),
                       ),
-                      const Spacer(),
                       InkWell(
+                        customBorder: const CircleBorder(),
                         onTap: () {
                           year--;
                           if (year >= currentYear) {
@@ -85,8 +88,8 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
                           Directionality.of(context) == TextDirection.rtl
                               ? Icons.keyboard_arrow_right_rounded
                               : Icons.keyboard_arrow_left_rounded,
-                          color: ColorRes.tuftsBlue,
-                          size: 20,
+                          color: ColorRes.primary,
+                          size: 26,
                         ),
                       ),
                       Padding(
@@ -94,11 +97,14 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
                         child: Text(
                           year.toString(),
                           style: const TextStyle(
-                            color: ColorRes.tuftsBlue,
+                            color: ColorRes.ink,
+                            fontFamily: FontRes.bold,
+                            fontSize: 15,
                           ),
                         ),
                       ),
                       InkWell(
+                        customBorder: const CircleBorder(),
                         onTap: () {
                           year++;
                           if (year <= currentYear + 1) {
@@ -113,8 +119,8 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
                             Directionality.of(context) == TextDirection.rtl
                                 ? Icons.keyboard_arrow_right_rounded
                                 : Icons.keyboard_arrow_left_rounded,
-                            color: ColorRes.tuftsBlue,
-                            size: 22,
+                            color: ColorRes.primary,
+                            size: 26,
                           ),
                         ),
                       ),
@@ -126,10 +132,13 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
                   GridView(
                     gridDelegate:
                         const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 6,
-                      childAspectRatio: 1 / .6,
+                      crossAxisCount: 4,
+                      childAspectRatio: 1 / .62,
+                      mainAxisSpacing: 8,
+                      crossAxisSpacing: 8,
                     ),
                     shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
                     children: List.generate(
                       months.length,
                       (index) => InkWell(
@@ -137,16 +146,17 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
                           selectedIndex = index;
                           setState(() {});
                         },
-                        child: Container(
+                        borderRadius: BorderRadius.circular(14),
+                        child: AnimatedContainer(
+                          duration: const Duration(milliseconds: 200),
                           decoration: BoxDecoration(
+                            gradient: selectedIndex == index
+                                ? StyleRes.linearGradient
+                                : null,
                             color: selectedIndex == index
-                                ? ColorRes.tuftsBlue
-                                : Colors.white,
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                          margin: const EdgeInsets.symmetric(
-                            horizontal: 2,
-                            vertical: 2,
+                                ? null
+                                : ColorRes.whiteSmoke,
+                            borderRadius: BorderRadius.circular(14),
                           ),
                           child: Center(
                             child: Text(
@@ -154,9 +164,9 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
                               style: TextStyle(
                                 color: selectedIndex == index
                                     ? ColorRes.white
-                                    : ColorRes.grey,
-                                fontFamily: FontRes.medium,
-                                fontSize: 16,
+                                    : ColorRes.textSecondary,
+                                fontFamily: FontRes.semiBold,
+                                fontSize: 14,
                               ),
                             ),
                           ),
@@ -168,54 +178,28 @@ class _SelectMonthDialogState extends State<SelectMonthDialog> {
                     height: 15,
                   ),
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.end,
                     children: [
-                      InkWell(
-                        onTap: () {
-                          Get.back();
-                        },
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: ColorRes.whiteSmoke,
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 15,
-                            vertical: 10,
-                          ),
-                          child: Text(
-                            S.of(context).cancel,
-                            style: const TextStyle(
-                                color: ColorRes.battleshipGrey,
-                                fontSize: 16,
-                                fontFamily: FontRes.semiBold),
-                          ),
+                      Expanded(
+                        child: OutlinedButton(
+                          onPressed: () {
+                            Get.back();
+                          },
+                          style: OutlinedButton.styleFrom(
+                              minimumSize: const Size(0, 50),
+                              foregroundColor: ColorRes.textSecondary),
+                          child: Text(S.of(context).cancel),
                         ),
                       ),
-                      const SizedBox(
-                        width: 10,
-                      ),
-                      InkWell(
-                        onTap: () {
-                          widget.onDoneClick(selectedIndex + 1, year);
-                          Get.back();
-                        },
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: ColorRes.tuftsBlue,
-                            borderRadius: BorderRadius.circular(5),
-                          ),
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 15,
-                            vertical: 10,
-                          ),
-                          child: Text(
-                            S.of(context).done,
-                            style: const TextStyle(
-                                color: ColorRes.white,
-                                fontSize: 16,
-                                fontFamily: FontRes.semiBold),
-                          ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: FilledButton(
+                          onPressed: () {
+                            widget.onDoneClick(selectedIndex + 1, year);
+                            Get.back();
+                          },
+                          style: FilledButton.styleFrom(
+                              minimumSize: const Size(0, 50)),
+                          child: Text(S.of(context).done),
                         ),
                       ),
                     ],

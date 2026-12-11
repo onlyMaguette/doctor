@@ -46,118 +46,110 @@ class DoctorProfileTextField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        Container(
-          color: ColorRes.white,
-          width: double.infinity,
-          padding: const EdgeInsets.symmetric(horizontal: 10),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              const SizedBox(
-                height: 10,
+    final bool hasError = errorColor != ColorRes.whiteSmoke;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(20, 14, 20, 0),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsetsDirectional.only(start: 2),
+            child: Text(
+              title,
+              style: TextStyle(
+                fontFamily: FontRes.semiBold,
+                color: hasError ? ColorRes.danger : ColorRes.textPrimary,
+                fontSize: 14,
               ),
-              Text(
-                title,
+            ),
+          ),
+          Visibility(
+            visible: isExample,
+            child: Padding(
+              padding: const EdgeInsetsDirectional.only(start: 2, top: 4),
+              child: Text(
+                exampleTitle,
                 style: const TextStyle(
-                  fontFamily: FontRes.semiBold,
-                  color: ColorRes.charcoalGrey,
-                  fontSize: 15,
+                  fontFamily: FontRes.regular,
+                  color: ColorRes.textMuted,
+                  fontSize: 12.5,
+                  height: 1.4,
                 ),
               ),
-              Visibility(
-                visible: isExample,
-                child: const SizedBox(
-                  height: 5,
-                ),
-              ),
-              Visibility(
-                visible: isExample,
-                child: Text(
-                  exampleTitle,
-                  style: const TextStyle(
-                    fontFamily: FontRes.regular,
-                    color: ColorRes.battleshipGrey,
-                    fontSize: 13,
-                  ),
-                ),
-              ),
-              const SizedBox(
-                height: 10,
-              ),
-            ],
+            ),
           ),
-        ),
-        Container(
-          height: textFieldHeight,
-          decoration: BoxDecoration(
-            color: errorColor,
-          ),
-          alignment: Alignment.center,
-          child: Row(
-            children: [
-              Visibility(
-                visible: isDollar,
-                child: Container(
-                  height: textFieldHeight,
-                  width: textFieldHeight,
-                  color: ColorRes.mercury,
-                  alignment: Alignment.center,
-                  child: Text(
-                    dollar,
-                    style: const TextStyle(
-                        color: ColorRes.charcoalGrey,
-                        fontFamily: FontRes.semiBold,
-                        fontSize: 16),
-                  ),
-                ),
-              ),
-              Expanded(
-                child: TextField(
-                  controller: controller,
-                  textAlign: textAlign,
-                  focusNode: focusNode,
-                  expands: isExpand,
-                  minLines: isExpand ? null : 1,
-                  maxLines: isExpand ? null : 1,
-                  inputFormatters: [
-                    if (isDollar) ThousandsSeparatorInputFormatter()
-                  ],
-                  textAlignVertical: isExpand
-                      ? TextAlignVertical.top
-                      : TextAlignVertical.center,
-                  onChanged: onChange,
-                  keyboardType: textInputType,
-                  maxLength: maxLength,
-                  decoration: InputDecoration(
-                    isDense: true,
-                    contentPadding: EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: isExpand ? 10 : 0,
-                    ),
-                    counterText: "",
-                    border: InputBorder.none,
-                    hintText: hintTitle,
-                    hintStyle: TextStyle(
-                      fontFamily: FontRes.medium,
-                      color: hintTextColor,
+          const SizedBox(height: 8),
+          AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            height: textFieldHeight < 52 && !isExpand ? 52 : textFieldHeight,
+            clipBehavior: Clip.antiAlias,
+            decoration: BoxDecoration(
+              color: hasError ? ColorRes.dangerSoft.withValues(alpha: 0.6) : ColorRes.aquaHaze,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: hasError ? ColorRes.danger.withValues(alpha: 0.6) : Colors.transparent),
+            ),
+            alignment: Alignment.center,
+            child: Row(
+              children: [
+                Visibility(
+                  visible: isDollar,
+                  child: Container(
+                    height: double.infinity,
+                    width: 52,
+                    color: ColorRes.primarySoft,
+                    alignment: Alignment.center,
+                    child: Text(
+                      dollar,
+                      style: const TextStyle(color: ColorRes.primary, fontFamily: FontRes.bold, fontSize: 16),
                     ),
                   ),
-                  style: TextStyle(
-                    fontFamily: textFieldFontFamily,
-                    color: textFieldColor,
-                    fontSize: 15,
-                  ),
-                  cursorHeight: 15,
-                  cursorColor: ColorRes.charcoalGrey,
-                  textCapitalization: TextCapitalization.sentences,
                 ),
-              ),
-            ],
+                Expanded(
+                  child: TextField(
+                    controller: controller,
+                    textAlign: textAlign,
+                    focusNode: focusNode,
+                    expands: isExpand,
+                    minLines: isExpand ? null : 1,
+                    maxLines: isExpand ? null : 1,
+                    inputFormatters: [if (isDollar) ThousandsSeparatorInputFormatter()],
+                    textAlignVertical: isExpand ? TextAlignVertical.top : TextAlignVertical.center,
+                    onChanged: onChange,
+                    keyboardType: textInputType,
+                    maxLength: maxLength,
+                    decoration: InputDecoration(
+                      isDense: true,
+                      filled: false,
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: isExpand ? 14 : 0,
+                      ),
+                      counterText: "",
+                      border: InputBorder.none,
+                      enabledBorder: InputBorder.none,
+                      focusedBorder: InputBorder.none,
+                      hintText: hintTitle,
+                      hintStyle: TextStyle(
+                        fontFamily: FontRes.regular,
+                        fontSize: 14.5,
+                        color: hintTextColor == ColorRes.silverChalice ? ColorRes.textMuted : hintTextColor,
+                      ),
+                    ),
+                    style: TextStyle(
+                      fontFamily: textFieldFontFamily,
+                      color: textFieldColor == ColorRes.battleshipGrey ? ColorRes.textPrimary : textFieldColor,
+                      fontSize: 15,
+                      height: isExpand ? 1.45 : null,
+                    ),
+                    cursorColor: ColorRes.primary,
+                    textCapitalization: TextCapitalization.sentences,
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

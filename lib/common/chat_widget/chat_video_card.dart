@@ -32,7 +32,7 @@ class ChatVideoCard extends StatelessWidget {
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
         color: imageCardColor,
-        borderRadius: BorderRadius.circular(15),
+        borderRadius: BorderRadius.circular(20),
       ),
       margin: margin,
       child: Column(
@@ -51,7 +51,7 @@ class ChatVideoCard extends StatelessWidget {
                     maxHeight: Get.width / 1.6,
                   ),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(15),
+                    borderRadius: BorderRadius.circular(18),
                     child: CachedNetworkImage(
                       imageUrl: '${ConstRes.itemBaseURL}$imageUrl',
                       fit: BoxFit.cover,

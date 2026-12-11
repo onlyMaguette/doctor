@@ -1,3 +1,5 @@
+import 'package:doctor_flutter/common/app_widgets.dart';
+import 'package:doctor_flutter/common/safe_area_res.dart';
 import 'dart:convert';
 import 'dart:ui';
 
@@ -38,14 +40,18 @@ class _MobileNumberBoxState extends State<MobileNumberBox> {
     return InkWell(
       onTap: () {
         Get.bottomSheet(
-          CountrySheet(
-            onTap: (p0) {
-              FocusManager.instance.primaryFocus?.unfocus();
-              selectedCountry = p0;
-              widget.onSelectedCountry.call(selectedCountry);
-              setState(() {});
-            },
+          SizedBox(
+            height: MediaQuery.sizeOf(context).height * 0.75,
+            child: CountrySheet(
+              onTap: (p0) {
+                FocusManager.instance.primaryFocus?.unfocus();
+                selectedCountry = p0;
+                widget.onSelectedCountry.call(selectedCountry);
+                setState(() {});
+              },
+            ),
           ),
+          isScrollControlled: true,
         );
       },
       child: FittedBox(
@@ -57,12 +63,12 @@ class _MobileNumberBoxState extends State<MobileNumberBox> {
           padding: const EdgeInsets.symmetric(horizontal: 10),
           alignment: Alignment.center,
           decoration: BoxDecoration(
-            color: ColorRes.charcoalGrey,
+            color: ColorRes.primarySoft,
             borderRadius: !widget.isRadius
                 ? null
-                : const BorderRadius.only(
-                    bottomLeft: Radius.circular(10),
-                    topLeft: Radius.circular(10),
+                : const BorderRadiusDirectional.only(
+                    bottomStart: Radius.circular(14),
+                    topStart: Radius.circular(14),
                   ),
           ),
           child: Row(
@@ -77,11 +83,12 @@ class _MobileNumberBoxState extends State<MobileNumberBox> {
               Text(
                 selectedCountry?.phoneCode ?? phoneCode,
                 style: const TextStyle(
-                  color: ColorRes.white,
-                  fontFamily: FontRes.medium,
+                  color: ColorRes.primary,
+                  fontFamily: FontRes.bold,
                   fontSize: 14,
                 ),
               ),
+              const Icon(Icons.keyboard_arrow_down_rounded, size: 18, color: ColorRes.primary),
             ],
           ),
         ),
@@ -150,109 +157,72 @@ class _CountrySheetState extends State<CountrySheet> {
 
   @override
   Widget build(BuildContext context) {
-    return BackdropFilter(
-      filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-      child: Container(
-        padding: const EdgeInsets.only(top: 20),
-        decoration: const BoxDecoration(
-          color: ColorRes.white,
-          borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
-        ),
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 20.0),
-              child: Stack(
-                alignment: AlignmentDirectional.centerStart,
-                children: [
-                  Text(
-                    S.of(context).selectCountry,
-                    style: const TextStyle(color: ColorRes.havelockBlue, fontFamily: FontRes.semiBold, fontSize: 18),
+    return SheetSafeArea(
+      padding: EdgeInsets.zero,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: AppSheetHeader(title: S.of(context).selectCountry, onClose: () => Get.back()),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+            child: TextField(
+              controller: controller,
+              decoration: InputDecoration(
+                hintText: S.current.searchCountryName,
+                prefixIcon: const Icon(Icons.search_rounded, size: 22),
+              ),
+            ),
+          ),
+          Expanded(
+            child: ListView.separated(
+              itemCount: filterCountries.length,
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              separatorBuilder: (context, index) => const Divider(height: 1, indent: 52),
+              itemBuilder: (context, index) {
+                return InkWell(
+                  borderRadius: BorderRadius.circular(12),
+                  onTap: () {
+                    widget.onTap(filterCountries[index]);
+                    Get.back();
+                  },
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
+                    child: Row(
+                      children: [
+                        CountryFlag.fromCountryCode(
+                          shape: const RoundedRectangle(4),
+                          filterCountries[index].countryCode ?? countryCode,
+                          width: 28,
+                          height: 20,
+                        ),
+                        const SizedBox(width: 16),
+                        Expanded(
+                          child: Text(
+                            filterCountries[index].countryName ?? countryName,
+                            style: const TextStyle(
+                                color: ColorRes.textPrimary, fontFamily: FontRes.semiBold, fontSize: 14.5),
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        Text(
+                          filterCountries[index].phoneCode ?? phoneCode,
+                          style: const TextStyle(
+                            color: ColorRes.textMuted,
+                            fontFamily: FontRes.semiBold,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                  Align(
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: Container(
-                      height: 37,
-                      width: 37,
-                      decoration: const BoxDecoration(color: ColorRes.iceberg, shape: BoxShape.circle),
-                      child: const Icon(
-                        Icons.close_rounded,
-                        color: ColorRes.darkSkyBlue,
-                        size: 22,
-                      ),
-                    ),
-                  )
-                ],
-              ),
+                );
+              },
             ),
-            Container(
-              decoration: BoxDecoration(color: ColorRes.aquaHaze, borderRadius: BorderRadius.circular(10)),
-              margin: const EdgeInsets.all(15),
-              child: TextField(
-                controller: controller,
-                decoration: InputDecoration(
-                    border: InputBorder.none,
-                    hintText: S.current.searchCountryName,
-                    contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-                    hintStyle: const TextStyle(color: ColorRes.silverChalice)),
-              ),
-            ),
-            Expanded(
-              child: ListView.builder(
-                itemCount: filterCountries.length,
-                itemBuilder: (context, index) {
-                  return InkWell(
-                    onTap: () {
-                      widget.onTap(filterCountries[index]);
-                      Get.back();
-                    },
-                    child: Container(
-                      height: 48,
-                      alignment: Alignment.center,
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 5),
-                      decoration: BoxDecoration(color: ColorRes.aquaHaze, borderRadius: BorderRadius.circular(10)),
-                      child: Row(
-                        children: [
-                          CountryFlag.fromCountryCode(
-                            shape: const RoundedRectangle(3),
-                            filterCountries[index].countryCode ?? countryCode,
-                            width: 20,
-                            height: 15,
-                          ),
-                          const SizedBox(width: 20),
-                          Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  filterCountries[index].countryName ?? countryName,
-                                  style: const TextStyle(
-                                      color: ColorRes.havelockBlue, fontFamily: FontRes.medium, fontSize: 15),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                                Text(
-                                  filterCountries[index].phoneCode ?? phoneCode,
-                                  style: const TextStyle(
-                                    color: ColorRes.silverChalice,
-                                    fontFamily: FontRes.light,
-                                    fontSize: 12,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }

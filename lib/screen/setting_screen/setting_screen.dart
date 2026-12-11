@@ -27,6 +27,7 @@ class SettingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(SettingScreenController());
     return Scaffold(
+      backgroundColor: ColorRes.background,
       body: GetBuilder(
           init: controller,
           builder: (context) {
@@ -37,10 +38,11 @@ class SettingScreen extends StatelessWidget {
                   child: SingleChildScrollView(
                     child: SafeArea(
                       top: false,
+                      minimum: const EdgeInsets.only(bottom: 16),
                       child: Column(
                         children: [
                           const SizedBox(
-                            height: 2,
+                            height: 16,
                           ),
                           GetBuilder<SettingScreenController>(
                             id: kNotification,
@@ -55,7 +57,7 @@ class SettingScreen extends StatelessWidget {
                                 onTap: controller.onPushNotificationTap),
                           ),
                           const SizedBox(
-                            height: 2,
+                            height: 10,
                           ),
                           GetBuilder<SettingScreenController>(
                             id: kNotification,
@@ -71,10 +73,12 @@ class SettingScreen extends StatelessWidget {
                             ),
                           ),
                           const SizedBox(
-                            height: 10,
+                            height: 8,
                           ),
+                          ListTilesGroup(children: [
                           ListTiles(
                             title: S.current.editProfileDetails,
+                            leading: Icons.person_rounded,
                             onTap: () {
                               CommonFun.doctorBanned(() {
                                 Get.to(() => const ProfileDetailScreen());
@@ -83,6 +87,7 @@ class SettingScreen extends StatelessWidget {
                           ),
                           ListTiles(
                             title: S.current.appointmentHistory,
+                            leading: Icons.history_rounded,
                             onTap: () {
                               CommonFun.doctorBanned(() {
                                 Get.to(() => const AppointmentHistoryScreen());
@@ -91,6 +96,7 @@ class SettingScreen extends StatelessWidget {
                           ),
                           ListTiles(
                             title: S.current.appointmentSlots,
+                            leading: Icons.schedule_rounded,
                             onTap: () {
                               CommonFun.doctorBanned(() {
                                 Get.to(() => const AppointmentSlotsScreen());
@@ -99,17 +105,18 @@ class SettingScreen extends StatelessWidget {
                           ),
                           ListTiles(
                             title: S.current.manageHolidays,
+                            leading: Icons.beach_access_rounded,
                             onTap: () {
                               CommonFun.doctorBanned(() {
                                 Get.to(() => const ManageHolidayScreen());
                               });
                             },
                           ),
-                          const SizedBox(
-                            height: 8,
-                          ),
+                          ]),
+                          ListTilesGroup(children: [
                           ListTiles(
                             title: S.current.wallet,
+                            leading: Icons.account_balance_wallet_rounded,
                             onTap: () {
                               CommonFun.doctorBanned(() {
                                 Get.to(() => const WalletScreen());
@@ -118,6 +125,7 @@ class SettingScreen extends StatelessWidget {
                           ),
                           ListTiles(
                             title: S.current.earningReport,
+                            leading: Icons.insights_rounded,
                             onTap: () {
                               CommonFun.doctorBanned(() {
                                 Get.to(() => const EarningReportScreen());
@@ -126,6 +134,7 @@ class SettingScreen extends StatelessWidget {
                           ),
                           ListTiles(
                             title: S.current.payouts,
+                            leading: Icons.payments_rounded,
                             onTap: () {
                               CommonFun.doctorBanned(() {
                                 Get.to(() => const PayoutHistoryScreen());
@@ -134,17 +143,18 @@ class SettingScreen extends StatelessWidget {
                           ),
                           ListTiles(
                             title: S.current.bankDetails,
+                            leading: Icons.account_balance_rounded,
                             onTap: () {
                               CommonFun.doctorBanned(() {
                                 Get.to(() => const AddBankDetailScreen());
                               });
                             },
                           ),
-                          const SizedBox(
-                            height: 8,
-                          ),
+                          ]),
+                          ListTilesGroup(children: [
                           ListTiles(
                             title: S.current.languages,
+                            leading: Icons.translate_rounded,
                             onTap: () {
                               CommonFun.doctorBanned(() {
                                 Get.to(() => const LanguagesScreen());
@@ -153,6 +163,7 @@ class SettingScreen extends StatelessWidget {
                           ),
                           ListTiles(
                             title: S.current.termsOfUse,
+                            leading: Icons.description_rounded,
                             onTap: () {
                               CommonFun.doctorBanned(() async {
                                 CommonFun.loadUrl(url: ConstRes.termsOfUser);
@@ -161,12 +172,14 @@ class SettingScreen extends StatelessWidget {
                           ),
                           ListTiles(
                             title: S.current.privacyPolicy,
+                            leading: Icons.shield_rounded,
                             onTap: () {
                               CommonFun.loadUrl(url: ConstRes.privacyPolicy);
                             },
                           ),
                           ListTiles(
                             title: S.current.helpAndFAQs,
+                            leading: Icons.help_rounded,
                             onTap: () {
                               CommonFun.doctorBanned(() {
                                 Get.to(() => const HelpAndFaqScreen());
@@ -175,17 +188,19 @@ class SettingScreen extends StatelessWidget {
                           ),
                           ListTiles(
                             title: S.current.logout,
+                            leading: Icons.logout_rounded,
                             onTap: controller.onLogoutTap,
                           ),
-                          const SizedBox(
-                            height: 8,
-                          ),
+                          ]),
+                          ListTilesGroup(children: [
                           ListTiles(
                             title: S.current.deleteMyAccount,
+                            leading: Icons.delete_forever_rounded,
                             onTap: controller.deleteMyAccountTap,
                             textColor: ColorRes.bittersweet,
                             iconColor: ColorRes.bittersweet,
                           ),
+                          ]),
                         ],
                       ),
                     ),

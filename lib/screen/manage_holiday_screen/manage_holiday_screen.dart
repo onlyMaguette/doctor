@@ -1,3 +1,6 @@
+import 'package:doctor_flutter/utils/font_res.dart';
+import 'package:doctor_flutter/utils/style_res.dart';
+import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:doctor_flutter/common/common_fun.dart';
 import 'package:doctor_flutter/common/custom_ui.dart';
 import 'package:doctor_flutter/common/settings_filed_top_bar.dart';
@@ -18,6 +21,7 @@ class ManageHolidayScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = Get.put(ManageHolidayScreenController());
     return Scaffold(
+      backgroundColor: ColorRes.background,
       body: Column(
         children: [
           TopBarArea(title: S.current.manageHolidays),
@@ -42,7 +46,7 @@ class ManageHolidayScreen extends StatelessWidget {
         child: const Icon(
           Icons.add_rounded,
           color: ColorRes.white,
-          size: 35,
+          size: 30,
         ),
       ),
     );
@@ -50,10 +54,10 @@ class ManageHolidayScreen extends StatelessWidget {
 
   Widget _manageHolidays(ManageHolidayScreenController controller) {
     return controller.holidays == null || controller.holidays!.isEmpty
-        ? CustomUi.noData(message: S.current.noHolidayData)
+        ? CustomUi.noData(message: S.current.noHolidayData, icon: Icons.beach_access_rounded)
         : ListView.builder(
             itemCount: controller.holidays?.length,
-            padding: EdgeInsets.zero,
+            padding: EdgeInsets.only(bottom: MediaQuery.paddingOf(Get.context!).bottom + 96),
             itemBuilder: (context, index) {
               Holidays? holidays = controller.holidays?[index];
               controller.holidays?.sort(
@@ -66,23 +70,25 @@ class ManageHolidayScreen extends StatelessWidget {
                 },
               );
               return Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 15, vertical: 13),
-                margin: const EdgeInsets.symmetric(vertical: 2),
-                color: ColorRes.whiteSmoke,
+                padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
+                margin: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+                decoration: SectionStyle.decoration,
                 child: Row(
                   children: [
-                    Text(
-                      CommonFun.dateFormat(holidays?.date ?? '2023-02-01', 1),
-                      style: const TextStyle(color: ColorRes.davyGrey),
+                    const AppIconBadge(icon: Icons.beach_access_rounded, color: ColorRes.warning, size: 40),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        CommonFun.dateFormat(holidays?.date ?? '2023-02-01', 1),
+                        style: const TextStyle(color: ColorRes.ink, fontFamily: FontRes.semiBold, fontSize: 14.5),
+                      ),
                     ),
-                    const Spacer(),
-                    InkWell(
-                      onTap: () => controller.onHolidayDeleteTap(holidays),
-                      child: const Icon(
-                        Icons.delete,
-                        size: 20,
-                        color: ColorRes.tuftsBlue,
+                    IconButton(
+                      onPressed: () => controller.onHolidayDeleteTap(holidays),
+                      icon: const Icon(
+                        Icons.delete_outline_rounded,
+                        size: 22,
+                        color: ColorRes.danger,
                       ),
                     )
                   ],

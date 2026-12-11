@@ -4,6 +4,7 @@ import 'package:doctor_flutter/model/appointment/appointment_request.dart';
 import 'package:doctor_flutter/screen/image_preview_screen/image_preview_screen.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:doctor_flutter/utils/const_res.dart';
+import 'package:doctor_flutter/utils/style_res.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -19,18 +20,15 @@ class AttachmentCard extends StatelessWidget {
         : Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                padding: const EdgeInsets.all(15),
-                child: Text(
-                  S.current.attachments,
-                  style: const TextStyle(
-                      color: ColorRes.battleshipGrey, fontSize: 15),
-                ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(20, 4, 20, 10),
+                child: Text(S.current.attachments, style: SectionStyle.title),
               ),
               Container(
-                height: 105,
-                margin: const EdgeInsets.symmetric(horizontal: 10),
+                height: 100,
+                margin: const EdgeInsets.only(bottom: 12),
                 child: ListView.builder(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
                   itemCount: doc?.length ?? 0,
                   scrollDirection: Axis.horizontal,
                   itemBuilder: (context, index) {
@@ -40,9 +38,9 @@ class AttachmentCard extends StatelessWidget {
                             imageUrl: '${doc?[index].image}'));
                       },
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 2),
+                        padding: const EdgeInsetsDirectional.only(end: 10),
                         child: ClipRRect(
-                          borderRadius: BorderRadius.circular(10),
+                          borderRadius: BorderRadius.circular(16),
                           child: CachedNetworkImage(
                             imageUrl:
                                 '${ConstRes.itemBaseURL}${doc?[index].image}',
@@ -50,7 +48,12 @@ class AttachmentCard extends StatelessWidget {
                             width: 100,
                             fit: BoxFit.cover,
                             errorWidget: (context, url, error) {
-                              return Container();
+                              return Container(
+                                height: 100,
+                                width: 100,
+                                color: ColorRes.whiteSmoke,
+                                child: const Icon(Icons.image_not_supported_rounded, color: ColorRes.textMuted),
+                              );
                             },
                           ),
                         ),

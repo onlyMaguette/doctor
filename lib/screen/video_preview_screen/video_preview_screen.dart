@@ -1,6 +1,7 @@
 import 'package:doctor_flutter/screen/video_preview_screen/video_preview_screen_controller.dart';
 import 'package:doctor_flutter/utils/color_res.dart';
 import 'package:doctor_flutter/utils/font_res.dart';
+import 'package:doctor_flutter/common/app_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:video_player/video_player.dart';
@@ -34,23 +35,13 @@ class VideoPreviewScreen extends StatelessWidget {
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                InkWell(
-                  onTap: () {
-                    Get.back();
-                  },
-                  child: Container(
-                    width: 38,
-                    height: 38,
-                    margin: const EdgeInsets.only(left: 20, top: 10),
-                    decoration: BoxDecoration(
-                      color: ColorRes.havelockBlue.withValues(alpha: 0.5),
-                      shape: BoxShape.circle,
-                    ),
-                    child: const Icon(
-                      Icons.arrow_back_rounded,
-                      color: ColorRes.white,
-                      size: 18,
-                    ),
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(start: 16, top: 8),
+                  child: AppCircleButton(
+                    icon: Icons.arrow_back_rounded,
+                    background: ColorRes.white.withValues(alpha: 0.14),
+                    iconColor: ColorRes.white,
+                    onTap: () => Get.back(),
                   ),
                 ),
                 const Spacer(),
@@ -71,12 +62,21 @@ class VideoPreviewScreen extends StatelessWidget {
                                 : 1.0,
                         duration: const Duration(milliseconds: 500),
                         curve: Curves.linear,
-                        child: Icon(
-                          controller.videoPlayerController.value.isPlaying
-                              ? Icons.pause
-                              : Icons.play_arrow,
-                          color: ColorRes.white,
-                          size: 35,
+                        child: Container(
+                          height: 72,
+                          width: 72,
+                          decoration: BoxDecoration(
+                            color: ColorRes.white.withValues(alpha: 0.18),
+                            shape: BoxShape.circle,
+                            border: Border.all(color: ColorRes.white.withValues(alpha: 0.4)),
+                          ),
+                          child: Icon(
+                            controller.videoPlayerController.value.isPlaying
+                                ? Icons.pause_rounded
+                                : Icons.play_arrow_rounded,
+                            color: ColorRes.white,
+                            size: 40,
+                          ),
                         ),
                       ),
                     ),
@@ -105,9 +105,10 @@ class VideoPreviewScreen extends StatelessWidget {
                         VideoProgressIndicator(
                           controller.videoPlayerController,
                           allowScrubbing: true,
-                          colors: const VideoProgressColors(
-                              backgroundColor: ColorRes.white,
-                              playedColor: ColorRes.tuftsBlue),
+                          colors: VideoProgressColors(
+                              backgroundColor: ColorRes.white.withValues(alpha: 0.3),
+                              bufferedColor: ColorRes.white.withValues(alpha: 0.5),
+                              playedColor: ColorRes.primaryLight),
                           padding: const EdgeInsets.only(bottom: 15, top: 3),
                         ),
                       ],
