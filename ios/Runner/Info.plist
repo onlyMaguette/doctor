@@ -2,31 +2,12 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-<key>NSPrivacyAccessedAPITypes</key>
-    <array>
-        <dict>
-            <key>NSPrivacyAccessedAPIType</key>
-            <string>NSPrivacyAccessedAPICategoryDiskSpace</string>
-            <key>NSPrivacyAccessedAPITypeReasons</key>
-            <array>
-                <string>E174.1</string>
-            </array>
-        </dict>
-        <dict>
-            <key>NSPrivacyAccessedAPIType</key>
-            <string>NSPrivacyAccessedAPICategoryUserDefaults</string>
-            <key>NSPrivacyAccessedAPITypeReasons</key>
-            <array>
-                <string>CA92.1</string>
-            </array>
-        </dict>
-    </array>
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Doctor Flutter</string>
+	<string>Doctor</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -34,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>doctor_flutter</string>
+	<string>Doctor</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -69,15 +50,15 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>This app needs camera access to scan QR codes</string>
+	<string>Doctor utilise l'appareil photo pour scanner le QR code des patients à la clinique, pour vos consultations vidéo et pour prendre des photos à joindre à votre profil ou à vos échanges.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
-	<string>This app needs access to location for address</string>
+	<string>Doctor utilise votre position pour placer l'adresse de votre cabinet et de vos lieux de consultation sur la carte.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>This app needs access to location for service location</string>
+	<string>Doctor utilise votre position pour placer l'adresse de votre cabinet et de vos lieux de consultation sur la carte.</string>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>This app require access to the microphone.</string>
+	<string>Doctor utilise le micro pendant les consultations vidéo avec vos patients.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>This app requires access to the photo library.</string>
+	<string>Doctor accède à vos photos pour choisir votre photo de profil et partager des images ou vidéos avec vos patients.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UISceneConfigurations</key>
@@ -111,5 +92,9 @@
 	<false/>
 	<key>io.flutter.embedded_views_preview</key>
 	<true/>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Doctor utilise votre position pour placer l'adresse de votre cabinet et de vos lieux de consultation sur la carte.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>

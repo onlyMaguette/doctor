@@ -1,5 +1,4 @@
 import java.io.File
-import java.io.FileInputStream
 import java.io.RandomAccessFile
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -14,16 +13,23 @@ plugins {
 
 // ─── Version de l'application ───────────────────────────────────────────────
 // À incrémenter ICI uniquement avant chaque nouvelle publication sur Google Play.
-// (le champ « version » de pubspec.yaml est ignoré pour Android)
-val appVersionCode = 1       // doit être supérieur au dernier versionCode publié
+// (le champ « version » de pubspec.yaml est ignoré pour Android ; il reste la
+// source de la version iOS)
+val appVersionCode = 2       // doit être supérieur au dernier versionCode publié
 val appVersionName = "1.0.0" // version visible par les utilisateurs
 
-// Signature release : android/key.properties (storePassword, keyPassword, keyAlias, storeFile)
+// ─── Signature release ──────────────────────────────────────────────────────
+// android/key.properties (storePassword, keyPassword, keyAlias, storeFile) et la
+// clé d'importation qu'il désigne (storeFile est relatif à android/app, ici
+// ../app/upload-keystore.jks). Ces deux fichiers sont secrets : jamais dans Git
+// (voir android/.gitignore). En garder une copie de sauvegarde : sans cette clé,
+// plus aucune mise à jour ne peut être signée.
 val keystoreProperties = Properties()
 val keystorePropertiesFile = rootProject.file("key.properties")
 if (keystorePropertiesFile.exists()) {
-    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+    keystorePropertiesFile.reader(Charsets.UTF_8).use { keystoreProperties.load(it) }
 }
+fun cleSignature(nom: String): String? = keystoreProperties.getProperty(nom)?.trim()?.takeIf { it.isNotEmpty() }
 
 android {
     namespace = "com.docpatcare.doctor"
@@ -56,20 +62,18 @@ android {
 
     signingConfigs {
         create("release") {
-            if (keystorePropertiesFile.exists()) {
-                keyAlias = keystoreProperties["keyAlias"] as String?
-                keyPassword = keystoreProperties["keyPassword"] as String?
-                storeFile = (keystoreProperties["storeFile"] as String?)?.let { file(it) }
-                storePassword = keystoreProperties["storePassword"] as String?
-            }
+            keyAlias = cleSignature("keyAlias")
+            keyPassword = cleSignature("keyPassword")
+            storeFile = cleSignature("storeFile")?.let { file(it) }
+            storePassword = cleSignature("storePassword")
         }
     }
 
     buildTypes {
         release {
-            signingConfig =
-                if (keystorePropertiesFile.exists()) signingConfigs.getByName("release")
-                else signingConfigs.getByName("debug")
+            // Toujours la clé d'importation : un paquet signé avec la clé de debug
+            // serait refusé par Google Play (voir le contrôle plus bas).
+            signingConfig = signingConfigs.getByName("release")
 
             // Symboles de débogage natifs inclus dans l'AAB : la Play Console les lit
             // automatiquement (plus d'avertissement « fichier de symboles manquant »).
@@ -130,6 +134,29 @@ flutter {
 
 dependencies {
     coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
+}
+
+// ─── Contrôle de la signature release ────────────────────────────────────────
+// Un build release (flutter build appbundle / apk --release) s'arrête avec un
+// message clair si la signature est incomplète, au lieu d'un échec obscur ou
+// d'un paquet que le Play Store refuserait. Les builds debug n'en ont pas besoin.
+gradle.taskGraph.whenReady {
+    val releaseDemande = allTasks.any { t ->
+        t.project == project && Regex("(bundle|assemble|package|sign)Release.*").matches(t.name)
+    }
+    if (!releaseDemande) return@whenReady
+    if (!keystorePropertiesFile.exists()) {
+        throw GradleException("Signature release : fichier android/key.properties introuvable.")
+    }
+    val manquantes = listOf("storePassword", "keyPassword", "keyAlias", "storeFile").filter { cleSignature(it) == null }
+    if (manquantes.isNotEmpty()) {
+        throw GradleException(
+            "Signature release : valeur(s) manquante(s) dans android/key.properties : ${manquantes.joinToString(", ")}.")
+    }
+    val cle = file(cleSignature("storeFile")!!)
+    if (!cle.exists()) {
+        throw GradleException("Signature release : clé introuvable : ${cle.absolutePath} (storeFile est relatif à android/app).")
+    }
 }
 
 // ─── Contrôle automatique 16 Ko ──────────────────────────────────────────────
