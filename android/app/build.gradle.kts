@@ -15,7 +15,7 @@ plugins {
 // À incrémenter ICI uniquement avant chaque nouvelle publication sur Google Play.
 // (le champ « version » de pubspec.yaml est ignoré pour Android ; il reste la
 // source de la version iOS)
-val appVersionCode = 2       // doit être supérieur au dernier versionCode publié
+val appVersionCode = 5       // doit être supérieur au dernier versionCode publié
 val appVersionName = "1.0.0" // version visible par les utilisateurs
 
 // ─── Signature release ──────────────────────────────────────────────────────
